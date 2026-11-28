@@ -83,10 +83,6 @@ const Register = () => {
   const [junior, setJunior] = useState(searchParams.get("junior") === "1");
   const [jr, setJr] = useState({ currentClass: "", parentPhone: "", board: "CBSE", parentOk: false });
   const [loading, setLoading] = useState(false);
-  // Open the WhatsApp form straight away for in-app browsers (Instagram, YouTube…)
-  // where Google sign-in is blocked, or when a link asks for it (?wa=1).
-  const [waOpen, setWaOpen] = useState(searchParams.get("wa") === "1");
-  useEffect(() => { if (isInAppBrowser()) setWaOpen(true); }, []);
   useEffect(() => { trackSignupView(from); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const { login } = useAuth();
 
@@ -148,14 +144,51 @@ const Register = () => {
     }
   };
 
+  // First screen: benefits, Google, WhatsApp number. Everything else (Class 6–8
+  // parent form, email + password) sits behind "More ways to sign up", because
+  // most people who opened the old long form left without typing anything.
+  const [more, setMore] = useState(searchParams.get("junior") === "1" || searchParams.get("more") === "1");
+  const inApp = typeof window !== "undefined" && isInAppBrowser();
+  const google = (
+    <GoogleSignIn text="continue_with" referredByCode={referredByCode} place={from} onDone={(d) => {
+      login(d.token, d.user);
+      toast.success(d.isNew ? "Welcome to YNeet!" : `Welcome back, ${d.user.fullName.split(" ")[0]}!`);
+      if (d.isNew) trackSignUpThen(goToYneet, "trial_30d", "YNeet free trial", "google");
+      else goToYneet();
+    }} />
+  );
+  const whatsapp = (
+    <WhatsAppSignup quick place={from} referredByCode={referredByCode} />
+  );
+
   return (
-    <div className="max-w-2xl mx-auto px-4 py-16">
-      <h1 className="font-display text-3xl font-bold text-center">Register for YNeet</h1>
-      <div className="mt-4 rounded-2xl bg-gold/15 border border-gold/40 px-4 py-3 text-center">
-        <p className="font-semibold text-ink">{junior ? "🎁 Free for Class 6–8 — class tests, daily puzzles, quiz and Shorts" : (referredByCode ? "🎁 You were invited by a friend — your first 45 days are FREE (instead of 30)" : "🎁 Your first 30 days are FREE — full access to every NEET test")}</p>
-        <p className="text-sm text-ink/70 mt-0.5">{junior ? "No payment, ever." : "Starts automatically when you register. No payment, no card, no auto-charge."}</p>
+    <div className="max-w-md mx-auto px-4 py-6 sm:py-12">
+      <h1 className="font-display text-2xl sm:text-3xl font-bold text-center">Start your free NEET practice</h1>
+      <ul className="mt-3 space-y-1 text-[15px] text-ink/85 w-fit mx-auto">
+        <li>✅ {referredByCode ? `${trialDays} days free (friend's invite)` : `${trialDays} days free`} · No payment needed</li>
+        <li>✅ 70,000+ NEET questions &amp; mock tests</li>
+        <li>✅ All-India Mock every Sunday</li>
+      </ul>
+
+      <div className="mt-5 bg-white p-5 rounded-2xl border border-ink/10 space-y-4">
+        {inApp ? whatsapp : google}
+        <OrDivider />
+        {inApp ? google : whatsapp}
+        <p className="text-center text-xs text-ink/70">🔒 We never share your number. Takes 20 seconds.</p>
       </div>
 
+      <p className="mt-3 text-center text-xs text-ink/70">By signing up you agree to our <Link to="/terms" className="underline">Terms</Link> and <Link to="/privacy" className="underline">Privacy policy</Link>.</p>
+
+      {!more && (
+        <p className="mt-4 text-center text-sm">
+          <button type="button" onClick={() => setMore(true)} className="underline text-ink/70">
+            More ways: Class 6–8 parent sign-up, or email &amp; password
+          </button>
+        </p>
+      )}
+
+      {more && <>
+      <OrDivider label="more ways to sign up" />
       {/* Which path? Class 6–8 get the short, free form. */}
       <div className="mt-6 grid grid-cols-2 gap-3">
         <button type="button" onClick={() => setJunior(true)}
@@ -169,16 +202,6 @@ const Register = () => {
           <p className="text-sm text-ink/70">{isAppMode() ? `${trialDays} days free · no payment needed` : `${trialDays} days free, then from ₹299/month`}</p>
         </button>
       </div>
-
-      {/* Fastest path: WhatsApp number + OTP, no email or password (any class). */}
-      <div className="mt-6 bg-white p-6 rounded-2xl border-2 border-[#25D366]/50">
-        <p className="font-display font-bold text-lg">Fastest: sign up with WhatsApp</p>
-        <p className="text-sm text-ink/70 mb-3">Just your name, class and WhatsApp number. No email, no password.</p>
-        {waOpen
-          ? <WhatsAppSignup place={from} referredByCode={referredByCode} />
-          : <button type="button" onClick={() => setWaOpen(true)} className="w-full bg-[#25D366] text-white font-bold py-3 rounded-full">Sign up with WhatsApp</button>}
-      </div>
-      <OrDivider label="or fill in the form" />
 
       {junior && (
         <div className="mt-8 bg-white p-7 rounded-2xl border border-ink/10 space-y-4">
@@ -234,13 +257,6 @@ const Register = () => {
 
       {!junior && (
         <div className="mt-8 bg-white p-7 rounded-2xl border border-ink/10 space-y-4">
-          <GoogleSignIn text="signup_with" referredByCode={referredByCode} place={from} onDone={(d) => {
-            login(d.token, d.user);
-            toast.success(d.isNew ? "Welcome to YNeet!" : `Welcome back, ${d.user.fullName.split(" ")[0]}!`);
-            if (d.isNew) trackSignUpThen(goToYneet, "trial_30d", "YNeet free trial", "google");
-            else goToYneet();
-          }} />
-          <OrDivider />
           <div>
             <label className="text-sm font-medium">Full name</label>
             <input className={inputClass} value={form.fullName} autoComplete="name"
@@ -290,6 +306,7 @@ const Register = () => {
           <p className="text-center text-xs text-ink/70">By signing up you agree to our <Link to="/terms" className="underline">Terms</Link> and <Link to="/privacy" className="underline">Privacy policy</Link>.</p>
         </div>
       )}
+      </>}
     </div>
   );
 };
