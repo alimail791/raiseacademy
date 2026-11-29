@@ -24,14 +24,14 @@ const Home = () => {
     <div>
       {/* HERO — what you get in 5 seconds: promise, 6 benefits, one button,
           and a preview of the result a student sees after a test. */}
-      <section className="bg-paper dark:bg-ink border-b border-ink/10 dark:border-paper/10">
+      <section className="bg-gradient-to-b from-rise-light via-paper to-paper dark:from-ink dark:via-ink dark:to-ink border-b border-ink/10 dark:border-paper/10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-10 sm:pt-12 sm:pb-16 grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-start">
           <div>
             <p className="flex flex-wrap gap-2">
               <Link to="/register" className="hidden sm:inline-flex items-center gap-1.5 bg-gold text-ink text-sm font-bold px-3 py-1.5 rounded-full">
                 <Gift size={15} /> 30 DAYS FREE · Class 9–Dropper
               </Link>
-              <Link to="/register?junior=1" className="inline-flex items-center bg-rise-light text-rise-dark text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full">
+              <Link to="/register?junior=1" className="inline-flex items-center bg-white border border-rise text-rise-dark text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full">
                 FREE for Class 6–8
               </Link>
             </p>
@@ -62,7 +62,7 @@ const Home = () => {
               <Link to="/register" className="inline-flex justify-center items-center gap-2 bg-gold text-ink font-bold text-lg px-7 py-4 rounded-2xl shadow-lg shadow-gold/30 hover:bg-gold-dark transition-colors">
                 Start free for 30 days <ArrowRight size={20} />
               </Link>
-              <Link to="/neet-readiness" className="inline-flex justify-center items-center gap-2 bg-white dark:bg-ink-light border-2 border-ink/15 dark:border-paper/20 font-bold px-6 py-3.5 rounded-2xl hover:border-gold">
+              <Link to="/neet-readiness" className="inline-flex justify-center items-center gap-2 bg-white dark:bg-ink-light border-2 border-rise text-rise-dark dark:text-rise font-bold px-6 py-3.5 rounded-2xl hover:bg-rise-light">
                 ▶ Try a free 15-question test
               </Link>
             </div>
@@ -81,15 +81,15 @@ const Home = () => {
           </div>
 
           {/* Preview of a result screen (illustration, not live data). */}
-          <div className="relative mx-auto w-full max-w-md lg:mt-14" aria-label="Example of a YNeet test result">
-            <span className="absolute -top-4 right-3 z-10 bg-rise-dark text-white text-sm font-bold px-4 py-1.5 rounded-full shadow-lg">AIR 1,240 this Sunday</span>
-            <div className="rounded-3xl bg-white dark:bg-ink-light border border-ink/10 dark:border-paper/15 shadow-xl p-5 rotate-[-1deg]">
+          <div className="relative mx-auto w-full max-w-md lg:mt-14 rounded-[2rem] bg-ink p-5 pt-8 sm:p-7 sm:pt-10 shadow-2xl" aria-label="Example of a YNeet test result">
+            <span className="absolute -top-4 right-5 z-10 bg-gold text-ink text-sm font-bold px-4 py-1.5 rounded-full shadow-lg">AIR 1,240 this Sunday</span>
+            <div className="rounded-3xl bg-white text-ink shadow-xl p-5 rotate-[-1deg]">
               <div className="flex items-center gap-3">
                 <span className="w-11 h-11 rounded-xl bg-gold/20 grid place-items-center text-xl" aria-hidden="true">📝</span>
-                <span><b className="block">Mock Test · Biology</b><span className="text-sm text-ink/60 dark:text-paper/60">45 questions · NEET marking</span></span>
-                <span className="ml-auto font-display text-2xl font-bold text-rise-dark dark:text-gold">152<span className="text-sm text-ink/50">/180</span></span>
+                <span><b className="block">Mock Test · Biology</b><span className="text-sm text-ink/60">45 questions · NEET marking</span></span>
+                <span className="ml-auto font-display text-2xl font-bold text-rise-dark">152<span className="text-sm text-ink/50">/180</span></span>
               </div>
-              <p className="mt-5 text-xs font-bold tracking-wider text-ink/60 dark:text-paper/60">CHAPTER-WISE SCORE</p>
+              <p className="mt-5 text-xs font-bold tracking-wider text-ink/60">CHAPTER-WISE SCORE</p>
               {[
                 { c: "Genetics", v: 82, col: "bg-rise" },
                 { c: "Plant Physiology", v: 58, col: "bg-gold" },
@@ -98,7 +98,7 @@ const Home = () => {
                 <div key={r.c} className="mt-3 flex items-center gap-3 text-sm">
                   <span className="w-36 shrink-0">{r.c}</span>
                   <span className="flex-1 h-2.5 rounded-full bg-ink/10 overflow-hidden"><span className={`block h-full rounded-full ${r.col}`} style={{ width: `${r.v}%` }} /></span>
-                  <span className="w-9 text-right text-ink/70 dark:text-paper/70">{r.v}%</span>
+                  <span className="w-9 text-right text-ink/70">{r.v}%</span>
                 </div>
               ))}
               <p className="mt-5 rounded-xl bg-gold/15 px-4 py-3 text-sm">🎯 Practise <b>Human Reproduction</b> next: 40 questions ready</p>
@@ -116,14 +116,14 @@ const Home = () => {
         <h2 className="font-display text-2xl sm:text-3xl font-bold text-center">Made for every NEET student</h2>
         <div className="mt-7 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
-            { i: "🧪", h: "Class 11–12", p: "NEET and board prep together, chapter by chapter.", to: "/register" },
-            { i: "🔁", h: "Droppers", p: "Full-syllabus mocks every week and your rank tracked over time.", to: "/register" },
-            { i: "🌱", h: "Class 9–10", p: "NEET Foundation: build the basics early, from NCERT.", to: "/register" },
-            { i: "🎒", h: "Class 6–8", p: "Free class tests, daily puzzles, quiz and Shorts. No payment, ever.", to: "/register?junior=1" },
-            { i: "👨‍👩‍👧", h: "Parents", p: "A free weekly progress report on WhatsApp.", to: "/neet-parents" },
-            { i: "🏫", h: "Coaching centres", p: "Student logins at ₹1,200/year, batch reports and institute ranks.", to: "/institutes" },
+            { c: "border-t-rise", i: "🧪", h: "Class 11–12", p: "NEET and board prep together, chapter by chapter.", to: "/register" },
+            { c: "border-t-gold", i: "🔁", h: "Droppers", p: "Full-syllabus mocks every week and your rank tracked over time.", to: "/register" },
+            { c: "border-t-blue-500", i: "🌱", h: "Class 9–10", p: "NEET Foundation: build the basics early, from NCERT.", to: "/register" },
+            { c: "border-t-green-500", i: "🎒", h: "Class 6–8", p: "Free class tests, daily puzzles, quiz and Shorts. No payment, ever.", to: "/register?junior=1" },
+            { c: "border-t-purple-500", i: "👨‍👩‍👧", h: "Parents", p: "A free weekly progress report on WhatsApp.", to: "/neet-parents" },
+            { c: "border-t-red-500", i: "🏫", h: "Coaching centres", p: "Student logins at ₹1,200/year, batch reports and institute ranks.", to: "/institutes" },
           ].map((c) => (
-            <Link key={c.h} to={c.to} className="rounded-2xl border border-ink/10 dark:border-paper/15 bg-white dark:bg-ink-light p-5 hover:border-gold transition-colors">
+            <Link key={c.h} to={c.to} className={`rounded-2xl border border-ink/10 dark:border-paper/15 border-t-[6px] ${c.c} bg-white dark:bg-ink-light p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all`}>
               <span className="text-3xl" aria-hidden="true">{c.i}</span>
               <h3 className="font-display text-xl font-bold mt-2">{c.h}</h3>
               <p className="text-ink/70 dark:text-paper/70 mt-1">{c.p}</p>
