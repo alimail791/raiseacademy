@@ -4,6 +4,8 @@ import { ArrowRight, GraduationCap, Lock, MessageCircle, Share2, FileText, Shiel
 import api from "../api/axios";
 import { payWithRazorpay, trackPurchase } from "../utils/razorpay";
 import { isAppMode } from "../utils/appMode";
+import { useInitialPracticeData, type CutoffState } from "../practice/practiceData";
+import { marksForRank } from "../score/scoring";
 
 // Free NEET College Predictor. Results unlock after the student confirms a WhatsApp
 // number (lead). Optional ₹299 choice-filling report. Data = last year's official
@@ -382,6 +384,8 @@ const NeetCollegePredictor = () => {
         </section>
       )}
 
+      <PredictorExample />
+
       {/* ---------- Explainer (SEO) ---------- */}
       <section className="mt-14 text-ink/75 dark:text-paper/75 space-y-3">
         <h2 className="font-display text-2xl font-bold text-ink dark:text-paper">How the predictor works</h2>
@@ -401,5 +405,56 @@ const NeetCollegePredictor = () => {
     </div>
   );
 };
+
+// A worked example in plain HTML (prerendered from the All India Quota cutoff
+// data), so search engines and AI tools that don't run JavaScript see real
+// colleges and closing ranks, not just an empty form.
+function PredictorExample() {
+  const initial = useInitialPracticeData();
+  const [aiq, setAiq] = useState<CutoffState | null>(initial.cutoffs?.find((c) => c.code === "AIQ" && c.colleges.length) || null);
+  useEffect(() => {
+    if (aiq) return;
+    let alive = true;
+    api.get("/predictor/cutoff-pages", { params: { state: "all-india-quota" } })
+      .then((r) => alive && setAiq((r.data.states || [])[0] || null)).catch(() => {});
+    return () => { alive = false; };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const open = aiq?.categorySummary.find((x) => x.category === "OPEN");
+  if (!aiq || !open) return null;
+  // A rank that still gets a seat: about 80% of the way to the last General seat, rounded.
+  const rank = Math.max(1000, Math.round((open.last * 0.8) / 1000) * 1000);
+  const list = aiq.colleges
+    .filter((c) => c.closing.OPEN !== undefined && c.closing.OPEN >= rank)
+    .sort((a, b) => a.closing.OPEN! - b.closing.OPEN!)
+    .slice(0, 10);
+  if (!list.length) return null;
+  const marks = marksForRank(rank);
+  return (
+    <section className="mt-14">
+      <h2 className="font-display text-2xl font-bold">Example: government MBBS colleges for AIR {rank.toLocaleString("en-IN")} (General, All India Quota)</h2>
+      <p className="mt-2 text-ink/75 dark:text-paper/75">
+        With an All India Rank of {rank.toLocaleString("en-IN")}{marks ? ` (about ${marks} marks)` : ""} in the General category, these government MBBS colleges closed at or after that rank in {aiq.year} MCC counselling, so they were within reach. Enter your own rank above to see your full list, including your state quota.
+      </p>
+      <div className="mt-4 overflow-x-auto">
+        <table className="w-full text-sm border-collapse">
+          <thead>
+            <tr className="text-left border-b border-ink/15 dark:border-paper/20">
+              <th className="py-2 pr-3">College</th><th className="py-2 text-right">{aiq.year} closing rank (General)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {list.map((c) => (
+              <tr key={c.college} className="border-b border-ink/5 dark:border-paper/10">
+                <td className="py-2 pr-3">{c.college}</td>
+                <td className="py-2 text-right">{c.closing.OPEN!.toLocaleString("en-IN")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-xs text-ink/70 dark:text-paper/70 mt-2">From the official MCC {aiq.year} allotments (regular rounds). Full list: <Link to="/neet-cutoff/all-india-quota" className="underline">All India Quota cutoff {aiq.year}</Link>.</p>
+    </section>
+  );
+}
 
 export default NeetCollegePredictor;

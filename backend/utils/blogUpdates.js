@@ -66,6 +66,18 @@ const SAFE_SCORE = `
 <p><a href="/neet-college-predictor">See the exact colleges your score can get →</a> · <a href="/neet-rank-predictor">Convert your marks to an All India Rank →</a></p>
 </div>`;
 
+// Search Console (Nov 2026, 3 months): this post had 5,243 impressions at
+// position ~5 but 0.46% CTR. The queries are mostly "neet cut off 2026 for mbbs
+// government college <state>", and the post had only an All India Quota table
+// with no link to any state page. This block is a heading + intro; the website
+// renders the state-wise table (live cutoff data, linked to every
+// /neet-cutoff/<state> page) right after it (frontend/src/components/StateCutoffTable.tsx).
+const STATE_INTRO = `
+<div class="yn-state-cutoffs">
+<h2>NEET 2026 cutoff for government MBBS: state-wise</h2>
+<p>85% of government MBBS seats in each state are filled through that state's own counselling, so your state quota cutoff matters more than the All India Quota for most students. The table below shows where the last government MBBS seat for the General category went in each state in 2026. Tap your state for the college-wise and category-wise list.</p>
+</div>`;
+
 const UPDATES = [
   {
     slug: "neet-cutoff-2027",
@@ -89,6 +101,21 @@ const UPDATES = [
     replace: [[
       /<h3>What is a safe score for NEET 2027\?<\/h3>\s*<p>[\s\S]*?<\/p>/,
       "<h3>What is a safe score for NEET 2027?</h3>\n<p>For a government MBBS seat through the All India Quota, aim for about 600+ (General and OBC), 590+ (EWS), 520+ (SC) and 510+ (ST). These are based on 2026 AIQ closing ranks; state quota seats often need less. See the safe score table above and check exact colleges in the <a href=\"/neet-college-predictor\">YNeet NEET College Predictor</a>.</p>",
+    ]],
+  },
+  {
+    slug: "neet-cutoff-2027",
+    marker: "yn-state-cutoffs",
+    // "| YNeet" is added by the site: keep this under ~62 characters.
+    title: "NEET Cutoff 2026 & 2027 Safe Score: State-wise Govt MBBS",
+    metaDescription:
+      "State-wise and All India Quota NEET 2026 cutoff for government MBBS, plus the NEET 2027 safe score: about 600+ General/OBC, 590+ EWS, 520+ SC, 510+ ST. Expected qualifying marks 145–215.",
+    afterMarker: "yn-safe-score-2027",
+    before: STATE_INTRO,
+    after: "",
+    replace: [[
+      /<a href="\/neet-cutoff">NEET cutoff by state<\/a>/,
+      '<a href="#state-cutoffs">NEET 2026 cutoff by state (table below)</a>',
     ]],
   },
 ];

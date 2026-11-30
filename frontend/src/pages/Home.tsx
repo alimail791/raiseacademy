@@ -75,7 +75,7 @@ const Home = () => {
             <p className="mt-4 text-[15px] leading-relaxed">
               Which college can you get? <Link to="/neet-college-predictor" className="font-semibold text-rise-dark dark:text-gold underline">College Predictor</Link>
               {" · "}<Link to="/neet-rank-predictor" className="font-semibold text-rise-dark dark:text-gold underline">Rank Predictor</Link>
-              {" · "}<Link to="/neet-practice" className="font-semibold text-rise-dark dark:text-gold underline">Free PYQs</Link>
+              {" · "}<Link to="/neet-practice" className="font-semibold text-rise-dark dark:text-gold underline">NEET chapter-wise PYQs</Link>
               <br />Run a coaching centre? <Link to="/institutes" className="font-semibold text-rise-dark dark:text-gold underline">Student logins at ₹1,200/year</Link>
             </p>
           </div>

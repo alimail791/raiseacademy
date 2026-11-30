@@ -11,6 +11,7 @@ import NotFound from "./NotFound";
 import { RegionalLinks } from "./RegionalPages";
 import { LANGS, langsForState } from "../i18n/regional";
 import UpdatedOn from "../components/UpdatedOn";
+import { generalMarks } from "../components/StateCutoffTable";
 
 const fmt = (n: number | undefined) => (n === undefined ? "—" : n.toLocaleString("en-IN"));
 const catLabel = (c: string) => (c === "OPEN" ? "General (Open)" : c);
@@ -112,6 +113,36 @@ export const NeetCutoffIndex = () => {
   );
 };
 
+// Three state-specific questions, every number from the cutoff data (FAQPage markup on the page).
+function cutoffFaqs(c: CutoffState, name: string): [string, string][] {
+  const out: [string, string][] = [];
+  const val = (v: number) => {
+    if (c.rankType === "SCORE") return `${fmt(v)} marks`;
+    const m = c.rankType === "AIR" ? generalMarks(c, v) : null;
+    return `${c.rankType === "STATE" ? "state rank" : "All India Rank"} ${fmt(v)}${m ? ` (about ${m} marks)` : ""}`;
+  };
+  if (c.categorySummary.length) {
+    out.push([
+      `What was the NEET ${c.year} cutoff for government MBBS in ${name}?`,
+      `In ${name} NEET ${c.year} counselling, the last government MBBS seat went at ${c.categorySummary.map((x) => `${val(x.last)} for ${catLabel(x.category)}`).join("; ")}. These are regular-round figures; seats for special groups are not included.`,
+    ]);
+  }
+  const top = c.colleges[0];
+  if (top && top.closing.OPEN !== undefined) {
+    out.push([
+      `Which is the most competitive government MBBS college in ${name}?`,
+      `${top.college} closed at ${val(top.closing.OPEN)} for the General (Open) category in ${c.year}, the toughest of the ${c.colleges.length} government MBBS colleges in the list.`,
+    ]);
+  }
+  out.push([
+    c.code === "AIQ" ? "How is the All India Quota different from the state quota?" : `Is the ${name} cutoff the same as the All India Quota cutoff?`,
+    c.code === "AIQ"
+      ? "The All India Quota covers 15% of government MBBS seats in every state and is filled by MCC. The other 85% go through each state's own counselling, where the cutoff is often easier, especially for reserved categories."
+      : `No. 85% of ${name}'s government MBBS seats are filled through ${name} state counselling, using the cutoffs on this page. The other 15% go through the All India Quota (MCC), which has its own, usually tougher, cutoff.`,
+  ]);
+  return out;
+}
+
 export const NeetCutoffState = () => {
   const { state = "" } = useParams();
   const states = useCutoffs(state);
@@ -128,6 +159,10 @@ export const NeetCutoffState = () => {
   const top = c.colleges[0];
   const name = cutoffTitleName(c);
   const higherIsHarder = c.rankType === "SCORE";
+  // AIR lists: show approximate marks (from the NEET 2026 marks-vs-rank curve) next to the rank.
+  const withMarks = c.rankType !== "STATE";
+  const showMarksCol = c.rankType === "AIR";
+  const faqs = cutoffFaqs(c, name);
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
@@ -143,12 +178,24 @@ export const NeetCutoffState = () => {
         {open && top && top.closing.OPEN !== undefined && <>, and the most competitive college, {top.college}, closed at <b>{fmt(top.closing.OPEN)}</b>{c.rankType === "SCORE" ? " marks" : ""}</>}.
       </p>
 
+      {/* Quick answer: Search Console (Nov 2026) showed these pages at positions 5–7 with ~1% CTR
+          for "<state> neet cut off 2026 for mbbs government college"; people want the number. */}
+      <div className="mt-6 rounded-2xl bg-ink text-paper p-5">
+        <p className="font-display font-bold text-lg">{name} NEET {c.year} cutoff at a glance: last government MBBS seat</p>
+        <ul className="mt-2 space-y-1 text-sm">
+          {c.categorySummary.map((x) => {
+            const m = withMarks ? generalMarks(c, x.last) : null;
+            return <li key={x.category}><b>{catLabel(x.category)}:</b> {c.rankType === "SCORE" ? `${fmt(x.last)} marks` : `rank ${fmt(x.last)}`}{m && c.rankType === "AIR" ? ` (about ${m} marks)` : ""}</li>;
+          })}
+        </ul>
+      </div>
+
       <h2 className="font-display text-2xl font-bold mt-8">Category-wise cutoff for government MBBS</h2>
       <div className="mt-3 overflow-x-auto">
         <table className="w-full text-sm border-collapse">
           <thead>
             <tr className="text-left border-b border-ink/15 dark:border-paper/20">
-              <th className="py-2 pr-3">Category</th><th className="py-2 pr-3">Most competitive college</th><th className="py-2 pr-3">Last government seat</th><th className="py-2">Colleges</th>
+              <th className="py-2 pr-3">Category</th><th className="py-2 pr-3">Most competitive college</th><th className="py-2 pr-3">Last government seat</th>{showMarksCol && <th className="py-2 pr-3">About (marks)</th>}<th className="py-2">Colleges</th>
             </tr>
           </thead>
           <tbody>
@@ -157,6 +204,7 @@ export const NeetCutoffState = () => {
                 <td className="py-2 pr-3 font-semibold">{catLabel(x.category)}</td>
                 <td className="py-2 pr-3">{fmt(x.toughest)}</td>
                 <td className="py-2 pr-3">{fmt(x.last)}</td>
+                {showMarksCol && <td className="py-2 pr-3">{generalMarks(c, x.last) ?? "—"}</td>}
                 <td className="py-2">{x.colleges}</td>
               </tr>
             ))}
@@ -199,6 +247,24 @@ export const NeetCutoffState = () => {
         <h2 className="font-display text-2xl font-bold text-ink dark:text-paper">How to read these cutoffs</h2>
         <p>The {valueWord(c)} is the {c.rankType === "SCORE" ? "lowest NEET mark" : "last rank"} that got a seat in that college and category in {c.year}, across the regular counselling rounds. If your {c.rankType === "SCORE" ? "mark is at or above" : "rank is at or better than"} a college's figure, you had a real chance there last year.</p>
         <p>Cutoffs move every year with the number of seats, new colleges and how hard the paper was, so use them as a guide, not a guarantee. Always check the official seat matrix and rules {c.code === "AIQ" || c.code === "DL" ? "on mcc.nic.in" : "on the state counselling website"} before choice filling. YNeet is not connected with MCC or any state counselling authority.</p>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="font-display text-2xl font-bold">{name} NEET cutoff: common questions</h2>
+        <div className="mt-4 space-y-3">
+          {faqs.map(([q, a]) => (
+            <details key={q} className="rounded-2xl border border-ink/10 dark:border-paper/15 p-4">
+              <summary className="cursor-pointer font-semibold">{q}</summary>
+              <p className="mt-2 text-ink/75 dark:text-paper/75">{a}</p>
+            </details>
+          ))}
+        </div>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org", "@type": "FAQPage",
+            mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+          }).replace(/</g, "\\u003c"),
+        }} />
       </section>
 
       {states && states.length > 1 && (

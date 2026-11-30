@@ -4,6 +4,7 @@ import api from "../api/axios";
 import { SITE_ORIGIN } from "../seo";
 import { useInitialBlogData, formatDate, readingMinutes, type BlogPostFull, type BlogSummary } from "../blog/blogData";
 import NotFound from "./NotFound";
+import StateCutoffTable, { STATE_CUTOFF_POSTS, STATE_CUTOFF_MARKER } from "../components/StateCutoffTable";
 
 function setMeta(post: BlogPostFull) {
   const url = `${SITE_ORIGIN}/blog/${post.slug}`;
@@ -62,7 +63,20 @@ const BlogPost = () => {
           {" "}· {readingMinutes(post.bodyHtml)} min read
         </p>
         {post.coverImageUrl && <img src={post.coverImageUrl} alt="" className="w-full rounded-2xl mb-8" />}
-        <div className="blog-content" dangerouslySetInnerHTML={{ __html: post.bodyHtml }} />
+        {(() => {
+          // Posts with a state-wise cutoff block get the live table right after it.
+          const body = post.bodyHtml || "";
+          const at = STATE_CUTOFF_POSTS.includes(post.slug) ? body.indexOf(STATE_CUTOFF_MARKER) : -1;
+          const end = at >= 0 ? body.indexOf("</div>", at) : -1;
+          if (end < 0) return <div className="blog-content" dangerouslySetInnerHTML={{ __html: body }} />;
+          return (
+            <>
+              <div className="blog-content" dangerouslySetInnerHTML={{ __html: body.slice(0, end + 6) }} />
+              <StateCutoffTable />
+              <div className="blog-content" dangerouslySetInnerHTML={{ __html: body.slice(end + 6) }} />
+            </>
+          );
+        })()}
       </article>
 
       <div className="mt-12 p-7 rounded-2xl bg-ink text-paper">

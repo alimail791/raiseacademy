@@ -193,7 +193,7 @@ const PracticeChapter = () => {
               <li key={r.slug}><Link to={`/neet-practice/${r.slug}`} className="text-rise-dark font-semibold hover:underline">{r.chapter} PYQs</Link></li>
             ))}
           </ul>
-          <Link to="/neet-practice" className="inline-block mt-4 text-sm font-semibold underline">All NEET chapters →</Link>
+          <Link to="/neet-practice" className="inline-block mt-4 text-sm font-semibold underline">All NEET chapter-wise PYQs (Physics, Chemistry, Biology) →</Link>
         </section>
       )}
     </div>

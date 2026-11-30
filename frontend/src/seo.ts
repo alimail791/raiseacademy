@@ -99,7 +99,7 @@ export const PAGE_META: Record<string, PageMeta> = {
     description: "NEET UG 2027 exam date and mode (CBT or pen-and-paper) status, what happened in NEET 2026, and the exam pattern: 180 questions, 720 marks, +4/−1, 3 hours. Checked against NTA notices.",
   },
   "/neet-2027-eligibility": {
-    title: "NEET 2027 Eligibility Criteria — Age Limit, 12th Marks, Attempts | YNeet",
+    title: "NEET 2027 Eligibility: Age Limit, 12th Marks % & Attempt Limit | YNeet",
     description: "NEET UG 2027 eligibility: minimum age 17 by 31 Dec 2027, no upper age limit, no attempt limit, 50% PCB for General (40% SC/ST/OBC, 45% PwD), English compulsory. Latest on proposed age limits.",
   },
   "/neet-2027-syllabus": {
@@ -107,8 +107,8 @@ export const PAGE_META: Record<string, PageMeta> = {
     description: "NEET 2027 syllabus: 50 units across Physics (20), Chemistry (20) and Biology (10) from NCERT Class 11 and 12. 2027 syllabus not yet released by NMC; the facts on deleted topics.",
   },
   "/neet-2027-updates": {
-    title: "NEET 2027 Latest Updates — NTA Notification, Syllabus, Exam Date News | YNeet",
-    description: "Every official NEET UG 2027 update from NTA and NMC in one place, newest first: notification, syllabus, exam date, mode and eligibility changes. Updated the same day.",
+    title: "NEET 2027 Latest Update Today: NTA Notice, Exam Date & Syllabus Status | YNeet",
+    description: "Has NTA released the NEET 2027 notification? The current status of the exam date, mode, syllabus and registration, checked on the official NTA website, plus every official NEET UG 2027 update, newest first.",
   },
   "/tamil-nadu-neet-counselling-2027": {
     title: "Tamil Nadu NEET Counselling 2027 — Process, 7.5% Govt School Quota, Reservation | YNeet",
@@ -123,7 +123,7 @@ export const PAGE_META: Record<string, PageMeta> = {
     description: "NEET UG 2027 answer key status, last year's provisional key and objection dates, how to challenge an answer, and a free calculator for your marks out of 720.",
   },
   "/neet-2027-result": {
-    title: "NEET 2027 Result — Date, Scorecard, Qualifying Percentile & Next Steps | YNeet",
+    title: "NEET 2027 Result Date (Expected), Scorecard & Qualifying Marks | YNeet",
     description: "NEET UG 2027 result status, last year's result date, what the scorecard shows, qualifying percentiles by category, and what to do next for counselling.",
   },
   "/neet-counselling-2027": {

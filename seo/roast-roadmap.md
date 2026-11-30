@@ -41,3 +41,17 @@ Checked: the prerendered build of `frontend/` served locally (`serve dist`), plu
 | `/neet-score-calculator` (after result) | 1 | YNeet's NEET coaching plans for droppers |
 
 All use `web-only`, so they're hidden inside the Play Store app (prices policy). Still orphaned in page content: `/neet-parents` (nav and footer only).
+
+## Search Console run (2026-11-30)
+
+Data: GSC export, last 3 months. 662 clicks / 43,194 impressions; weekly clicks 41 → 294 over the last 4 weeks. Average position ~7 but CTR 1.5%: the loss is click-through on page-1 pages, not ranking.
+
+| # | Tier | Issue | Revenue impact | Fix | Owner | Status |
+|---|---|---|---|---|---|---|
+| 1 | REVENUE | `/blog/neet-cutoff-2027`: 5,243 impressions at pos ~5, CTR 0.46%. Queries are "neet cut off 2026 for mbbs government college <state>"; the post had only an AIQ table and no state links | The biggest page by impressions sends almost no one to the cutoff pages or predictor | State-wise 2026 table from live cutoff data, linked to every `/neet-cutoff/<state>` page; title/meta now say "State-wise" (blogUpdates.js + StateCutoffTable.tsx) | agent | shipped |
+| 2 | REVENUE | State cutoff pages at pos 5–7, ~1% CTR; marks only in the title | Searchers want a number they can see | "At a glance" box, approx-marks column (AIR lists), 3 data-built FAQs with FAQPage | agent | shipped |
+| 3 | REVENUE | `/neet-2027-updates` 3,643 impressions, CTR 1.3%; "nta new notice for neet 2027" queries | News queries need a fresh, direct answer | Title matches queries, dated 30 Nov entry (checked neet.nta.nic.in), 5-question FAQ. Eligibility and result titles reworded | agent | shipped |
+| 4 | REVENUE | Question pages: 208 pages, 20 clicks; no structured data | Low value per page | QAPage markup (indexable pages only). Thin pages were already noindexed | agent | shipped |
+| 5 | REVENUE | College Predictor showed no colleges without JavaScript | AI crawlers saw an empty form | Prerendered worked example from AIQ data | agent | shipped |
+| 6 | COMPOUNDING | Blitz: "neet pyq chapter wise" pos 10–22, hub `/neet-practice` pos 20.6 | Ties straight to sign-ups and PYQ books | Hub rewritten (H1, stats from data, per-subject table, how-to, FAQ); stronger anchors from homepage and every chapter page. 30-day link plan: institutes, widgets, WhatsApp Channel | agent + assistant | shipped / next |
+| 7 | COMPOUNDING | "neet mock test" ~68, "neet score calculator" ~52, "college predictor" ~55 | Money keywords off page 1 | Authority problem, not on-page (pages already have FAQs and content). Keep earning links before blitzing these | Akbar | later |

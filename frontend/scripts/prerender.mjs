@@ -17,7 +17,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const ssrEntry = path.join(root, "dist-ssr", "entry-server.js");
 
-const { preloadAllPages, render, metaFor, PAGE_META, SITE_ORIGIN, chapterMeta, paperMeta, questionMeta, schoolHubMeta, cutoffMeta, LANGS, CUTOFF_STATES, langsForState, regionalCutoffMeta, regionalCutoffIndexMeta, regionalWeightageMeta, alternates, NCERT_NOTES, ncertMeta, groupByDate, dailyQuizMeta } = await import(pathToFileURL(ssrEntry).href);
+const { preloadAllPages, render, metaFor, PAGE_META, SITE_ORIGIN, chapterMeta, paperMeta, questionMeta, schoolHubMeta, cutoffMeta, LANGS, CUTOFF_STATES, langsForState, regionalCutoffMeta, regionalCutoffIndexMeta, regionalWeightageMeta, alternates, NCERT_NOTES, ncertMeta, groupByDate, dailyQuizMeta, STATE_CUTOFF_POSTS } = await import(pathToFileURL(ssrEntry).href);
 
 // Pages are code-split (src/lazyPage.tsx): load them all so renderToString
 // renders every page synchronously instead of a Suspense fallback.
@@ -362,6 +362,8 @@ for (const route of routes) {
   const pData = (route === "/neet-practice" || route === "/neet-chapter-wise-weightage") && practiceSummaries.length ? { chapters: practiceSummaries }
     : route === "/neet-question-papers" && paperSummaries.length ? { papers: paperSummaries }
     : route === "/neet-cutoff" && cutoffStates.length ? { cutoffs: cutoffStates }
+    // The College Predictor's worked example (pages/NeetCollegePredictor.tsx) uses the AIQ list.
+    : route === "/neet-college-predictor" && cutoffStates.some((c) => c.code === "AIQ") ? { cutoffs: cutoffStates.filter((c) => c.code === "AIQ") }
     : route === "/neet-quiz-shorts" && quizShorts.length ? { quizShorts }
     : route === "/neet-daily-quiz" && dailyQuizzes.length ? { dailyQuiz: dailyQuizzes[0] }
     : route === "/neet-most-missed-chapters" && missedStats ? { missed: missedStats } : undefined;
@@ -492,7 +494,11 @@ fs.mkdirSync(path.join(dist, "blog-posts"), { recursive: true });
 for (const post of blogPosts) {
   const route = `/blog/${post.slug}`;
   const meta = { title: `${post.title} | YNeet`, description: post.metaDescription || post.excerpt, canonical: `${SITE_ORIGIN}${route}`, image: post.coverImageUrl || undefined };
-  fs.writeFileSync(path.join(dist, "blog-posts", `${post.slug}.html`), pageHtml(route, { post, posts: summaries }, meta));
+  // Posts with a state-wise cutoff table (src/components/StateCutoffTable.tsx) get the
+  // cutoff summaries (no college lists) so the table is real HTML for Google.
+  const pData = STATE_CUTOFF_POSTS.includes(post.slug) && cutoffStates.length
+    ? { cutoffs: cutoffStates.map((c) => ({ ...c, colleges: [] })) } : undefined;
+  fs.writeFileSync(path.join(dist, "blog-posts", `${post.slug}.html`), pageHtml(route, { post, posts: summaries }, meta, pData));
 }
 // Articles published after this build: an indexable shell that loads the
 // article in the browser. The next deploy turns them into real files.

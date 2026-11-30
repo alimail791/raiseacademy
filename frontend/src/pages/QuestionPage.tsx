@@ -156,6 +156,30 @@ const QuestionPage = ({ classNum }: { classNum?: number }) => {
         {!school && <p className="web-only text-sm mt-3 text-paper/75">For Class 11, 12 and droppers, see what the <Link to="/courses" className="text-gold font-semibold underline">YNeet NEET online course</Link> includes.</p>}
       </div>
 
+      {/* Education Q&A markup (one multiple-choice question, its accepted answer and explanation).
+          Thin pages (noindex) get none. */}
+      {!q.noindex && q.options[q.answer - 1] && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org", "@type": "QAPage",
+            mainEntity: {
+              "@type": "Question",
+              name: shorten(q.question.replace(/\s+/g, " "), 110),
+              text: `${q.question}\n${q.options.map((o, k) => `(${LETTERS[k]}) ${o}`).join("\n")}`,
+              eduQuestionType: "Multiple choice",
+              answerCount: 1,
+              about: { "@type": "Thing", name: q.chapter },
+              educationalLevel: school ? `Class ${q.classNum}` : "NEET UG",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: `(${LETTERS[q.answer - 1]}) ${q.options[q.answer - 1]}${q.explanation ? `. ${q.explanation}` : ""}`,
+                url: `${SITE_ORIGIN}${questionPath({ slug: q.slug, classNum: q.classNum })}`,
+              },
+            },
+          }).replace(/</g, "\\u003c"),
+        }} />
+      )}
+
       <AnswerGateSheet open={gate.open} onSkip={gate.skip} onClose={gate.close} chapter={q.chapter} place="question_page" />
 
       {!school && <ChapterFacts q={q} />}

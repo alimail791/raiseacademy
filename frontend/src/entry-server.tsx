@@ -15,6 +15,7 @@ export { chapterMeta, paperMeta, questionMeta, schoolHubMeta, cutoffMeta } from 
 export { LANGS, CUTOFF_STATES, langsForState, regionalCutoffMeta, regionalCutoffIndexMeta, regionalWeightageMeta, alternates } from "./i18n/regional";
 export { NCERT_NOTES, ncertMeta } from "./ncert/notes";
 export { groupByDate, dailyQuizMeta } from "./pages/NeetDailyQuiz";
+export { STATE_CUTOFF_POSTS } from "./components/StateCutoffTable";
 
 export function render(url: string, blogData?: BlogData, practiceData?: PracticeData) {
   return renderToString(

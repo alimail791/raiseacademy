@@ -8,7 +8,7 @@ import { NEET_STEPS } from "./NeetEvents";
 // official-updates log. Facts only from NTA / NMC / TN DME notices; anything not
 // yet announced says so. When NTA or NMC publishes, update the facts here, the
 // UPDATES list below, and LAST_CHECKED.
-const LAST_CHECKED = "24 November 2026";
+const LAST_CHECKED = "30 November 2026";
 
 type QA = [string, string];
 
@@ -331,6 +331,7 @@ export const TnCounselling = () => (
 // Newest first. Add a new entry at the top the day NTA / NMC publishes, and
 // update the matching STATUS row and the related guide page.
 const UPDATES: { date: string; iso: string; tag: string; title: string; body: string }[] = [
+  { date: "30 November 2026", iso: "2026-11-30", tag: "Status", title: "Still no NEET 2027 notification on the NTA website", body: "We checked neet.nta.nic.in on 30 November 2026: it still shows only NEET UG 2026 notices. There is no NEET 2027 information bulletin, registration link or exam date yet. Some websites say the NEET 2027 notification is already out; that is not on the official NTA site, so don't pay or register anywhere else." },
   { date: "24 November 2026", iso: "2026-11-24", tag: "Status", title: "NEET 2027 date, syllabus and notification not yet released", body: "NTA has not announced the NEET UG 2027 exam date, mode or notification, and NMC has not released the 2027 syllabus. Follow the 2026 NMC syllabus until then." },
   { date: "October 2026", iso: "2026-10", tag: "Eligibility", title: "Parliamentary panel recommends NEET age and attempt limits", body: "A parliamentary panel recommended age and attempt limits for NEET. This is only a recommendation; no change has been notified for NEET 2027. Current rules: minimum age 17 by 31 December 2027, no upper age limit, no attempt limit." },
   { date: "16 September 2026", iso: "2026-09-16", tag: "NTA", title: "NTA exam calendar to March 2027 does not list NEET UG 2027", body: "NTA's exam calendar released on 16 September 2026 runs up to March 2027 and does not include NEET UG 2027." },
@@ -349,6 +350,16 @@ const STATUS: [ReactNode, string, string][] = [
   [<Link to="/neet-2027-admit-card" className={link}>Admit card</Link>, "Awaited", "A few days before the exam"],
   [<Link to="/neet-2027-result" className={link}>Result</Link>, "Awaited", "About a month after the exam"],
   [<Link to="/tamil-nadu-neet-counselling-2027" className={link}>TN counselling</Link>, "Awaited", "After the result"],
+];
+
+// Questions people search ("nta new notice for neet 2027", "neet 2027 latest update").
+// Keep the answers in step with UPDATES and STATUS.
+const UPDATE_FAQS: QA[] = [
+  ["Has NTA released the NEET 2027 notification?", `No. As of ${LAST_CHECKED}, the official NTA NEET website (neet.nta.nic.in) shows only NEET UG 2026 notices. There is no NEET 2027 information bulletin or registration link yet.`],
+  ["When will NEET 2027 be held?", "NTA has not announced the date. In recent years NEET UG has been held on the first Sunday of May, so early May 2027 is likely, but wait for the official notice."],
+  ["Is NEET 2027 computer-based?", "The Education Ministry said in May 2026 that NEET would move to computer-based testing, but NTA has not confirmed the mode for 2027. A decision is expected after January 2027."],
+  ["Has the NEET 2027 syllabus changed?", "NMC has not released the NEET 2027 syllabus yet. It is usually published in December. Until then, follow the NEET 2026 syllabus, which had no changes from 2025."],
+  ["When does NEET 2027 registration start?", "Registration opens with the official notification. In recent years that has been in February. Register only on the official NTA website."],
 ];
 
 export const NeetUpdates = () => (
@@ -370,6 +381,8 @@ export const NeetUpdates = () => (
         </article>
       ))}
     </div>
+
+    <Faqs faqs={UPDATE_FAQS} />
 
     <H2>Official sources we track</H2>
     <ul className="mt-4 space-y-1 list-disc pl-5">
