@@ -34,6 +34,25 @@ export const upload = async (req, res, next) => {
   } catch (e) { next(e); }
 };
 
+// PUT /api/instagram-reels/remote (x-remote-key = CLASSCOACH_REELS_KEY; JSON { key, caption, publishAt, videoUrl })
+// classcoach.in hands over its daily promo Reel; posted on YNeet's Instagram at publishAt.
+export const remote = async (req, res, next) => {
+  try {
+    const k = process.env.CLASSCOACH_REELS_KEY;
+    if (!k || req.get("x-remote-key") !== k) return res.status(401).json({ message: "Bad remote key" });
+    const { key, caption, publishAt, videoUrl } = req.body || {};
+    if (!/^classcoach\|[\w|:-]{1,80}$/.test(String(key || "")) || !/^https:\/\/(www\.)?classcoach\.in\//.test(String(videoUrl || ""))) return res.status(400).json({ message: "Bad key or videoUrl" });
+    const when = publishAt ? new Date(publishAt) : new Date();
+    if (isNaN(when)) return res.status(400).json({ message: "Bad publishAt" });
+    const existing = await InstaReel.findOne({ key });
+    if (existing && existing.status !== "pending") return res.json({ ok: true, key, status: existing.status, note: "Already handled; not replaced" });
+    await InstaReel.updateOne({ key }, {
+      $set: { date: when.toISOString().slice(0, 10), subject: "ClassCoach", chapter: "", caption: String(caption || "").slice(0, 2200), remoteUrl: String(videoUrl), publishAt: when, status: "pending", containerId: "", attempts: 0, error: "" },
+    }, { upsert: true });
+    res.json({ ok: true, key, publishAt: when, note: existing ? "Replaced" : "Queued", instagramConnected: igConfigured() });
+  } catch (e) { next(e); }
+};
+
 // GET /api/instagram-reels/video/:id.mp4 — public, so Instagram can fetch the video.
 export const video = async (req, res, next) => {
   try {
@@ -52,7 +71,7 @@ export const status = async (req, res, next) => {
     if (!keyOk(req)) return res.status(401).json({ message: "Bad upload key" });
     let account = null, error = "";
     if (igConfigured()) { try { const a = await getAuth(); account = { username: a.username, userId: a.userId, tokenRefreshedAt: a.refreshedAt }; } catch (e) { error = e.message; } }
-    if (req.query.run === "1" && reelsEnabled()) await tick();
+    if (req.query.run === "1") await tick();
     const reels = await InstaReel.find().sort({ createdAt: -1 }).limit(12).select("key status publishAt postedAt permalink attempts error").lean();
     res.json({ connected: igConfigured(), reelsEnabled: reelsEnabled(), account, error, reels });
   } catch (e) { next(e); }

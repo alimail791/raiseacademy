@@ -19,7 +19,7 @@ const LATE_MS = 3 * 3600 * 1000; // older than this when first seen (e.g. before
 
 export const reelsBucket = () => new mongoose.mongo.GridFSBucket(mongoose.connection.db, { bucketName: "reels" });
 const publicBase = () => (process.env.PUBLIC_API_URL || "https://raiseacademy-production.up.railway.app/api").replace(/\/$/, "");
-export const videoUrl = (r) => `${publicBase()}/instagram-reels/video/${r._id}.mp4`;
+export const videoUrl = (r) => r.remoteUrl || `${publicBase()}/instagram-reels/video/${r._id}.mp4`;
 export const igConfigured = () => !!process.env.IG_ACCESS_TOKEN;
 
 export async function ig(path, { method = "GET", token, body } = {}) {
@@ -112,7 +112,8 @@ export async function tick() {
   } finally { running = false; }
 }
 
-// Daily Reels are switched off (Dec 2026). Set IG_REELS_ENABLED=1 on Railway to turn them back on.
+// Daily NEET quiz Reels are switched off (Dec 2026). Set IG_REELS_ENABLED=1 on Railway to turn them back on.
+// ClassCoach's daily promo Reels still post (handed over by classcoach.in, see /remote).
 // The Instagram connection itself stays: the weekly promo posters (utils/socialPosters.js) use it.
 export const reelsEnabled = () => process.env.IG_REELS_ENABLED === "1";
 
@@ -131,11 +132,10 @@ export function startInstagramReelsJob() {
     })
     .catch((e) => console.warn(`Instagram: NOT connected — ${e.message}`)), 15 * 1000);
   if (!reelsEnabled()) {
-    console.log("Instagram: daily Reels are OFF (set IG_REELS_ENABLED=1 to turn on)");
-    // Anything already queued is not posted.
-    setTimeout(() => InstaReel.updateMany({ status: { $in: ["pending", "posting"] } }, { $set: { status: "skipped", error: "Daily Reels switched off" } })
+    console.log("Instagram: daily NEET Reels are OFF (set IG_REELS_ENABLED=1 to turn on); ClassCoach promo Reels still post");
+    // Queued NEET Reels are not posted.
+    setTimeout(() => InstaReel.updateMany({ status: { $in: ["pending", "posting"] }, remoteUrl: { $in: ["", null] } }, { $set: { status: "skipped", error: "Daily Reels switched off" } })
       .then((r) => r.modifiedCount && console.log(`Instagram: ${r.modifiedCount} queued Reel(s) skipped`)).catch(() => {}), 30 * 1000);
-    return;
   }
   setTimeout(tick, 30 * 1000);
   setInterval(tick, TICK_MS);

@@ -10,6 +10,7 @@ const instaReelSchema = new mongoose.Schema(
     chapter: { type: String, default: "" },
     caption: { type: String, default: "" },
     fileId: { type: mongoose.Schema.Types.ObjectId }, // GridFS bucket "reels"
+    remoteUrl: { type: String, default: "" }, // ClassCoach promo Reels: Instagram fetches the video from classcoach.in
     bytes: { type: Number, default: 0 },
     publishAt: { type: Date },
     status: { type: String, enum: ["pending", "posting", "posted", "failed", "skipped"], default: "pending" },
