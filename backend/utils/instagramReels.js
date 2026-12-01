@@ -22,7 +22,7 @@ const publicBase = () => (process.env.PUBLIC_API_URL || "https://raiseacademy-pr
 export const videoUrl = (r) => `${publicBase()}/instagram-reels/video/${r._id}.mp4`;
 export const igConfigured = () => !!process.env.IG_ACCESS_TOKEN;
 
-async function ig(path, { method = "GET", token, body } = {}) {
+export async function ig(path, { method = "GET", token, body } = {}) {
   const url = new URL(path.startsWith("http") ? path : `${graphFor(token)}${path}`);
   if (method === "GET") url.searchParams.set("access_token", token);
   const res = await fetch(url, {

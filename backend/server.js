@@ -21,9 +21,11 @@ import predictorRoutes from "./routes/predictorRoutes.js";
 import booksRoutes from "./routes/booksRoutes.js";
 import youtubeShortsRoutes from "./routes/youtubeShortsRoutes.js";
 import instagramReelsRoutes from "./routes/instagramReelsRoutes.js";
+import socialPostersRoutes from "./routes/socialPostersRoutes.js";
 import widgetRoutes from "./routes/widgetRoutes.js";
 import trackRoutes from "./routes/trackRoutes.js";
 import { startInstagramReelsJob } from "./utils/instagramReels.js";
+import { startSocialPostersJob } from "./utils/socialPosters.js";
 import { seedBundledCutoffs, cutoffPagesCache } from "./controllers/predictorController.js";
 import { warmCompare } from "./controllers/compareController.js";
 import questionReportRoutes from "./routes/questionReportRoutes.js";
@@ -83,6 +85,7 @@ app.use("/api/predictor", predictorRoutes);
 app.use("/api/books", booksRoutes);
 app.use("/api/youtube-shorts", youtubeShortsRoutes);
 app.use("/api/instagram-reels", instagramReelsRoutes);
+app.use("/api/social-posters", socialPostersRoutes);
 app.use("/api/widgets", widgetRoutes);
 app.use("/api/question-reports", questionReportRoutes);
 app.use("/api/sales-partners", salesPartnerRoutes);
@@ -95,6 +98,7 @@ const PORT = process.env.PORT || 5000;
 connectDB().then(() => {
   app.listen(PORT, () => console.log(`YNeet API running on port ${PORT}`));
   startInstagramReelsJob(); // daily NEET quiz Reels → Instagram (needs IG_ACCESS_TOKEN)
+  startSocialPostersJob(); // weekly promo posters (Fri YNeet, Sun ClassCoach, 7 PM) → Instagram + Facebook Page
   startParentWhatsAppJob(); // weekly WhatsApp progress report to institute students' parents
   startRenewalReminderJob(); // monthly institute plans: renewal reminder emails
   startAllIndiaReportJob(); // Monday: All-India NEET Mock results email to every institute
