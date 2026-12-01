@@ -112,6 +112,10 @@ export async function tick() {
   } finally { running = false; }
 }
 
+// Daily Reels are switched off (Dec 2026). Set IG_REELS_ENABLED=1 on Railway to turn them back on.
+// The Instagram connection itself stays: the weekly promo posters (utils/socialPosters.js) use it.
+export const reelsEnabled = () => process.env.IG_REELS_ENABLED === "1";
+
 export function startInstagramReelsJob() {
   // Say in the logs whether Instagram is connected, and as which account.
   if (igConfigured()) setTimeout(() => getAuth()
@@ -126,6 +130,13 @@ export function startInstagramReelsJob() {
       console.log(`Instagram: connected as @${a.username || "?"} (id ${a.userId}, ${fbToken(a.token) ? "Facebook" : "Instagram"} token${exp})`);
     })
     .catch((e) => console.warn(`Instagram: NOT connected — ${e.message}`)), 15 * 1000);
+  if (!reelsEnabled()) {
+    console.log("Instagram: daily Reels are OFF (set IG_REELS_ENABLED=1 to turn on)");
+    // Anything already queued is not posted.
+    setTimeout(() => InstaReel.updateMany({ status: { $in: ["pending", "posting"] } }, { $set: { status: "skipped", error: "Daily Reels switched off" } })
+      .then((r) => r.modifiedCount && console.log(`Instagram: ${r.modifiedCount} queued Reel(s) skipped`)).catch(() => {}), 30 * 1000);
+    return;
+  }
   setTimeout(tick, 30 * 1000);
   setInterval(tick, TICK_MS);
 }

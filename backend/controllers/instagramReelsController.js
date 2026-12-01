@@ -1,5 +1,5 @@
 import InstaReel from "../models/InstaReel.js";
-import { reelsBucket, igConfigured, getAuth, tick } from "../utils/instagramReels.js";
+import { reelsBucket, igConfigured, getAuth, tick, reelsEnabled } from "../utils/instagramReels.js";
 
 const keyOk = (req) => process.env.BOOKS_UPLOAD_KEY && req.get("x-upload-key") === process.env.BOOKS_UPLOAD_KEY;
 const SUBJECTS = ["Physics", "Chemistry", "Biology"];
@@ -10,6 +10,7 @@ const SUBJECTS = ["Physics", "Chemistry", "Biology"];
 export const upload = async (req, res, next) => {
   try {
     if (!keyOk(req)) return res.status(401).json({ message: "Bad upload key" });
+    if (!reelsEnabled()) return res.json({ ok: true, note: "Daily Reels are switched off; not queued" });
     if (!Buffer.isBuffer(req.body) || req.body.length < 10000 || req.body.subarray(4, 8).toString() !== "ftyp") return res.status(400).json({ message: "Body must be an MP4" });
     let m = {};
     try { m = JSON.parse(Buffer.from(req.get("x-reel-meta") || "", "base64").toString("utf8") || "{}"); } catch { /* keep {} */ }
@@ -51,8 +52,8 @@ export const status = async (req, res, next) => {
     if (!keyOk(req)) return res.status(401).json({ message: "Bad upload key" });
     let account = null, error = "";
     if (igConfigured()) { try { const a = await getAuth(); account = { username: a.username, userId: a.userId, tokenRefreshedAt: a.refreshedAt }; } catch (e) { error = e.message; } }
-    if (req.query.run === "1") await tick();
+    if (req.query.run === "1" && reelsEnabled()) await tick();
     const reels = await InstaReel.find().sort({ createdAt: -1 }).limit(12).select("key status publishAt postedAt permalink attempts error").lean();
-    res.json({ connected: igConfigured(), account, error, reels });
+    res.json({ connected: igConfigured(), reelsEnabled: reelsEnabled(), account, error, reels });
   } catch (e) { next(e); }
 };
