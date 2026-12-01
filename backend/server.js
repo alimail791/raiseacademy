@@ -12,6 +12,7 @@ import contactRoutes from "./routes/contactRoutes.js";
 import contentRoutes from "./routes/contentRoutes.js";
 import instituteRoutes from "./routes/instituteRoutes.js";
 import { startParentWhatsAppJob } from "./utils/parentWhatsApp.js";
+import { startParentAlertsJob } from "./utils/parentAlerts.js";
 import { startRenewalReminderJob } from "./controllers/instituteBillingController.js";
 import { startAllIndiaReportJob } from "./utils/allIndiaInstitutes.js";
 import { startSignupFollowupJob } from "./utils/signupFollowup.js";
@@ -100,6 +101,7 @@ connectDB().then(() => {
   startInstagramReelsJob(); // daily NEET quiz Reels → Instagram (needs IG_ACCESS_TOKEN)
   startSocialPostersJob(); // weekly promo posters (Fri YNeet, Sun ClassCoach, 7 PM) → Instagram + Facebook Page
   startParentWhatsAppJob(); // weekly WhatsApp progress report to institute students' parents
+  startParentAlertsJob(); // daily 18:30 IST: "hasn't practised" + plan-ending WhatsApp to parents
   startRenewalReminderJob(); // monthly institute plans: renewal reminder emails
   startAllIndiaReportJob(); // Monday: All-India NEET Mock results email to every institute
   startSignupFollowupJob(); // "finish your sign-up" emails (1 h, then 2 days later) — replaces the old Google-lead reminder
