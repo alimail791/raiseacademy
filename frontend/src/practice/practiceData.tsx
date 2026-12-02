@@ -56,6 +56,7 @@ export type QuestionPageData = PracticeQuestion & {
   } | null;
   // Class 6–10 pages: the chapter's question count and the class's other chapters in this subject (build time).
   schoolInfo?: { chapterCount: number; chapters: { slug: string; chapter: string; count: number }[] } | null;
+  datePublished?: string | null; // when the question was added to the bank (ISO)
   noindex?: boolean; // a thin page (no real explanation yet): built, but kept out of Google
 };
 // Class 6–10 hub (/class-<n>-questions): chapters with links to their questions.

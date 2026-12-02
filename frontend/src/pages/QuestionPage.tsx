@@ -33,6 +33,9 @@ function setMeta(q: QuestionPageData) {
   set('link[rel="canonical"]', "href", url, () => { const l = document.createElement("link"); l.setAttribute("rel", "canonical"); return l; });
 }
 
+// Author for the Q&A markup: the questions are written and checked by YNeet.
+const YNEET_ORG = { "@type": "Organization", name: "YNeet", url: SITE_ORIGIN };
+
 // classNum set → a Class 6–10 page (/class-<n>-questions/<slug>); otherwise NEET.
 const QuestionPage = ({ classNum }: { classNum?: number }) => {
   const { slug = "" } = useParams();
@@ -170,8 +173,13 @@ const QuestionPage = ({ classNum }: { classNum?: number }) => {
               answerCount: 1,
               about: { "@type": "Thing", name: q.chapter },
               educationalLevel: school ? `Class ${q.classNum}` : "NEET UG",
+              author: YNEET_ORG,
+              ...(q.datePublished ? { datePublished: q.datePublished } : {}),
               acceptedAnswer: {
                 "@type": "Answer",
+                author: YNEET_ORG,
+                upvoteCount: 0,
+                ...(q.datePublished ? { datePublished: q.datePublished } : {}),
                 text: `(${LETTERS[q.answer - 1]}) ${q.options[q.answer - 1]}${q.explanation ? `. ${q.explanation}` : ""}`,
                 url: `${SITE_ORIGIN}${questionPath({ slug: q.slug, classNum: q.classNum })}`,
               },
