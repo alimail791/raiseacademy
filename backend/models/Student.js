@@ -56,6 +56,10 @@ const studentSchema = new mongoose.Schema(
     // the parent was already sent a payment reminder for (YYYY-MM-DD).
     lastInactiveWaSent: { type: Date },
     parentPayWaFor: { type: String },
+    // utils/parentAsk.js: "add your parent's WhatsApp" asks to existing students
+    parentAskCount: { type: Number },
+    parentAskLast: { type: Date },
+    parentAskOptOut: { type: Boolean },
 
     // Set when the student proved this WhatsApp number with an OTP (WhatsApp sign-up/login).
     // YNeet reads it via /auth/me and skips its own 3-day verification step.

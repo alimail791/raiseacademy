@@ -13,6 +13,7 @@ import contentRoutes from "./routes/contentRoutes.js";
 import instituteRoutes from "./routes/instituteRoutes.js";
 import { startParentWhatsAppJob } from "./utils/parentWhatsApp.js";
 import { startParentAlertsJob } from "./utils/parentAlerts.js";
+import { startParentAskJob, parentAskRoutes } from "./utils/parentAsk.js";
 import { startRenewalReminderJob } from "./controllers/instituteBillingController.js";
 import { startAllIndiaReportJob } from "./utils/allIndiaInstitutes.js";
 import { startSignupFollowupJob } from "./utils/signupFollowup.js";
@@ -87,6 +88,7 @@ app.use("/api/books", booksRoutes);
 app.use("/api/youtube-shorts", youtubeShortsRoutes);
 app.use("/api/instagram-reels", instagramReelsRoutes);
 app.use("/api/social-posters", socialPostersRoutes);
+app.use("/api/parent-ask", parentAskRoutes);
 app.use("/api/widgets", widgetRoutes);
 app.use("/api/question-reports", questionReportRoutes);
 app.use("/api/sales-partners", salesPartnerRoutes);
@@ -102,6 +104,7 @@ connectDB().then(() => {
   startSocialPostersJob(); // weekly promo posters (Fri YNeet, Sun ClassCoach, 7 PM) → Instagram + Facebook Page
   startParentWhatsAppJob(); // weekly WhatsApp progress report to institute students' parents
   startParentAlertsJob(); // daily 18:30 IST: "hasn't practised" + plan-ending WhatsApp to parents
+  startParentAskJob(); // daily 17:00 IST: ask existing students for a parent's WhatsApp (email + WhatsApp, max 3 times)
   startRenewalReminderJob(); // monthly institute plans: renewal reminder emails
   startAllIndiaReportJob(); // Monday: All-India NEET Mock results email to every institute
   startSignupFollowupJob(); // "finish your sign-up" emails (1 h, then 2 days later) — replaces the old Google-lead reminder

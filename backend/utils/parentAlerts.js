@@ -23,6 +23,17 @@ const PAY_BASE = () => (process.env.YNEET_APP_URL || "https://app.yneet.in").rep
 const RUN_AT_UTC_MIN = 13 * 60; // 18:30 IST — after school, when students are home
 
 export const TEMPLATES = {
+  // Sent to the STUDENT by utils/parentAsk.js (existing users without a parent's number).
+  addParent: {
+    name: "yneet_add_parent",
+    language: "en",
+    category: "MARKETING",
+    components: [
+      { type: "BODY", text: "Hi {{1}}, add your parent's WhatsApp number to YNeet in 10 seconds. Every week they will get a short free report of your study days, test scores and the chapters to work on. Tap below to add it. No login needed.", example: { body_text: [["Priya"]] } },
+      { type: "FOOTER", text: "Not interested? Just ignore this message." },
+      { type: "BUTTONS", buttons: [{ type: "URL", text: "Add parent's number", url: "https://app.yneet.in/add-parent/{{1}}", example: ["https://app.yneet.in/add-parent/65f1a2b3c4d5e6f708192a3b.abcdEFGH12345678"] }] },
+    ],
+  },
   inactive: {
     name: "yneet_parent_inactive",
     language: "en",
@@ -56,7 +67,7 @@ async function graph(path, { method = "GET", body } = {}) {
 
 // name → status (APPROVED / PENDING / REJECTED / missing), cached 30 minutes.
 let statusCache = { at: 0, map: {} };
-async function templateStatuses(force = false) {
+export async function templateStatuses(force = false) {
   if (!force && Date.now() - statusCache.at < 30 * 60e3) return statusCache.map;
   const map = {};
   for (const t of Object.values(TEMPLATES)) {
@@ -88,7 +99,7 @@ export async function ensureParentTemplates() {
   return map;
 }
 
-async function send(kind, phone, bodyParams, buttonParam) {
+export async function send(kind, phone, bodyParams, buttonParam) {
   const t = TEMPLATES[kind];
   const components = [{ type: "body", parameters: bodyParams.map((text) => ({ type: "text", text: String(text).replace(/\s+/g, " ").trim().slice(0, 100) || "—" })) }];
   if (buttonParam) components.push({ type: "button", sub_type: "url", index: "0", parameters: [{ type: "text", text: buttonParam }] });
