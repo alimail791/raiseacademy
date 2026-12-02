@@ -8,6 +8,10 @@ import { sendEmail } from "./sendEmail.js";
 import { waConfigured, normalizePhone } from "./parentWhatsApp.js";
 import { send as sendTemplate, templateStatuses, TEMPLATES } from "./parentAlerts.js";
 import { relabelChannel } from "./signupSource.js";
+import PredictorLead from "../models/PredictorLead.js";
+import WidgetSite from "../models/WidgetSite.js";
+import { FeatureClick } from "./featureLinks.js";
+import { weekIndex as tipWeekIndex, studentTip } from "./featureTips.js";
 
 // Weekly growth summary — every Monday 9:00 IST, for the last full week (Mon–Sun),
 // compared with the week before. Sent by email to ADMIN_EMAIL (or GROWTH_REPORT_EMAIL),
@@ -58,6 +62,36 @@ async function studentNumbers(from, to) {
   return { signups: signups.length, byChannel, byTeacher, visitors, started, completed, parentAsks, inactiveAlerts, posters, reels };
 }
 
+// Feature tips, teacher promos, PYQ book sales, predictor use and widget spread.
+async function featureNumbers(from, to) {
+  const range = { $gte: from, $lt: to };
+  const tipWeek = tipWeekIndex(from.getTime() + 5 * DAY + 12 * 3600e3); // that week's Saturday
+  const [clicks, books, predictorLeads, newSites, sitesTotal, tipEmails, tipWa, parentTips] = await Promise.all([
+    FeatureClick.aggregate([{ $match: { at: range } }, { $group: { _id: { topic: "$topic", src: "$src" }, n: { $sum: 1 } } }]),
+    PredictorLead.aggregate([{ $unwind: "$bookPayments" }, { $match: { "bookPayments.paidAt": range } }, { $group: { _id: null, n: { $sum: 1 }, revenue: { $sum: "$bookPayments.amount" } } }]),
+    PredictorLead.countDocuments({ createdAt: range }),
+    WidgetSite.find({ firstSeen: range }).select("host widget").lean(),
+    WidgetSite.distinct("host"),
+    Student.countDocuments({ tipEmailWeek: tipWeek }),
+    Student.countDocuments({ tipWaWeek: tipWeek }),
+    Student.countDocuments({ parentTipWeek: tipWeek }),
+  ]);
+  const who = (src) => (["se", "sw"].includes(src) ? "students" : src === "pw" ? "parents" : ["te", "tw"].includes(src) ? "teachers" : "other");
+  const byTopic = {};
+  for (const c of clicks) {
+    const t = (byTopic[c._id.topic] ||= { students: 0, parents: 0, teachers: 0, other: 0 });
+    t[who(c._id.src)] += c.n;
+  }
+  const b = books[0] || {};
+  return {
+    tipWeek, tipTopic: tipWeek >= 0 ? studentTip(tipWeek).topic : null,
+    tipsSent: { email: tipEmails, wa: tipWa, parents: parentTips },
+    byTopic, clicks: clicks.reduce((a, c) => a + c.n, 0),
+    bookSales: b.n || 0, bookRevenue: b.revenue || 0, predictorLeads,
+    newSites: [...new Set(newSites.map((x) => x.host))], sitesTotal: sitesTotal.length,
+  };
+}
+
 export async function buildGrowthReport(now = new Date()) {
   const end = weekStart(now), start = new Date(end - 7 * DAY), prevStart = new Date(start - 7 * DAY);
   const [cur, prev] = await Promise.all([studentNumbers(start, end), studentNumbers(prevStart, start)]);
@@ -69,7 +103,8 @@ export async function buildGrowthReport(now = new Date()) {
   const snap = await getSetting(SNAP_KEY, {});
   const parentsAdded = snap.parents != null ? parentsNow - snap.parents : null;
   const teacherLinked = Object.values(cur.byTeacher).reduce((a, b) => a + b, 0);
-  return { start, end, cur, prev, ycur, yprev, parentsNow, parentsAdded, teacherLinked, snapAt: snap.at };
+  const [feat, featPrev] = await Promise.all([featureNumbers(start, end), featureNumbers(prevStart, start)]).catch(() => [null, null]);
+  return { start, end, cur, prev, ycur, yprev, parentsNow, parentsAdded, teacherLinked, snapAt: snap.at, feat, featPrev };
 }
 
 const delta = (a, b) => (b == null || a == null ? "" : a === b ? " (same)" : ` (${a > b ? "▲" : "▼"} ${Math.abs(a - b)} vs last week)`);
@@ -108,6 +143,15 @@ export function reportHtml(r) {
     row("“Hasn't practised” alerts to parents", r.cur.inactiveAlerts),
     row("Plan lengths bought", Object.entries(p.byMonths || {}).map(([m, n]) => `${m} mo × ${n}`).join(", ") || "—"),
   ])}
+  ${r.feat ? table("Feature tips, teacher promos & tools", [
+    row("Tip this week (students)", r.feat.tipTopic || "—", `${r.feat.tipsSent.email} emails · ${r.feat.tipsSent.wa} WhatsApp · ${r.feat.tipsSent.parents} parents`),
+    row("Clicks on tip & promo links", r.feat.clicks, delta(r.feat.clicks, r.featPrev?.clicks)),
+    ...Object.entries(r.feat.byTopic).sort((a, b) => (b[1].students + b[1].parents + b[1].teachers) - (a[1].students + a[1].parents + a[1].teachers)).slice(0, 10)
+      .map(([t, c]) => row(`&nbsp;&nbsp;↳ ${esc(t)}`, c.students + c.parents + c.teachers + c.other, `students ${c.students} · parents ${c.parents} · teachers ${c.teachers}`)),
+    row("PYQ book sales", `${r.feat.bookSales} · ${inr(r.feat.bookRevenue)}`, delta(r.feat.bookSales, r.featPrev?.bookSales)),
+    row("College Predictor leads", r.feat.predictorLeads, delta(r.feat.predictorLeads, r.featPrev?.predictorLeads)),
+    row("New websites showing YNeet widgets", r.feat.newSites.length, `${r.feat.sitesTotal} sites in total${r.feat.newSites.length ? ": " + esc(r.feat.newSites.slice(0, 6).join(", ")) : ""}`),
+  ]) : ""}
   ${r.ycur?.error || p.error ? `<p style="color:#b45309;font-size:12px">Note: some YNeet numbers could not be read (${esc(r.ycur?.error || p.error)}).</p>` : ""}
   <p style="color:#888;font-size:12px;margin-top:24px">Sent every Monday 9 AM by the Raise Academy backend (utils/growthReport.js).</p>
 </div>`;

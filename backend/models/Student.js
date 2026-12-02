@@ -60,6 +60,11 @@ const studentSchema = new mongoose.Schema(
     parentAskCount: { type: Number },
     parentAskLast: { type: Date },
     parentAskOptOut: { type: Boolean },
+    // utils/featureTips.js: last tip week sent per channel, and email unsubscribe
+    tipEmailWeek: { type: Number },
+    tipWaWeek: { type: Number },
+    parentTipWeek: { type: Number },
+    tipsOptOut: { type: Boolean },
 
     // Set when the student proved this WhatsApp number with an OTP (WhatsApp sign-up/login).
     // YNeet reads it via /auth/me and skips its own 3-day verification step.

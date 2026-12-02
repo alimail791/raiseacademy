@@ -23,6 +23,27 @@ const PAY_BASE = () => (process.env.YNEET_APP_URL || "https://app.yneet.in").rep
 const RUN_AT_UTC_MIN = 13 * 60; // 18:30 IST — after school, when students are home
 
 export const TEMPLATES = {
+  // Weekly feature tips (utils/featureTips.js): students every 2nd week, parents every 2nd week.
+  studentTip: {
+    name: "yneet_weekly_tip",
+    language: "en",
+    category: "MARKETING",
+    components: [
+      { type: "BODY", text: "Hi {{1}}, this week's YNeet tip: {{2}}\n\nTap below to open it.", example: { body_text: [["Priya", "the free NEET College Predictor shows colleges for your score, for All-India quota and 10 state quotas."]] } },
+      { type: "FOOTER", text: "Reply STOP to stop YNeet messages" },
+      { type: "BUTTONS", buttons: [{ type: "URL", text: "Open on YNeet", url: "https://raiseacademy-production.up.railway.app/api/go/{{1}}", example: ["https://raiseacademy-production.up.railway.app/api/go/predictor?s=sw&r=65f1a2b3c4d5e6f708192a3b"] }] },
+    ],
+  },
+  parentTip: {
+    name: "yneet_parent_tip",
+    language: "en",
+    category: "MARKETING",
+    components: [
+      { type: "BODY", text: "Hello, a free YNeet tool for {{1}}'s NEET plan: {{2}}\n\nTap below to open it.", example: { body_text: [["Priya", "Compare Colleges shows fees and details of medical colleges side by side, to plan your child's counselling choices."]] } },
+      { type: "FOOTER", text: "Reply STOP to stop YNeet messages" },
+      { type: "BUTTONS", buttons: [{ type: "URL", text: "Open on YNeet", url: "https://raiseacademy-production.up.railway.app/api/go/{{1}}", example: ["https://raiseacademy-production.up.railway.app/api/go/compare?s=pw&r=65f1a2b3c4d5e6f708192a3b"] }] },
+    ],
+  },
   // Weekly growth summary to the owner (utils/growthReport.js, OWNER_WHATSAPP).
   ownerSummary: {
     name: "owner_weekly_summary",
@@ -108,7 +129,23 @@ export async function ensureParentTemplates() {
   return map;
 }
 
+// Numbers that replied STOP to the WhatsApp bot (same number) — never message them.
+// WA-bot GET /internal/optouts, shared key OPTOUT_SHARE_KEY; cached 30 minutes.
+let optCache = { at: 0, set: new Set() };
+export async function optedOut(phone) {
+  const url = process.env.WA_BOT_URL, key = process.env.OPTOUT_SHARE_KEY;
+  if (url && key && Date.now() - optCache.at > 30 * 60e3) {
+    try {
+      const r = await fetch(`${url.replace(/\/$/, "")}/internal/optouts?product=yneet`, { headers: { "x-optout-key": key }, signal: AbortSignal.timeout(15000) });
+      if (r.ok) optCache = { at: Date.now(), set: new Set((await r.json()).phones || []) };
+    } catch { /* keep the last list */ }
+  }
+  return optCache.set.has(normalizePhone(phone));
+}
+
+// Returns null (sends nothing) for numbers that opted out.
 export async function send(kind, phone, bodyParams, buttonParam) {
+  if (await optedOut(phone)) return null;
   const t = TEMPLATES[kind];
   const components = [{ type: "body", parameters: bodyParams.map((text) => ({ type: "text", text: String(text).replace(/\s+/g, " ").trim().slice(0, 100) || "—" })) }];
   if (buttonParam) components.push({ type: "button", sub_type: "url", index: "0", parameters: [{ type: "text", text: buttonParam }] });

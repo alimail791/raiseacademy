@@ -1,0 +1,74 @@
+import express from "express";
+import mongoose from "mongoose";
+import { yneetPost } from "./yneetSync.js";
+
+// Tracked links for feature tips and teacher promos:
+//   https://raiseacademy-production.up.railway.app/api/go/<topic>?s=<source>&r=<ref>
+// logs one FeatureClick, then redirects to the page with UTM tags, so the weekly
+// growth summary can show which message brought clicks and sign-ups.
+//   s  se = student email · sw = student WhatsApp · pw = parent WhatsApp
+//      te = ClassCoach teacher email · tw = ClassCoach teacher WhatsApp
+//   r  student id (refer link) or t<teacherId> (sign-ups credited to that teacher)
+
+const KEEP = 400 * 24 * 3600;
+const featureClickSchema = new mongoose.Schema({
+  topic: { type: String, index: true },
+  src: { type: String, default: "" },
+  ref: { type: String, default: "" },
+  at: { type: Date, default: Date.now, index: { expireAfterSeconds: KEEP } },
+});
+export const FeatureClick = mongoose.models.FeatureClick || mongoose.model("FeatureClick", featureClickSchema);
+
+const Y = "https://www.yneet.in";
+const CC = "https://www.classcoach.in";
+export const TOPICS = {
+  home: `${Y}/`,
+  register: `${Y}/register`,
+  books: `${Y}/neet-pyq-books`,
+  predictor: `${Y}/neet-college-predictor`,
+  rank: `${Y}/neet-rank-predictor`,
+  compare: `${Y}/neet-compare-colleges`,
+  registration: `${Y}/neet-registration`,
+  tools: `${Y}/neet-tools`,
+  weightage: `${Y}/neet-chapter-wise-weightage`,
+  institutes: `${Y}/institutes`,
+  widgets: `${Y}/neet-question-widget`,
+  wpplugin: "https://wordpress.org/plugins/raise-academy-medical-exam-widgets/",
+  partner: `${CC}/yneet`,
+  career: `${CC}/career`,
+  refer: `${Y}/register`, // replaced by the student's own invite link
+};
+const SRC = { se: ["yneet_tips", "email"], sw: ["yneet_tips", "whatsapp"], pw: ["yneet_parent_tips", "whatsapp"], te: ["classcoach", "email"], tw: ["classcoach", "whatsapp"] };
+
+const base = () => (process.env.PUBLIC_API_URL || "https://raiseacademy-production.up.railway.app/api").replace(/\/$/, "");
+// Link to put in a message. For WhatsApp URL buttons, the part after /go/ is the button's variable.
+export const goUrl = (topic, src, ref = "") => `${base()}/go/${goSuffix(topic, src, ref)}`;
+export const goSuffix = (topic, src, ref = "") => `${topic}?s=${src}${ref ? `&r=${encodeURIComponent(ref)}` : ""}`;
+
+function withUtm(url, topic, src, ref) {
+  if (!/yneet\.in|classcoach\.in/.test(url)) return url;
+  const [source, medium] = SRC[src] || ["yneet_tips", "other"];
+  const u = new URL(url);
+  u.searchParams.set("utm_source", source);
+  u.searchParams.set("utm_medium", medium);
+  // Teacher links keep utm_campaign=t<id>, which credits sign-ups to that teacher.
+  u.searchParams.set("utm_campaign", /^t\d+$/.test(ref) ? ref : `tip_${topic}`);
+  u.searchParams.set("utm_content", topic);
+  return u.toString();
+}
+
+export const goRoutes = express.Router();
+goRoutes.get("/:topic", async (req, res) => {
+  const topic = String(req.params.topic || "").toLowerCase();
+  const src = String(req.query.s || "").slice(0, 4);
+  const ref = String(req.query.r || "").slice(0, 40);
+  let url = TOPICS[topic] || TOPICS.home;
+  if (topic === "refer" && /^[a-f0-9]{24}$/i.test(ref)) {
+    try {
+      const st = (await yneetPost("parent-status", { userIds: [ref] })).students?.[ref];
+      if (st?.referralUrl) url = st.referralUrl;
+    } catch { /* fall back to sign-up page */ }
+  }
+  FeatureClick.create({ topic: TOPICS[topic] ? topic : "unknown", src, ref }).catch(() => {});
+  res.redirect(302, topic === "refer" ? url : withUtm(url, topic, src, ref));
+});
