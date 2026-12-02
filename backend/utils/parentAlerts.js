@@ -23,6 +23,15 @@ const PAY_BASE = () => (process.env.YNEET_APP_URL || "https://app.yneet.in").rep
 const RUN_AT_UTC_MIN = 13 * 60; // 18:30 IST — after school, when students are home
 
 export const TEMPLATES = {
+  // Weekly growth summary to the owner (utils/growthReport.js, OWNER_WHATSAPP).
+  ownerSummary: {
+    name: "owner_weekly_summary",
+    language: "en",
+    category: "UTILITY",
+    components: [
+      { type: "BODY", text: "YNeet weekly summary for {{1}}.\nNew students: {{2}}\nPayments: {{3}}\nParent numbers added: {{4}}\nStudents who practised: {{5}}\nSign-ups from ClassCoach teachers: {{6}}\nThe full report is in your email.", example: { body_text: [["24/11–30/11", "18", "3 (₹1,197)", "9", "42", "2"]] } },
+    ],
+  },
   // Sent to the STUDENT by utils/parentAsk.js (existing users without a parent's number).
   addParent: {
     name: "yneet_add_parent",
