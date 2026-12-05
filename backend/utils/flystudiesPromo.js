@@ -2,7 +2,7 @@ import Student from "../models/Student.js";
 import { sendEmail } from "./sendEmail.js";
 import { waConfigured, normalizePhone } from "./parentWhatsApp.js";
 import { send as sendTemplate, templateStatuses, TEMPLATES } from "./parentAlerts.js";
-import { goUrl, goSuffix } from "./featureLinks.js";
+import { goSuffix } from "./featureLinks.js";
 import { unsubToken } from "./featureTips.js";
 
 // Weekly FlyStudies (www.flystudies.com, study abroad) message to YNeet students in
@@ -20,6 +20,8 @@ const EMAIL_CAP = Number(process.env.FLY_PROMO_EMAIL_CAP || 400);
 const WA_CAP = Number(process.env.FLY_PROMO_WA_CAP || 800);
 const API = () => (process.env.PUBLIC_API_URL || "https://raiseacademy-production.up.railway.app/api").replace(/\/$/, "");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+// flystudies.com/go/<topic> forwards to /api/go/<topic>, so clicks are still counted.
+const FS_GO = () => (process.env.FLYSTUDIES_GO_URL || "https://www.flystudies.com/go").replace(/\/$/, "");
 const realEmail = (e) => e && /@/.test(e) && !/@wa\.yneet\.in$/i.test(e);
 const first = (n) => String(n || "").trim().split(/\s+/)[0] || "there";
 export const CLASSES = ["11", "12", "Dropper"];
@@ -53,7 +55,7 @@ function emailHtml(name, it, id) {
   <p style="color:#555">Focus on NEET first. When you or your family start thinking about studying abroad, this will save you time and money.</p>
   <h2 style="font-size:20px;margin:8px 0">${esc(it.title)}</h2>
   <ul style="padding-left:18px">${it.body.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
-  <p><a href="${goUrl(it.topic, "fe", String(id))}" style="display:inline-block;background:#F59E0B;color:#0F1B2D;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold">${esc(it.cta)}</a></p>
+  <p><a href="${FS_GO()}/${goSuffix(it.topic, "fe", String(id))}" style="display:inline-block;background:#F59E0B;color:#0F1B2D;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold">${esc(it.cta)}</a></p>
   <p>FlyStudies is our free study-abroad platform, from the team behind YNeet.<br>Team YNeet</p>
   <p style="font-size:12px;color:#888;margin-top:24px">A weekly note from YNeet. <a href="${API()}/tips/unsubscribe?id=${id}&t=${unsubToken(id)}" style="color:#888">Stop these emails</a></p>
 </div>`;

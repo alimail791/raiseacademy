@@ -9,6 +9,8 @@ import { yneetPost } from "./yneetSync.js";
 //   s  se = student email · sw = student WhatsApp · pw = parent WhatsApp
 //      te = ClassCoach teacher email · tw = ClassCoach teacher WhatsApp
 //      fe/fw = FlyStudies promo to YNeet students (email/WhatsApp) · ce/cw = to ClassCoach teachers
+//      cf = text a ClassCoach teacher forwarded to a batch WhatsApp group
+//   FlyStudies links can also start at https://www.flystudies.com/go/fs_<topic>?s=..&r=.. (forwards here)
 //   r  student id (refer link) or t<teacherId> (sign-ups credited to that teacher)
 
 const KEEP = 400 * 24 * 3600;
@@ -50,7 +52,7 @@ export const TOPICS = {
   fs_timeline: `${FS}/blog/study-abroad-timeline-12-months`,
   fs_consultant: `${FS}/answers/software-for-study-abroad-consultants`,
 };
-const SRC = { se: ["yneet_tips", "email"], sw: ["yneet_tips", "whatsapp"], pw: ["yneet_parent_tips", "whatsapp"], te: ["classcoach", "email"], tw: ["classcoach", "whatsapp"], fe: ["yneet", "email"], fw: ["yneet", "whatsapp"], ce: ["classcoach", "email"], cw: ["classcoach", "whatsapp"] };
+const SRC = { se: ["yneet_tips", "email"], sw: ["yneet_tips", "whatsapp"], pw: ["yneet_parent_tips", "whatsapp"], te: ["classcoach", "email"], tw: ["classcoach", "whatsapp"], fe: ["yneet", "email"], fw: ["yneet", "whatsapp"], ce: ["classcoach", "email"], cw: ["classcoach", "whatsapp"], cf: ["classcoach", "whatsapp_forward"] };
 
 const base = () => (process.env.PUBLIC_API_URL || "https://raiseacademy-production.up.railway.app/api").replace(/\/$/, "");
 // Link to put in a message. For WhatsApp URL buttons, the part after /go/ is the button's variable.
