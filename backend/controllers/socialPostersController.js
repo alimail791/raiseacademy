@@ -3,7 +3,7 @@ import { postersBucket, fbConfigured, getPage, tick } from "../utils/socialPoste
 import { igConfigured, getAuth } from "../utils/instagramReels.js";
 
 const keyOk = (req) => process.env.BOOKS_UPLOAD_KEY && req.get("x-upload-key") === process.env.BOOKS_UPLOAD_KEY;
-const SITES = ["yneet", "classcoach"];
+const SITES = ["yneet", "classcoach", "flystudies"];
 
 // PUT /api/social-posters/upload (x-upload-key; body = JPEG; x-poster-meta = base64 JSON
 // { site, date, label, audience, caption, publishAt }). One poster per site per day: a re-run
