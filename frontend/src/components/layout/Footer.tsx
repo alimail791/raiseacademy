@@ -5,6 +5,7 @@ import { ArrowRight, Chrome, MessageCircle, Smartphone, Youtube } from "lucide-r
 // The live Google Play listing; VITE_PLAY_STORE_URL on Railway can override it.
 const YOUTUBE_URL = "https://www.youtube.com/channel/UCj5krrV4r1n-ru9hWZDKOtA";
 const INSTAGRAM_URL = "https://www.instagram.com/_yneet_/";
+const ENIKAH_URL = "https://enikah.vasulbook.com";
 // The Play Store button shows only when VITE_PLAY_STORE_URL is set (Railway
 // variable on the website service, then redeploy). Left unset while the app is
 // in closed testing: the public listing 404s until it's in production.
@@ -168,6 +169,11 @@ const Footer = () => {
                 </a>
               </span>
             ))}
+            {" · "}
+            {/* Footer only (not the home-page product cards): ENikah is for families, not NEET students. */}
+            <a href={siteLink(ENIKAH_URL, "footer")} target="_blank" rel="noopener" onClick={() => trackSiteClick("enikah", "footer")} className="hover:text-gold underline-offset-2 hover:underline">
+              ENikah
+            </a>
           </span>
         </div>
       </div>
