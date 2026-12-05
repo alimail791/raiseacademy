@@ -16,7 +16,7 @@ const channel = () => ({
 const socialPosterSchema = new mongoose.Schema(
   {
     key: { type: String, required: true, unique: true }, // "<date>|<site>"
-    site: { type: String, default: "" }, // yneet | classcoach
+    site: { type: String, default: "" }, // yneet | classcoach | flystudies
     date: { type: String, default: "" },
     label: { type: String, default: "" },
     audience: { type: String, default: "" },
