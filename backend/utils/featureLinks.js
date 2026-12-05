@@ -8,6 +8,7 @@ import { yneetPost } from "./yneetSync.js";
 // growth summary can show which message brought clicks and sign-ups.
 //   s  se = student email · sw = student WhatsApp · pw = parent WhatsApp
 //      te = ClassCoach teacher email · tw = ClassCoach teacher WhatsApp
+//      fe/fw = FlyStudies promo to YNeet students (email/WhatsApp) · ce/cw = to ClassCoach teachers
 //   r  student id (refer link) or t<teacherId> (sign-ups credited to that teacher)
 
 const KEEP = 400 * 24 * 3600;
@@ -21,6 +22,7 @@ export const FeatureClick = mongoose.models.FeatureClick || mongoose.model("Feat
 
 const Y = "https://www.yneet.in";
 const CC = "https://www.classcoach.in";
+const FS = "https://www.flystudies.com";
 export const TOPICS = {
   home: `${Y}/`,
   register: `${Y}/register`,
@@ -37,8 +39,18 @@ export const TOPICS = {
   partner: `${CC}/yneet`,
   career: `${CC}/career`,
   refer: `${Y}/register`, // replaced by the student's own invite link
+  // FlyStudies (weekly study-abroad messages: utils/flystudiesPromo.js here, classcoach lib/flystudiesPromo.js, WA-bot src/ccFlyPromo.js)
+  fs_home: `${FS}/`,
+  fs_cost: `${FS}/cheapest-countries-to-study-abroad-for-indian-students`,
+  fs_compare: `${FS}/compare`,
+  fs_docs: `${FS}/answers/study-abroad-document-checklist`,
+  fs_sop: `${FS}/answers/free-sop-checker`,
+  fs_app: `${FS}/answers/best-study-abroad-app-for-indian-students`,
+  fs_blog: `${FS}/blog`,
+  fs_timeline: `${FS}/blog/study-abroad-timeline-12-months`,
+  fs_consultant: `${FS}/answers/software-for-study-abroad-consultants`,
 };
-const SRC = { se: ["yneet_tips", "email"], sw: ["yneet_tips", "whatsapp"], pw: ["yneet_parent_tips", "whatsapp"], te: ["classcoach", "email"], tw: ["classcoach", "whatsapp"] };
+const SRC = { se: ["yneet_tips", "email"], sw: ["yneet_tips", "whatsapp"], pw: ["yneet_parent_tips", "whatsapp"], te: ["classcoach", "email"], tw: ["classcoach", "whatsapp"], fe: ["yneet", "email"], fw: ["yneet", "whatsapp"], ce: ["classcoach", "email"], cw: ["classcoach", "whatsapp"] };
 
 const base = () => (process.env.PUBLIC_API_URL || "https://raiseacademy-production.up.railway.app/api").replace(/\/$/, "");
 // Link to put in a message. For WhatsApp URL buttons, the part after /go/ is the button's variable.
@@ -46,13 +58,13 @@ export const goUrl = (topic, src, ref = "") => `${base()}/go/${goSuffix(topic, s
 export const goSuffix = (topic, src, ref = "") => `${topic}?s=${src}${ref ? `&r=${encodeURIComponent(ref)}` : ""}`;
 
 function withUtm(url, topic, src, ref) {
-  if (!/yneet\.in|classcoach\.in/.test(url)) return url;
+  if (!/yneet\.in|classcoach\.in|flystudies\.com/.test(url)) return url;
   const [source, medium] = SRC[src] || ["yneet_tips", "other"];
   const u = new URL(url);
   u.searchParams.set("utm_source", source);
   u.searchParams.set("utm_medium", medium);
   // Teacher links keep utm_campaign=t<id>, which credits sign-ups to that teacher.
-  u.searchParams.set("utm_campaign", /^t\d+$/.test(ref) ? ref : `tip_${topic}`);
+  u.searchParams.set("utm_campaign", /^fs_/.test(topic) ? "weekly_flystudies" : /^t\d+$/.test(ref) ? ref : `tip_${topic}`);
   u.searchParams.set("utm_content", topic);
   return u.toString();
 }

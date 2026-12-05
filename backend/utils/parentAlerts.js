@@ -44,6 +44,17 @@ export const TEMPLATES = {
       { type: "BUTTONS", buttons: [{ type: "URL", text: "Open on YNeet", url: "https://raiseacademy-production.up.railway.app/api/go/{{1}}", example: ["https://raiseacademy-production.up.railway.app/api/go/compare?s=pw&r=65f1a2b3c4d5e6f708192a3b"] }] },
     ],
   },
+  // Weekly FlyStudies study-abroad message to Class 11/12/Dropper students (utils/flystudiesPromo.js).
+  flyPromo: {
+    name: "yneet_flystudies_weekly",
+    language: "en",
+    category: "MARKETING",
+    components: [
+      { type: "BODY", text: "Hi {{1}}, from the YNeet team: {{2}}\n\nTap below to see it on FlyStudies, our free study-abroad app.", example: { body_text: [["Priya", "planning to study abroad after 12th or for your master's? See which countries cost least, with fees in rupees."]] } },
+      { type: "FOOTER", text: "Reply STOP to stop YNeet messages" },
+      { type: "BUTTONS", buttons: [{ type: "URL", text: "Open FlyStudies", url: "https://raiseacademy-production.up.railway.app/api/go/{{1}}", example: ["https://raiseacademy-production.up.railway.app/api/go/fs_cost?s=fw&r=65f1a2b3c4d5e6f708192a3b"] }] },
+    ],
+  },
   // Weekly growth summary to the owner (utils/growthReport.js, OWNER_WHATSAPP).
   ownerSummary: {
     name: "owner_weekly_summary",
