@@ -123,8 +123,8 @@ export const PAGE_META: Record<string, PageMeta> = {
     description: "NEET UG 2027 answer key status, last year's provisional key and objection dates, how to challenge an answer, and a free calculator for your marks out of 720.",
   },
   "/neet-2027-result": {
-    title: "NEET 2027 Result Date (Expected), Scorecard & Qualifying Marks | YNeet",
-    description: "NEET UG 2027 result status, last year's result date, what the scorecard shows, qualifying percentiles by category, and what to do next for counselling.",
+    title: "NEET 2027 Result Date & Scorecard: When and How to Check | YNeet",
+    description: "When the NEET UG 2027 result is expected (the 2026 result came on 16 July), how to check and download your scorecard, qualifying percentiles by category, and what to do next for counselling.",
   },
   "/neet-counselling-2027": {
     title: "NEET Counselling 2027 — MCC & State Quota Schedule, Rounds, Documents | YNeet",
