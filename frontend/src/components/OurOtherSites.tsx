@@ -1,4 +1,4 @@
-import { ArrowUpRight, ClipboardList, GraduationCap, BookOpenCheck } from "lucide-react";
+import { ArrowUpRight, ClipboardList, GraduationCap, BookOpenCheck, Plane } from "lucide-react";
 
 // Cross-promotion of Raise Academy's other products. Links carry UTM tags so
 // visits show up as "yneet / referral" in each site's analytics, and each click
@@ -34,6 +34,16 @@ export const OTHER_SITES = [
     pitch: "A simple credit ledger for any business. Record customer dues, send payment reminders and collect money faster, on your phone. 3 months free.",
     cta: "Start free trial",
   },
+  {
+    key: "flystudies",
+    name: "FlyStudies",
+    domain: "flystudies.com",
+    url: "https://www.flystudies.com",
+    for: "Students going abroad & consultants",
+    icon: Plane,
+    pitch: "An AI study-abroad platform. Match courses with costs in rupees, check your SOP and documents for mistakes, track applications and prepare your visa. Free to start.",
+    cta: "Plan your studies abroad",
+  },
 ];
 
 export const siteLink = (url: string, placement: string) =>
@@ -51,7 +61,7 @@ const OurOtherSites = () => (
         <h2 className="font-display text-3xl sm:text-4xl font-bold mt-2">Tools for students, teachers and businesses</h2>
         <p className="text-ink/70 mt-3">The team behind YNeet also builds these. Free to sign up on each.</p>
       </div>
-      <div className="grid md:grid-cols-3 gap-6">
+      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
         {OTHER_SITES.map((s) => (
           <a
             key={s.key}
