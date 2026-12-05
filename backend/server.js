@@ -16,6 +16,7 @@ import { startParentAlertsJob } from "./utils/parentAlerts.js";
 import { startParentAskJob, parentAskRoutes } from "./utils/parentAsk.js";
 import { startGrowthReportJob } from "./utils/growthReport.js";
 import { startFeatureTipsJob, tipsRoutes } from "./utils/featureTips.js";
+import { startFlystudiesPromoJob } from "./utils/flystudiesPromo.js";
 import { goRoutes } from "./utils/featureLinks.js";
 import { startRenewalReminderJob } from "./controllers/instituteBillingController.js";
 import { startAllIndiaReportJob } from "./utils/allIndiaInstitutes.js";
@@ -112,6 +113,7 @@ connectDB().then(() => {
   startParentAskJob(); // daily 17:00 IST: ask existing students for a parent's WhatsApp (email + WhatsApp, max 3 times)
   startGrowthReportJob(); // Monday 9 AM IST: weekly growth summary by email (+ WhatsApp to OWNER_WHATSAPP)
   startFeatureTipsJob(); // Saturday 11 AM IST: YNeet feature tip — students email weekly + WhatsApp fortnightly, parents WhatsApp fortnightly
+  startFlystudiesPromoJob(); // Wednesday: FlyStudies study-abroad note to Class 11/12/Dropper — email 11 AM + WhatsApp 6 PM IST
   startRenewalReminderJob(); // monthly institute plans: renewal reminder emails
   startAllIndiaReportJob(); // Monday: All-India NEET Mock results email to every institute
   startSignupFollowupJob(); // "finish your sign-up" emails (1 h, then 2 days later) — replaces the old Google-lead reminder

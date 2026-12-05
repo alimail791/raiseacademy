@@ -20,7 +20,7 @@ const WA_CAP = Number(process.env.FEATURE_TIPS_WA_CAP || 800); // per day (Whats
 const API = () => (process.env.PUBLIC_API_URL || "https://raiseacademy-production.up.railway.app/api").replace(/\/$/, "");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const realEmail = (e) => e && /@/.test(e) && !/@wa\.yneet\.in$/i.test(e);
-const unsubToken = (id) => crypto.createHmac("sha256", process.env.JWT_SECRET || "yneet").update(`tips:${id}`).digest("hex").slice(0, 24);
+export const unsubToken = (id) => crypto.createHmac("sha256", process.env.JWT_SECRET || "yneet").update(`tips:${id}`).digest("hex").slice(0, 24);
 const first = (n) => String(n || "").trim().split(/\s+/)[0] || "there";
 
 export const weekIndex = (now = Date.now()) => Math.floor((now + IST - EPOCH) / (7 * DAY));
@@ -116,7 +116,7 @@ tipsRoutes.get("/unsubscribe", async (req, res) => {
   const id = String(req.query.id || "");
   if (!id || req.query.t !== unsubToken(id)) return res.status(400).send("This link is not valid.");
   await Student.updateOne({ _id: id }, { $set: { tipsOptOut: true } }).catch(() => {});
-  res.send(`<p style="font-family:Arial,sans-serif;padding:24px">Done. You won't get YNeet tip emails any more.</p>`);
+  res.send(`<p style="font-family:Arial,sans-serif;padding:24px">Done. You won't get YNeet tip or FlyStudies emails any more.</p>`);
 });
 
 export function startFeatureTipsJob() {
