@@ -5,7 +5,15 @@ import { ArrowRight, Chrome, MessageCircle, Smartphone, Youtube } from "lucide-r
 // The live Google Play listing; VITE_PLAY_STORE_URL on Railway can override it.
 const YOUTUBE_URL = "https://www.youtube.com/channel/UCj5krrV4r1n-ru9hWZDKOtA";
 const INSTAGRAM_URL = "https://www.instagram.com/_yneet_/";
-const ENIKAH_URL = "https://enikah.vasulbook.com";
+// Footer only (not the home-page product cards): these aren't for NEET students, but every
+// Raise Academy site links to every other one, so they sit in the small "More from" line.
+const FOOTER_ONLY_SITES = [
+  { key: "raiseacademy", name: "Raise Academy", url: "https://raiseacademy.in" },
+  { key: "enikah", name: "ENikah", url: "https://enikah.vasulbook.com" },
+  { key: "edeal", name: "EDeal", url: "https://edeal.vasulbook.com" },
+  { key: "emart", name: "EMart", url: "https://emart.vasulbook.com" },
+  { key: "senda", name: "Senda", url: "https://senda.vasulbook.com" },
+];
 // The Play Store button shows only when VITE_PLAY_STORE_URL is set (Railway
 // variable on the website service, then redeploy). Left unset while the app is
 // in closed testing: the public listing 404s until it's in production.
@@ -169,11 +177,14 @@ const Footer = () => {
                 </a>
               </span>
             ))}
-            {" · "}
-            {/* Footer only (not the home-page product cards): ENikah is for families, not NEET students. */}
-            <a href={siteLink(ENIKAH_URL, "footer")} target="_blank" rel="noopener" onClick={() => trackSiteClick("enikah", "footer")} className="hover:text-gold underline-offset-2 hover:underline">
-              ENikah
-            </a>
+            {FOOTER_ONLY_SITES.map((o) => (
+              <span key={o.key}>
+                {" · "}
+                <a href={siteLink(o.url, "footer")} target="_blank" rel="noopener" onClick={() => trackSiteClick(o.key, "footer")} className="hover:text-gold underline-offset-2 hover:underline">
+                  {o.name}
+                </a>
+              </span>
+            ))}
           </span>
         </div>
       </div>
