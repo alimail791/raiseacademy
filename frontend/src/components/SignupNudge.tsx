@@ -53,7 +53,8 @@ export function QuickSignup({ place }: { place: string; dark?: boolean }) {
       )}
       {wa ? (
         <div className="rounded-2xl bg-white border border-ink/10 p-4">
-          <WhatsAppSignup place={place} />
+          {/* Number first, name + class after the code: the same short flow as /register. */}
+          <WhatsAppSignup quick place={place} />
         </div>
       ) : (
         <button onClick={() => { setWa(true); track("signup_nudge_click", { place, kind: "whatsapp" }); }}

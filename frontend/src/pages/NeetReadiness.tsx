@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import { ArrowRight, Check, Clock, Share2, Download, Target, X, RotateCcw } from "lucide-react";
@@ -142,6 +142,32 @@ const NeetReadiness = ({ source = "site" }: { source?: "site" | "yt" }) => {
     a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };
+
+  // /yt (YouTube Shorts viewers): no intro to read. The quiz loads straight
+  // away; the big button is only there if loading fails or is slow. Dec 2026:
+  // 100 YouTube visitors in 30 days, none signed up.
+  const autoStarted = useRef(false);
+  useEffect(() => {
+    if (!yt || autoStarted.current) return;
+    autoStarted.current = true;
+    track("yt_autostart");
+    start();
+  }, [yt]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (stage === "intro" && yt) {
+    return (
+      <div className="max-w-md mx-auto px-4 py-10 text-center">
+        <span className="inline-block text-xs font-bold uppercase tracking-wider bg-gold/20 text-ink dark:text-paper px-3 py-1 rounded-full">From our YouTube quiz</span>
+        <h1 className="font-display text-3xl font-bold leading-tight mt-4">Play the free NEET quiz</h1>
+        <p className="text-ink/70 dark:text-paper/70 mt-2">15 real NEET questions · No sign-up · 5 minutes</p>
+        <button onClick={() => { track("yt_play_click"); start(); }} disabled={loading}
+          className="mt-6 w-full inline-flex items-center justify-center gap-2 bg-gold text-ink font-bold text-xl px-8 py-5 rounded-full hover:bg-gold-dark disabled:opacity-70">
+          {loading ? "Loading the quiz…" : <>▶ Play free quiz</>}
+        </button>
+        {error && <p className="mt-3 text-red-600 text-sm">{error}</p>}
+      </div>
+    );
+  }
 
   // ---------- Intro (this is what Google and ad visitors see first) ----------
   if (stage === "intro") {

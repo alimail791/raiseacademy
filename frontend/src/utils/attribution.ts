@@ -84,14 +84,32 @@ function beacon(path: string, body: Record<string, unknown>) {
 }
 
 // Call once when the app starts (main.tsx), after captureFirstTouch().
+// A visitor is counted only once they act like a person: they scroll, tap,
+// click or press a key. Scrapers and headless browsers that run JavaScript
+// (Dec 2026: a desktop-heavy spike of thousands of "Direct" visitors who never
+// opened a sign-up) load the page and leave without doing any of that.
+const COUNTED = "yn_vc";
+const PENDING = "yn_vp";
 export function trackVisit() {
   if (typeof window === "undefined") return;
   try {
-    if (localStorage.getItem(VID)) return; // already counted
-    const vid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
-    localStorage.setItem(VID, vid);
-    if (localStorage.getItem("ra_token") || NOT_COUNTED.test(window.location.pathname)) return; // existing student / not a public page
-    beacon("visit", signupAttribution());
+    if (localStorage.getItem(COUNTED)) return; // already counted
+    // A visitor id from before this change was already counted on page load.
+    if (localStorage.getItem(VID) && !localStorage.getItem(PENDING)) { localStorage.setItem(COUNTED, "1"); return; }
+    if (!localStorage.getItem(VID)) {
+      localStorage.setItem(VID, Math.random().toString(36).slice(2, 10) + Date.now().toString(36));
+      localStorage.setItem(PENDING, "1"); // not counted yet: wait for a scroll / tap, on this or a later visit
+    }
+    if (localStorage.getItem("ra_token") || NOT_COUNTED.test(window.location.pathname)) { localStorage.setItem(COUNTED, "1"); return; } // existing student / not a public page
+    if ((navigator as Navigator & { webdriver?: boolean }).webdriver) return; // automated browser
+    const body = signupAttribution(); // first touch, captured now (before any navigation)
+    const events = ["scroll", "pointerdown", "keydown", "touchstart"] as const;
+    const send = () => {
+      events.forEach((e) => window.removeEventListener(e, send, true));
+      try { if (localStorage.getItem(COUNTED)) return; localStorage.setItem(COUNTED, "1"); } catch { /* private mode */ }
+      beacon("visit", body);
+    };
+    events.forEach((e) => window.addEventListener(e, send, { capture: true, passive: true }));
   } catch { /* private mode */ }
 }
 
