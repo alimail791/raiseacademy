@@ -7,6 +7,7 @@ const predictorLeadSchema = new mongoose.Schema(
     phone: { type: String, required: true, index: true }, // 10 digits
     name: { type: String, trim: true, default: "" },
     verified: { type: Boolean, default: false },
+    verifiedAt: { type: Date }, // last WhatsApp code confirmed (one-tap YNeet sign-up window)
     otpHash: { type: String },
     otpExpires: { type: Date },
     otpAttempts: { type: Number, default: 0 },

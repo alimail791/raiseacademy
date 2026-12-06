@@ -6,6 +6,9 @@ import { payWithRazorpay, trackPurchase } from "../utils/razorpay";
 import { isAppMode } from "../utils/appMode";
 import { useInitialPracticeData, type CutoffState } from "../practice/practiceData";
 import { marksForRank } from "../score/scoring";
+import { useAuth } from "../context/AuthContext";
+import { goToYneet } from "../utils/yneet";
+import { signupAttribution } from "../utils/attribution";
 
 // Free NEET College Predictor. Results unlock after the student confirms a WhatsApp
 // number (lead). Optional ₹299 choice-filling report. Data = last year's official
@@ -24,6 +27,60 @@ type Resp = {
 };
 
 export const TOKEN_KEY = "cp_token";
+
+// One-tap YNeet account for a predictor user whose WhatsApp number is already confirmed
+// (POST /api/auth/wa/predictor with the predictor token): no second code, just name + class.
+function PredictorAccount({ token, defaultName }: { token: string; defaultName: string }) {
+  const { user, login } = useAuth();
+  const [fullName, setFullName] = useState(defaultName);
+  const [cls, setCls] = useState("Dropper");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const [fallback, setFallback] = useState(false);
+  useEffect(() => { if (defaultName && !fullName) setFullName(defaultName); }, [defaultName]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (user) return null;
+  const go = async () => {
+    if (!fullName.trim()) return setErr("Enter your name");
+    setErr(""); setBusy(true);
+    try {
+      const r = await api.post("/auth/wa/predictor", { token, fullName: fullName.trim(), currentClass: cls, signup: signupAttribution("college_predictor") });
+      login(r.data.token, r.data.user);
+      if (r.data.isNew) {
+        track("sign_up", { method: "predictor", plan: "trial_30d", place: "college_predictor" });
+        try { (window as any).fbq?.("track", "CompleteRegistration", { content_name: "YNeet College Predictor sign-up", status: true }); } catch { /* analytics only */ }
+      }
+      setTimeout(goToYneet, r.data.isNew ? 800 : 0);
+    } catch (e: any) {
+      if (e?.response?.data?.needsCode) setFallback(true);
+      else setErr(e?.response?.data?.message || "Couldn't create the account. Try again.");
+    } finally { setBusy(false); }
+  };
+  return (
+    <div className="mt-8 rounded-3xl bg-ink text-paper p-6 sm:p-8">
+      <p className="font-display text-2xl font-bold flex items-center gap-2"><GraduationCap size={22} className="text-gold" /> Want a better college? Start NEET 2027 practice free</p>
+      <p className="text-sm text-paper/75 mt-2">Your WhatsApp number is already confirmed, so no new code. 30 days free: full mocks, PYQs, chapter tests and your score. No payment.</p>
+      {fallback ? (
+        <Link to="/register?from=college_predictor" className="mt-4 inline-flex items-center gap-2 bg-gold text-ink font-bold px-6 py-3 rounded-full">Sign up free <ArrowRight size={16} /></Link>
+      ) : (
+        <div className="mt-4 grid gap-3 max-w-md">
+          <input value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Your name" autoComplete="name"
+            className="w-full rounded-lg bg-white text-ink px-4 py-2.5 outline-none" />
+          <div className="grid grid-cols-3 gap-2">
+            {[["11", "Class 11"], ["12", "Class 12"], ["Dropper", "Dropper"]].map(([v, l]) => (
+              <button type="button" key={v} onClick={() => setCls(v)}
+                className={`py-2.5 rounded-lg text-sm font-semibold border ${cls === v ? "bg-gold text-ink border-gold" : "border-paper/30 text-paper"}`}>{l}</button>
+            ))}
+          </div>
+          <button type="button" onClick={go} disabled={busy} className="bg-gold text-ink font-bold py-3 rounded-full disabled:opacity-60">
+            {busy ? "Creating your account…" : "Start my free 30 days →"}
+          </button>
+          {err && <p className="text-sm text-red-300">{err}</p>}
+        </div>
+      )}
+    </div>
+  );
+}
+
 const PAGE_URL = "www.yneet.in/neet-college-predictor";
 const CATEGORIES = [["OPEN", "General / UR"], ["EWS", "EWS"], ["OBC", "OBC (NCL)"], ["SC", "SC"], ["ST", "ST"]];
 // Extra seat groups a student can claim in their home state (tick boxes).
@@ -367,6 +424,8 @@ const NeetCollegePredictor = () => {
               )}
             </>
           )}
+
+          {!res.locked && token && <PredictorAccount token={token} defaultName={name} />}
 
           <div className="mt-8 grid sm:grid-cols-2 gap-4">
             <div className="p-6 rounded-3xl border border-ink/10 dark:border-paper/15">

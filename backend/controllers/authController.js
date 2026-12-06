@@ -5,6 +5,7 @@ import jwt from "jsonwebtoken";
 import crypto from "crypto";
 import Student from "../models/Student.js";
 import Otp from "../models/Otp.js";
+import PredictorLead from "../models/PredictorLead.js";
 import { isEmailVerifiedFor } from "./otpController.js";
 import { sendEmail, newRegistrationAdminTemplate, googleLeadAdminTemplate } from "../utils/sendEmail.js";
 import GoogleLead from "../models/GoogleLead.js";
@@ -475,30 +476,16 @@ export const waSendOtp = async (req, res, next) => {
   }
 };
 
-// POST /api/auth/wa/verify { phone, code, fullName?, currentClass?, parentOk?, referredByCode? }
-// Existing account on this number → logged in. Otherwise a new account is created
-// from fullName + currentClass (sent by the sign-up form); without them → 404.
-export const waVerifyOtp = async (req, res, next) => {
-  try {
-    const phone = normalizePhone(req.body?.phone);
-    const code = String(req.body?.code || "").trim();
-    if (!phone || !code) return res.status(400).json({ message: "Enter the 6-digit code" });
-    const otp = await Otp.findOne({ email: WA_KEY(phone), purpose: "wa-auth" }).sort({ createdAt: -1 });
-    if (!otp) return res.status(400).json({ message: "Ask for a code first" });
-    if (otp.expiresAt < new Date()) return res.status(400).json({ message: "Code expired. Ask for a new one." });
-    if (otp.attempts >= 5) return res.status(429).json({ message: "Too many tries. Ask for a new code." });
-    if (!(await bcrypt.compare(code, otp.codeHash))) {
-      otp.attempts += 1;
-      await otp.save();
-      return res.status(400).json({ message: "Wrong code" });
-    }
-
+// A WhatsApp number that is already confirmed: log into its account, or create one
+// (needs fullName + currentClass, else 404 needsDetails). Used by /wa/verify and
+// /wa/predictor (number confirmed in the College Predictor, so no second code).
+async function finishWaAccount(req, res, phone, { method, clearOtp }) {
     // Prefer the account created with WhatsApp, then the newest one using this number.
     const existing =
       (await Student.findOne({ email: `${phone}@${WA_EMAIL_DOMAIN}` })) ||
       (await Student.findOne({ $or: [{ phone }, { phone: `91${phone}` }, { phone: `+91${phone}` }] }).sort({ createdAt: -1 }));
     if (existing) {
-      await Otp.deleteMany({ email: WA_KEY(phone), purpose: "wa-auth" });
+      if (clearOtp) await Otp.deleteMany({ email: WA_KEY(phone), purpose: "wa-auth" });
       const sid = newSessionId();
       await Student.updateOne({ _id: existing._id }, { $set: { currentSessionId: sid, ...(existing.phoneVerifiedAt ? {} : { phoneVerifiedAt: new Date() }) } });
       existing.currentSessionId = sid;
@@ -530,18 +517,57 @@ export const waVerifyOtp = async (req, res, next) => {
       phoneVerifiedAt: new Date(),
       currentSessionId: newSessionId(),
       referredByCode: req.body?.referredByCode ? String(req.body.referredByCode).slice(0, 40) : undefined,
-      signup: signupInfo(req.body?.signup, "whatsapp", { referred: !!req.body?.referredByCode }),
+      signup: signupInfo(req.body?.signup, method, { referred: !!req.body?.referredByCode }),
     });
     markCompleted(student, WA_KEY(phone));
-    await Otp.deleteMany({ email: WA_KEY(phone), purpose: "wa-auth" });
+    if (clearOtp) await Otp.deleteMany({ email: WA_KEY(phone), purpose: "wa-auth" });
 
     sendEmail({
       to: ADMIN_ALERT_EMAIL,
-      subject: `New registration (WhatsApp) — ${student.fullName}`,
+      subject: `New registration (${method === "predictor" ? "College Predictor" : "WhatsApp"}) — ${student.fullName}`,
       html: newRegistrationAdminTemplate(student),
     }).catch((e) => console.warn("Admin registration-alert email failed:", e.message));
 
     res.status(201).json({ token: signToken(student._id, student.currentSessionId), user: publicUser(student), isNew: true });
+}
+
+// POST /api/auth/wa/verify { phone, code, fullName?, currentClass?, parentOk?, referredByCode? }
+// Existing account on this number → logged in. Otherwise a new account is created
+// from fullName + currentClass (sent by the sign-up form); without them → 404.
+export const waVerifyOtp = async (req, res, next) => {
+  try {
+    const phone = normalizePhone(req.body?.phone);
+    const code = String(req.body?.code || "").trim();
+    if (!phone || !code) return res.status(400).json({ message: "Enter the 6-digit code" });
+    const otp = await Otp.findOne({ email: WA_KEY(phone), purpose: "wa-auth" }).sort({ createdAt: -1 });
+    if (!otp) return res.status(400).json({ message: "Ask for a code first" });
+    if (otp.expiresAt < new Date()) return res.status(400).json({ message: "Code expired. Ask for a new one." });
+    if (otp.attempts >= 5) return res.status(429).json({ message: "Too many tries. Ask for a new code." });
+    if (!(await bcrypt.compare(code, otp.codeHash))) {
+      otp.attempts += 1;
+      await otp.save();
+      return res.status(400).json({ message: "Wrong code" });
+    }
+
+    return await finishWaAccount(req, res, phone, { method: "whatsapp", clearOtp: true });
+  } catch (err) {
+    next(err);
+  }
+};
+
+// POST /api/auth/wa/predictor { token, fullName?, currentClass?, referredByCode?, signup? }
+// One-tap YNeet account for a College Predictor user: their WhatsApp number was
+// confirmed there (PredictorLead.verified), so no second code is sent.
+export const waPredictorAccount = async (req, res, next) => {
+  try {
+    const t = String(req.body?.token || "");
+    const lead = t && (await PredictorLead.findOne({ token: t, verified: true }));
+    // Only soon after the number was confirmed: an old token left in a browser shouldn't open an account.
+    const fresh = lead && lead.verifiedAt && Date.now() - new Date(lead.verifiedAt).getTime() < 7 * 24 * 3600e3;
+    if (!fresh) return res.status(401).json({ message: "Confirm your WhatsApp number first", needsCode: true });
+    const phone = normalizePhone(lead.phone);
+    if (!phone) return res.status(400).json({ message: "That number can't be used. Sign up on the Register page." });
+    return await finishWaAccount(req, res, phone, { method: "predictor", clearOtp: false });
   } catch (err) {
     next(err);
   }
