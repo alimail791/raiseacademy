@@ -189,22 +189,44 @@ export function shorten(text: string, max: number) {
   return `${cut.slice(0, cut.lastIndexOf(" ") > max * 0.6 ? cut.lastIndexOf(" ") : cut.length).replace(/[,;:.]$/, "")}…`;
 }
 
+// Search Console (27 Nov–3 Dec 2026): question pages had ~7,300 impressions a week but
+// 0.4–0.8% CTR. Google often shows the question and its answer right in the results
+// (Q&A / Education Q&A), so a title that is only the question gives no reason to click.
+// Keep the question first (that's what people search), then promise what the page adds:
+// the worked solution, the PYQ year, and more questions to practise.
+const TITLE_MAX = 70;
+const MIN_QUESTION = 40; // keep at least this much of the question in the title
+function withTail(question: string, tails: string[], min = MIN_QUESTION) {
+  const tail = tails.find((t) => TITLE_MAX - t.length >= Math.min(min, question.length)) || tails[tails.length - 1];
+  return `${shorten(question, TITLE_MAX - tail.length)}${tail}`;
+}
+
 export function questionMeta(q: QuestionPageData) {
   if (q.classNum) {
-    const tail = ` | Class ${q.classNum} Science MCQ`;
+    const n = q.schoolInfo?.chapterCount;
     return {
-      title: `${shorten(q.question, 68 - tail.length)}${tail}`,
-      description: shorten(`Class ${q.classNum} Science MCQ on ${q.chapter}: ${q.question} Answer with explanation. Free, no login needed.`, 158),
+      title: withTail(q.question, [
+        ` – Answer Explained | Class ${q.classNum} Science`,
+        ` | Class ${q.classNum} MCQ, Answer Explained`,
+        ` | Class ${q.classNum} MCQ`,
+      ], 34),
+      description: shorten(
+        `${shorten(q.question, 80)}${/[.?!…:)]$/.test(shorten(q.question, 80)) ? "" : " …"} Class ${q.classNum} Science MCQ, answer explained step by step.${n && n > 1 ? ` Then try ${n - 1} more ${q.chapter} MCQs` : " Then try more chapter MCQs"} free, no login.`,
+        158,
+      ),
     };
   }
-  // Question first (that's what people search), then the chapter if it fits in ~68 characters.
-  const long = ` | NEET ${q.chapter}`;
-  const tail = long.length <= 32 ? long : ` | NEET ${q.subject}`;
-  const title = `${shorten(q.question, 68 - tail.length)}${tail}`;
-  const year = q.pyqYear ? `NEET ${q.pyqYear} question. ` : "";
+  const tails = [
+    ...(q.pyqYear ? [` (NEET ${q.pyqYear} PYQ, Solved)`, ` | NEET ${q.pyqYear} PYQ`] : []),
+    ` – Solved | NEET ${q.subject}`,
+    ` | NEET ${q.subject}`,
+  ];
+  const more = q.chapterInfo?.total && q.chapterInfo.total > 1 ? `${q.chapterInfo.total - 1} more ${q.chapter} questions` : `more ${q.chapter} questions`;
+  const year = q.pyqYear ? `NEET ${q.pyqYear}: ` : "";
+  const qd = shorten(q.question, 80);
   return {
-    title,
-    description: shorten(`${year}${q.question} Answer with explanation — free NEET ${q.subject} practice on ${q.chapter}, no login needed.`, 158),
+    title: withTail(q.question, tails),
+    description: shorten(`${year}${qd}${/[.?!…:)]$/.test(qd) ? " " : " … "}Step-by-step solution, plus ${more} to practise free. No login needed.`, 158),
   };
 }
 
