@@ -8,7 +8,7 @@ import { NEET_STEPS } from "./NeetEvents";
 // official-updates log. Facts only from NTA / NMC / TN DME notices; anything not
 // yet announced says so. When NTA or NMC publishes, update the facts here, the
 // UPDATES list below, and LAST_CHECKED.
-const LAST_CHECKED = "30 November 2026";
+const LAST_CHECKED = "5 December 2026";
 
 type QA = [string, string];
 
@@ -331,6 +331,7 @@ export const TnCounselling = () => (
 // Newest first. Add a new entry at the top the day NTA / NMC publishes, and
 // update the matching STATUS row and the related guide page.
 const UPDATES: { date: string; iso: string; tag: string; title: string; body: string }[] = [
+  { date: "5 December 2026", iso: "2026-12-05", tag: "Proposal", title: "Delhi government proposes a two-stage NEET in computer-based mode", body: "The Delhi government suggested a two-stage medical entrance exam (like JEE Main and Advanced), computer-based testing, two attempts a year and stronger exam security. These are only proposals: NTA has not announced any change to NEET UG 2027, and there is still no NEET 2027 notice on neet.nta.nic.in." },
   { date: "30 November 2026", iso: "2026-11-30", tag: "Status", title: "Still no NEET 2027 notification on the NTA website", body: "We checked neet.nta.nic.in on 30 November 2026: it still shows only NEET UG 2026 notices. There is no NEET 2027 information bulletin, registration link or exam date yet. Some websites say the NEET 2027 notification is already out; that is not on the official NTA site, so don't pay or register anywhere else." },
   { date: "24 November 2026", iso: "2026-11-24", tag: "Status", title: "NEET 2027 date, syllabus and notification not yet released", body: "NTA has not announced the NEET UG 2027 exam date, mode or notification, and NMC has not released the 2027 syllabus. Follow the 2026 NMC syllabus until then." },
   { date: "October 2026", iso: "2026-10", tag: "Eligibility", title: "Parliamentary panel recommends NEET age and attempt limits", body: "A parliamentary panel recommended age and attempt limits for NEET. This is only a recommendation; no change has been notified for NEET 2027. Current rules: minimum age 17 by 31 December 2027, no upper age limit, no attempt limit." },

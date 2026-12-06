@@ -11,6 +11,7 @@ import NotFound from "./NotFound";
 import ReportQuestion from "../components/ReportQuestion";
 import { ShortPlayer } from "../components/QuizShorts";
 import { NCERT_NOTES } from "../ncert/notes";
+import NeetEssentials from "../components/NeetEssentials";
 import { QuickSignup, StickySignupBar, track, useAnswerGate, AnswerGateSheet } from "../components/SignupNudge";
 
 const LETTERS = ["A", "B", "C", "D"];
@@ -226,6 +227,7 @@ const QuestionPage = ({ classNum }: { classNum?: number }) => {
       <Link to={school ? hub : chapterLink} className="inline-block mt-6 text-sm font-semibold underline">
         {school ? `All Class ${q.classNum} Science questions →` : `All free ${q.chapter} PYQs →`}
       </Link>
+      {!school && <NeetEssentials />}
     </div>
   );
 };
