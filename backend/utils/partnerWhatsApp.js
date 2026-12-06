@@ -1,6 +1,7 @@
 import WidgetPartner from "../models/WidgetPartner.js";
 import WidgetSite from "../models/WidgetSite.js";
 import { normalizePhone, waConfigured } from "./parentWhatsApp.js";
+import { isOwnNumber } from "./parentAlerts.js";
 
 // WhatsApp messages to widget partners (institutes with a www.yneet.in/i/<slug> page),
 // sent from the Raise Academy number through Meta's Cloud API (same WA_TOKEN /
@@ -22,6 +23,7 @@ const param = (v) => String(v ?? "").replace(/[\r\n\t]+/g, " ").replace(/ {4,}/g
 async function sendPartnerTemplate(template, phone, params) {
   const to = normalizePhone(phone);
   if (!to) throw new Error(`invalid number "${phone}"`);
+  if (isOwnNumber(to)) return null; // Meta can't send from the business number to itself ("#100 Invalid parameter")
   const res = await fetch(`https://graph.facebook.com/v21.0/${phoneId()}/messages`, {
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.WA_TOKEN}`, "Content-Type": "application/json" },
@@ -66,8 +68,7 @@ export async function sendWeeklyPartnerReports({ dry = false } = {}) {
     else if (dry) { sent++; continue; }
     else {
       try {
-        await sendPartnerTemplate(template, p.phone, [p.name, opens.toLocaleString("en-IN"), `${SITE}/i/${p.slug}`]);
-        sent++;
+        if (await sendPartnerTemplate(template, p.phone, [p.name, opens.toLocaleString("en-IN"), `${SITE}/i/${p.slug}`])) sent++;
         await new Promise((r) => setTimeout(r, 300));
       } catch (e) {
         failed++;
@@ -92,7 +93,8 @@ export async function sendDailyPartnerReminders({ dry = false } = {}) {
   let sent = 0, failed = 0, error;
   for (const p of partners) {
     try {
-      await sendPartnerTemplate(template, p.phone, [p.name, `${SITE}/i/${p.slug}/status`]);
+      const r = await sendPartnerTemplate(template, p.phone, [p.name, `${SITE}/i/${p.slug}/status`]);
+      if (!r) continue; // our own number (a test partner)
       sent++;
       await new Promise((r) => setTimeout(r, 300));
     } catch (e) {
