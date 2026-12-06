@@ -313,6 +313,7 @@ export const verifyOtp = async (req, res, next) => {
       return res.status(400).json({ message: "Wrong code" });
     }
     lead.verified = true;
+    lead.verifiedAt = new Date();
     lead.otpHash = undefined;
     lead.token = lead.token || crypto.randomBytes(24).toString("hex");
     addAlert(lead, req.body?.alert);
