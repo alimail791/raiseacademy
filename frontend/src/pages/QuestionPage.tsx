@@ -151,9 +151,17 @@ const QuestionPage = ({ classNum }: { classNum?: number }) => {
             <p className="text-sm text-paper/75 mt-2">Chapter tests, full NEET mocks, your score and weak topics — 70,000+ questions on YNeet.</p>
           </>
         )}
-        <Link to={school && school <= 8 ? "/register?junior=1&from=question_page" : "/register?from=question_page"} onClick={() => track("signup_nudge_click", { place: "question_page" })} className="mt-4 inline-flex items-center gap-2 bg-gold text-ink font-semibold px-6 py-3 rounded-full hover:bg-gold-dark">
-          {school && school <= 8 ? "Start free" : "Start free for 30 days"} <ArrowRight size={16} />
-        </Link>
+        {school && school <= 8 ? (
+          <Link to="/register?junior=1&from=question_page" onClick={() => track("signup_nudge_click", { place: "question_page" })} className="mt-4 inline-flex items-center gap-2 bg-gold text-ink font-semibold px-6 py-3 rounded-full hover:bg-gold-dark">
+            Start free <ArrowRight size={16} />
+          </Link>
+        ) : (
+          // Sign up right here (Google or WhatsApp number) instead of a trip to /register:
+          // question pages get the most search traffic (Search Console, Dec 2026).
+          <div className="mt-4 rounded-2xl bg-paper text-ink p-4">
+            <QuickSignup place="question_page" />
+          </div>
+        )}
         <p className="text-xs mt-2 text-paper/60">No payment, no card. Sign up in 30 seconds.</p>
         <StickySignupBar text={school && school <= 8 ? `Free Class ${school} tests, sign up` : `Free ${q.chapter} test + score`} place="question_page_bar" to={school && school <= 8 ? "/register?junior=1&wa=1&from=question_page_bar" : undefined} />
         {!school && <p className="web-only text-sm mt-3 text-paper/75">For Class 11, 12 and droppers, see what the <Link to="/courses" className="text-gold font-semibold underline">YNeet NEET online course</Link> includes.</p>}
