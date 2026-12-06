@@ -91,13 +91,13 @@ async function callClaude(prompt) {
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
-    body: JSON.stringify({ model: MODEL(), max_tokens: 1500, messages: [{ role: "user", content: prompt }] }),
+    body: JSON.stringify({ model: MODEL(), max_tokens: 4000, messages: [{ role: "user", content: prompt }] }),
     signal: AbortSignal.timeout(120000),
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(`Claude API ${res.status}: ${data?.error?.message || "error"}`);
   const text = (data.content || []).filter((c) => c.type === "text").map((c) => c.text).join("");
-  return { text, tokensIn: data.usage?.input_tokens || 0, tokensOut: data.usage?.output_tokens || 0 };
+  return { text, cutOff: data.stop_reason === "max_tokens", tokensIn: data.usage?.input_tokens || 0, tokensOut: data.usage?.output_tokens || 0 };
 }
 
 export function parseReply(text, q) {
@@ -116,8 +116,20 @@ async function processOne(doc) {
   try {
     const q = await loadQuestion(doc);
     if (!Array.isArray(q.options) || q.options.length < 2 || !(q.answer >= 1 && q.answer <= q.options.length)) throw new Error("Question has no usable options/answer");
-    const { text, tokensIn, tokensOut } = await callClaude(buildPrompt(q, doc.classNum));
-    const r = parseReply(text, q);
+    // A long chemistry question can produce a reply that is cut off or has an
+    // unescaped quote, so one bad reply gets a second try with a stricter note.
+    const prompt = buildPrompt(q, doc.classNum);
+    let r, tokensIn = 0, tokensOut = 0, lastErr;
+    for (const extra of ["", "\n\nYour previous reply was not valid JSON. Keep each field short (under 80 words), use no double quotes inside the text (use single quotes), and reply with the JSON object only."]) {
+      const c = await callClaude(prompt + extra);
+      tokensIn += c.tokensIn; tokensOut += c.tokensOut;
+      try {
+        if (c.cutOff) throw new Error("Reply was cut off (too long)");
+        r = parseReply(c.text, q);
+        break;
+      } catch (e) { lastErr = e; }
+    }
+    if (!r) { doc.tokensIn += tokensIn; doc.tokensOut += tokensOut; throw lastErr; }
     Object.assign(doc, {
       questionText: strip(q.question).slice(0, 2000), options: q.options.map(strip), answer: q.answer,
       subject: q.subject || "", chapter: q.chapter || "",
