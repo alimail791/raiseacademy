@@ -98,7 +98,10 @@ export async function sendFlystudiesPromo(now = Date.now()) {
           const r = await sendTemplate("flyPromo", s.phone, [first(s.fullName), it.line], goSuffix(it.topic, "fw", String(s._id)));
           await Student.updateOne({ _id: s._id }, { $set: { fsWaWeek: week } }); // also for opted-out numbers (r === null): never retried
           if (r) { wa++; sent.wa++; }
-        } catch (e) { failed++; console.warn(`FlyStudies promo: WhatsApp ${s.fullName} — ${e.message}`); }
+        } catch (e) {
+          failed++; console.warn(`FlyStudies promo: WhatsApp ${s.fullName} — ${e.message}`);
+          await Student.updateOne({ _id: s._id }, { $set: { fsWaWeek: week } }).catch(() => {}); // one try a week
+        }
         await new Promise((r) => setTimeout(r, 300));
       }
     }
