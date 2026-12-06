@@ -43,6 +43,7 @@ export const STUDY: NavGroup = {
 export const TOOLS: NavGroup = {
   title: "NEET 2027 tools",
   items: [
+    { label: "Career test (after Class 10 / 12)", short: "Career test", to: "/career-test", isNew: true },
     { label: "College Predictor", to: "/neet-college-predictor" },
     { label: "Rank Predictor", to: "/neet-rank-predictor", isNew: true },
     { label: "Compare Colleges", to: "/neet-compare-colleges", isNew: true },
