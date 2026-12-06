@@ -99,6 +99,9 @@ app.use("/api/widgets", widgetRoutes);
 app.use("/api/question-reports", questionReportRoutes);
 app.use("/api/sales-partners", salesPartnerRoutes);
 
+// The API's own root (api link checks, people trimming a link): go to the site instead of a 404.
+app.get("/", (req, res) => res.redirect(302, "https://www.yneet.in/"));
+
 app.use(notFound);
 app.use(errorHandler);
 

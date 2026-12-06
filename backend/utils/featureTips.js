@@ -92,7 +92,11 @@ export async function sendFeatureTips(now = Date.now()) {
           await sendTemplate("studentTip", s.phone, [first(s.fullName), tip.line], goSuffix(tip.topic, "sw", String(s._id)));
           await Student.updateOne({ _id: s._id }, { $set: { tipWaWeek: week } });
           wa++; sentToday.wa++;
-        } catch (e) { failed++; console.warn(`Feature tips: WhatsApp ${s.fullName} — ${e.message}`); }
+        } catch (e) {
+          failed++; console.warn(`Feature tips: WhatsApp ${s.fullName} — ${e.message}`);
+          // One try a week: a rejected number (e.g. Meta "#100 Invalid parameter") isn't retried every 30 minutes.
+          await Student.updateOne({ _id: s._id }, { $set: { tipWaWeek: week } }).catch(() => {});
+        }
         await new Promise((r) => setTimeout(r, 300));
       }
       if (waParentOk && normalizePhone(s.parentPhone) && s.parentTipWeek !== week && sentToday.wa < WA_CAP) {
@@ -101,7 +105,10 @@ export async function sendFeatureTips(now = Date.now()) {
           await sendTemplate("parentTip", s.parentPhone, [first(s.fullName), PARENT_LINE[t]], goSuffix(t, "pw", String(s._id)));
           await Student.updateOne({ _id: s._id }, { $set: { parentTipWeek: week } });
           parent++; sentToday.wa++;
-        } catch (e) { failed++; console.warn(`Feature tips: parent of ${s.fullName} — ${e.message}`); }
+        } catch (e) {
+          failed++; console.warn(`Feature tips: parent of ${s.fullName} — ${e.message}`);
+          await Student.updateOne({ _id: s._id }, { $set: { parentTipWeek: week } }).catch(() => {}); // one try a week
+        }
         await new Promise((r) => setTimeout(r, 300));
       }
     }

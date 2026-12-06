@@ -72,6 +72,8 @@ function withUtm(url, topic, src, ref) {
 }
 
 export const goRoutes = express.Router();
+// /api/go/ with no topic (WhatsApp's link checks hit the button's base URL): send to the home page, not a 404.
+goRoutes.get("/", (req, res) => res.redirect(302, TOPICS.home));
 goRoutes.get("/:topic", async (req, res) => {
   const topic = String(req.params.topic || "").toLowerCase();
   const src = String(req.query.s || "").slice(0, 4);
