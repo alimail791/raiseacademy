@@ -8,6 +8,7 @@ import NotFound from "./NotFound";
 import { NCERT_NOTES } from "../ncert/notes";
 import UpdatedOn from "../components/UpdatedOn";
 import ReportQuestion from "../components/ReportQuestion";
+import NeetEssentials from "../components/NeetEssentials";
 import { QuickSignup, StickySignupBar, RevealNudgeSheet, useRevealNudge, track } from "../components/SignupNudge";
 
 const LETTERS = ["A", "B", "C", "D"];
@@ -196,6 +197,7 @@ const PracticeChapter = () => {
           <Link to="/neet-practice" className="inline-block mt-4 text-sm font-semibold underline">All NEET chapter-wise PYQs (Physics, Chemistry, Biology) →</Link>
         </section>
       )}
+      <NeetEssentials />
     </div>
   );
 };
