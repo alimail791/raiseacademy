@@ -38,6 +38,8 @@ const RegionalCutoffState = page(() => import("./pages/RegionalPages"), "Regiona
 const RegionalWeightage = page(() => import("./pages/RegionalPages"), "RegionalWeightage");
 import { LANGS } from "./i18n/langs";
 const NeetReadiness = page(() => import("./pages/NeetReadiness"));
+const CareerTest = page(() => import("./pages/CareerTest"));
+const CareerReport = page(() => import("./pages/CareerReport"));
 const NeetCollegePredictor = page(() => import("./pages/NeetCollegePredictor"));
 const NeetCollegeReport = page(() => import("./pages/NeetCollegeReport"));
 const AdminPredictor = page(() => import("./pages/admin/AdminPredictor"));
@@ -165,6 +167,9 @@ function App() {
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/delete-account" element={<DeleteAccount />} />
+            <Route path="/career-test" element={<CareerTest />} />
+            <Route path="/career-test/c/:code" element={<CareerTest />} />
+            <Route path="/career-test/report/:token" element={<CareerReport />} />
             <Route path="/neet-readiness" element={<NeetReadiness />} />
             <Route path="/yt" element={<NeetReadiness key="yt" source="yt" />} />
             <Route path="/neet-college-predictor" element={<NeetCollegePredictor />} />
@@ -254,7 +259,10 @@ function App() {
           <Route path="/institutes" element={<Institutes />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
-          <Route path="/neet-readiness" element={<NeetReadiness />} />
+          <Route path="/career-test" element={<CareerTest />} />
+            <Route path="/career-test/c/:code" element={<CareerTest />} />
+            <Route path="/career-test/report/:token" element={<CareerReport />} />
+            <Route path="/neet-readiness" element={<NeetReadiness />} />
             <Route path="/yt" element={<NeetReadiness key="yt" source="yt" />} />
           <Route path="/neet-college-predictor" element={<NeetCollegePredictor />} />
           <Route path="/neet-cutoff" element={<NeetCutoffIndex />} />

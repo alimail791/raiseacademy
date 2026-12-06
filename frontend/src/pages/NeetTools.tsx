@@ -15,6 +15,7 @@ const GROUPS: Group[] = [
     intro: "Quick, free self-checks. No login needed.",
     tools: [
       { name: "NEET Readiness Test", to: "/neet-readiness", desc: "15 NEET-level questions with NEET marking. Get your score out of 100 and your weak chapters." },
+      { name: "Career Aptitude Test", to: "/career-test", desc: "After Class 10 or 12? Find the stream or career field that suits you, with the entrance exams for each." },
       { name: "NEET College Predictor", to: "/neet-college-predictor", desc: "Enter your rank and category to see MBBS and BDS colleges under All India and state quota." },
       { name: "NEET Score Calculator", to: "/neet-score-calculator", desc: "Match your answers with the answer key (+4/−1) and get your expected rank." },
       { name: "NEET Rank Predictor", to: "/neet-rank-predictor", desc: "Your marks → expected All India Rank, or the marks you need for a target rank." },
