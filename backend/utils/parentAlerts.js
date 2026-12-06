@@ -154,8 +154,14 @@ export async function optedOut(phone) {
   return optCache.set.has(normalizePhone(phone));
 }
 
-// Returns null (sends nothing) for numbers that opted out.
+// The number messages are sent FROM (the Raise Academy bot). Meta rejects a template sent to
+// itself with "(#100) Invalid parameter", which is what test accounts on this number got.
+const OWN_NUMBERS = () => String(process.env.WA_OWN_NUMBERS || "9443424064").split(",").map((n) => normalizePhone(n)).filter(Boolean);
+export const isOwnNumber = (phone) => OWN_NUMBERS().includes(normalizePhone(phone));
+
+// Returns null (sends nothing) for numbers that opted out, and for our own number.
 export async function send(kind, phone, bodyParams, buttonParam) {
+  if (isOwnNumber(phone)) return null;
   if (await optedOut(phone)) return null;
   const t = TEMPLATES[kind];
   const components = [{ type: "body", parameters: bodyParams.map((text) => ({ type: "text", text: String(text).replace(/\s+/g, " ").trim().slice(0, 100) || "—" })) }];
