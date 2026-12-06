@@ -36,6 +36,8 @@ import { seedBundledCutoffs, cutoffPagesCache } from "./controllers/predictorCon
 import { warmCompare } from "./controllers/compareController.js";
 import questionReportRoutes from "./routes/questionReportRoutes.js";
 import salesPartnerRoutes from "./routes/salesPartnerRoutes.js";
+import questionExplanationRoutes from "./routes/questionExplanationRoutes.js";
+import { startQuestionExplainJob } from "./utils/questionExplain.js";
 import { shortsCache } from "./controllers/youtubeShortsController.js";
 import { applyBlogUpdates } from "./utils/blogUpdates.js";
 import { addBlogDrafts } from "./utils/blogDrafts.js";
@@ -98,6 +100,7 @@ app.use("/api/go", goRoutes); // tracked links in tips/promos → redirect with 
 app.use("/api/widgets", widgetRoutes);
 app.use("/api/question-reports", questionReportRoutes);
 app.use("/api/sales-partners", salesPartnerRoutes);
+app.use("/api/question-explanations", questionExplanationRoutes);
 
 // The API's own root (api link checks, people trimming a link): go to the site instead of a 404.
 app.get("/", (req, res) => res.redirect(302, "https://www.yneet.in/"));
@@ -125,6 +128,7 @@ connectDB().then(() => {
   applyBlogUpdates(); // one-time SEO updates to existing blog posts (utils/blogUpdates.js)
   addBlogDrafts(); // new blog posts added as drafts for review in the admin dashboard (utils/blogDrafts.js)
   startBlogScheduleJob(); // scheduled blog posts go live on their date (utils/blogSchedule.js)
+  startQuestionExplainJob(); // detailed question-page explanations left pending by a restart (utils/questionExplain.js)
   // Slow public lists (cutoff pages ~6s, Shorts ~3s): build them now and keep them
   // fresh in the background so no visitor waits for a rebuild.
   const warm = () => { cutoffPagesCache.warm(); shortsCache.warm(); warmCompare(); };

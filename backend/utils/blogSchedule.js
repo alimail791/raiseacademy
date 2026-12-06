@@ -40,7 +40,7 @@ async function pingIndexNow(slugs) {
   }
 }
 
-async function rebuildWebsite() {
+export async function rebuildWebsite() {
   const token = process.env.FRONTEND_DEPLOY_TOKEN;
   if (!token) { console.log("[blog] FRONTEND_DEPLOY_TOKEN not set; the website picks up the new post on its next deploy."); return false; }
   try {
