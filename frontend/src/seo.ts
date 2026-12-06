@@ -50,6 +50,11 @@ export const PAGE_META: Record<string, PageMeta> = {
     description:
       "How ready are you for NEET? Take a free 15-question test (Physics, Chemistry, Biology) with NEET marking, get your readiness score out of 100, your weak chapters and a shareable score card. No login.",
   },
+  "/career-test": {
+    title: "Free Career Aptitude Test after Class 10 & 12 — Stream & Career Report | YNeet",
+    description:
+      "Not sure whether to take PCB, PCM, Commerce or Humanities, or which career to choose after Class 12? Take YNeet's free career aptitude test — aptitude, interests and work style — and get your top 3 matches with entrance exams.",
+  },
   "/yt": {
     title: "Try 15 More NEET Questions Like Our YouTube Quiz — Free | YNeet",
     description: "Got our YouTube NEET quiz right? Take 15 more real NEET questions with NEET marking and see your score and weak chapters in 5 minutes. Free.",

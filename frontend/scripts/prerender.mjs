@@ -578,6 +578,8 @@ fs.writeFileSync(
         ...dailyQuizzes.map((d) => ({ source: `/neet-daily-quiz/${d.date}`, destination: `/neet-daily-quiz/${d.date}.html` })),
         { source: "/neet-daily-quiz/:date", destination: "/practice-shell.html" },
         ...NCERT_NOTES.map((n) => ({ source: `/ncert-notes/${n.slug}`, destination: `/ncert-pages/${n.slug}.html` })),
+        { source: "/career-test/c/:code", destination: "/app.html" }, // institute career test join link
+        { source: "/career-test/report/:token", destination: "/app.html" }, // career test reports (private links)
         { source: "/logout", destination: "/app.html" },
         { source: "/dashboard", destination: "/app.html" },
         { source: "/admin", destination: "/app.html" },

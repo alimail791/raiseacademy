@@ -30,6 +30,8 @@ import instagramReelsRoutes from "./routes/instagramReelsRoutes.js";
 import socialPostersRoutes from "./routes/socialPostersRoutes.js";
 import widgetRoutes from "./routes/widgetRoutes.js";
 import trackRoutes from "./routes/trackRoutes.js";
+import careerRoutes from "./routes/careerRoutes.js";
+import { resumePendingCareerReports } from "./utils/career/report.js";
 import { startInstagramReelsJob } from "./utils/instagramReels.js";
 import { startSocialPostersJob } from "./utils/socialPosters.js";
 import { seedBundledCutoffs, cutoffPagesCache } from "./controllers/predictorController.js";
@@ -80,6 +82,9 @@ app.use("/api/sales-partners/forgot", rateLimit({ windowMs: 60 * 60 * 1000, max:
 app.use("/api/predictor/predict", rateLimit({ windowMs: 60 * 1000, max: 30 }));
 app.use("/api/track", rateLimit({ windowMs: 60 * 60 * 1000, max: 60, skip: (req) => req.method !== "POST" })); // visitor beacons (Traffic & signups)
 
+app.use("/api/career/start", rateLimit({ windowMs: 60 * 60 * 1000, max: 20 })); // career test: new attempts
+app.use("/api/career/submit", rateLimit({ windowMs: 60 * 60 * 1000, max: 20 }));
+
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 
 app.use("/api/auth", authRoutes);
@@ -101,6 +106,7 @@ app.use("/api/widgets", widgetRoutes);
 app.use("/api/question-reports", questionReportRoutes);
 app.use("/api/sales-partners", salesPartnerRoutes);
 app.use("/api/question-explanations", questionExplanationRoutes);
+app.use("/api/career", careerRoutes); // career aptitude test (free on /career-test + institute panel)
 
 // The API's own root (api link checks, people trimming a link): go to the site instead of a 404.
 app.get("/", (req, res) => res.redirect(302, "https://www.yneet.in/"));
@@ -128,6 +134,7 @@ connectDB().then(() => {
   applyBlogUpdates(); // one-time SEO updates to existing blog posts (utils/blogUpdates.js)
   addBlogDrafts(); // new blog posts added as drafts for review in the admin dashboard (utils/blogDrafts.js)
   startBlogScheduleJob(); // scheduled blog posts go live on their date (utils/blogSchedule.js)
+  resumePendingCareerReports(); // career-test AI reports left pending by a restart
   startQuestionExplainJob(); // detailed question-page explanations left pending by a restart (utils/questionExplain.js)
   // Slow public lists (cutoff pages ~6s, Shorts ~3s): build them now and keep them
   // fresh in the background so no visitor waits for a rebuild.
