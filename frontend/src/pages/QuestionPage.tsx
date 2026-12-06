@@ -111,8 +111,32 @@ const QuestionPage = ({ classNum }: { classNum?: number }) => {
         <h2 className="mt-3 font-bold">Answer: ({LETTERS[q.answer - 1]}) {q.options[q.answer - 1]}</h2>
         <h3 className="mt-3 text-sm font-semibold text-ink/70 dark:text-paper/70">Explanation</h3>
         <p className="mt-1 text-ink/80 dark:text-paper/80 whitespace-pre-line">{q.explanation}</p>
+        {q.detail && (
+          <>
+            <h3 className="mt-4 text-sm font-semibold text-ink/70 dark:text-paper/70">Why ({LETTERS[q.answer - 1]}) is correct</h3>
+            <p className="mt-1 text-ink/80 dark:text-paper/80 whitespace-pre-line">{q.detail.correct}</p>
+            {q.detail.wrong.length > 0 && (
+              <>
+                <h3 className="mt-4 text-sm font-semibold text-ink/70 dark:text-paper/70">Why the other options are wrong</h3>
+                <ul className="mt-1 space-y-1.5 text-ink/80 dark:text-paper/80">
+                  {q.detail.wrong.map((w) => <li key={w.letter}><b>({w.letter})</b> {w.why}</li>)}
+                </ul>
+              </>
+            )}
+          </>
+        )}
         {shown && <ReportQuestion questionId={q.id} slug={q.slug} questionText={q.question} place="question_page" />}
       </details>
+
+      {/* The concept behind the question: visible without opening the answer, so
+          the page teaches something on its own (detailed explanations only). */}
+      {q.detail?.concept && (
+        <section className="mt-5 p-5 rounded-2xl border border-ink/10 dark:border-paper/15">
+          <h2 className="font-display text-lg font-bold">Concept behind this question</h2>
+          <p className="mt-2 text-ink/80 dark:text-paper/80 whitespace-pre-line">{q.detail.concept}</p>
+          {q.detail.tip && <p className="mt-3 text-sm"><b>Exam tip:</b> {q.detail.tip}</p>}
+        </section>
+      )}
 
       {/* Sign-up hook right after the answer: the moment the student is most engaged. */}
       {shown && (
@@ -189,7 +213,7 @@ const QuestionPage = ({ classNum }: { classNum?: number }) => {
                 author: YNEET_ORG,
                 upvoteCount: 0,
                 ...(q.datePublished ? { datePublished: q.datePublished } : {}),
-                text: `(${LETTERS[q.answer - 1]}) ${q.options[q.answer - 1]}${q.explanation ? `. ${q.explanation}` : ""}`,
+                text: `(${LETTERS[q.answer - 1]}) ${q.options[q.answer - 1]}${q.detail ? `. ${q.detail.correct}` : q.explanation ? `. ${q.explanation}` : ""}`,
                 url: `${SITE_ORIGIN}${questionPath({ slug: q.slug, classNum: q.classNum })}`,
               },
             },

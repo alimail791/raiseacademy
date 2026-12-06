@@ -204,8 +204,23 @@ function dedupe(list, pathOf) {
 // but noindex, out of the sitemap and out of chapter link lists, until the
 // question bank has an explanation for them. THIN_EXPLANATION_CHARS=0 turns
 // this off.
+// Detailed explanations (why the answer is right, why each other option is
+// wrong, the concept, a tip): drafted in the admin and approved by hand
+// (backend utils/questionExplain.js). Optional source: without it the pages
+// just show their short explanation.
+const detailBySlug = new Map();
+try {
+  const res = await fetchRetry(`${API_URL}/question-explanations/export`);
+  if (!res.ok) throw new Error(`API responded ${res.status}`);
+  for (const d of (await res.json()).items || []) if (d.slug && d.correct) detailBySlug.set(d.slug, { correct: d.correct, wrong: d.wrong || [], concept: d.concept || "", tip: d.tip || "" });
+} catch (err) {
+  console.warn(`prerender: could not fetch detailed explanations (${err.message}).`);
+}
+for (const q of [...questionPages, ...schoolPages]) if (detailBySlug.has(q.slug)) q.detail = detailBySlug.get(q.slug);
+console.log(`Detailed explanations: ${[...questionPages, ...schoolPages].filter((q) => q.detail).length} question pages.`);
+
 const THIN_CHARS = Math.max(0, parseInt(process.env.THIN_EXPLANATION_CHARS ?? "25", 10) || 0);
-const isThin = (q) => THIN_CHARS > 0 && normText(q.explanation).length < THIN_CHARS;
+const isThin = (q) => THIN_CHARS > 0 && !q.detail && normText(q.explanation).length < THIN_CHARS;
 const thinSlugs = new Set([...questionPages, ...schoolPages].filter(isThin).map((q) => q.slug));
 console.log(`Thin question pages (explanation under ${THIN_CHARS} characters): ${thinSlugs.size} noindexed of ${questionPages.length + schoolPages.length}.`);
 

@@ -58,7 +58,10 @@ export type QuestionPageData = PracticeQuestion & {
   schoolInfo?: { chapterCount: number; chapters: { slug: string; chapter: string; count: number }[] } | null;
   datePublished?: string | null; // when the question was added to the bank (ISO)
   noindex?: boolean; // a thin page (no real explanation yet): built, but kept out of Google
+  // Approved detailed explanation (build time; backend utils/questionExplain.js).
+  detail?: QuestionDetail | null;
 };
+export type QuestionDetail = { correct: string; wrong: { letter: string; why: string }[]; concept: string; tip: string };
 // Class 6–10 hub (/class-<n>-questions): chapters with links to their questions.
 export type SchoolChapter = { subject: string; chapter: string; slug: string; count: number };
 export type SchoolClassSummary = { classNum: number; total: number };
