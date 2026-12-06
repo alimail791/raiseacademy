@@ -79,6 +79,26 @@ export const report = async (req, res, next) => {
       SiteVisit.findOne().sort({ createdAt: 1 }).select("createdAt").lean(),
     ]);
 
+    // The same funnel by *where* the sign-up was shown (register page, the
+    // answer-gate sheet on question pages, the readiness result …). "Opened"
+    // mixes a page someone chose to open with a sheet that popped up, so this
+    // shows which surfaces actually lose people.
+    const [pViews, pStarted, pDone] = await Promise.all([
+      SiteEvent.aggregate([
+        { $match: { event: "signup_view", createdAt: { $gte: since } } },
+        { $group: { _id: { vid: "$vid", place: "$place" } } },
+        { $group: { _id: "$_id.place", n: { $sum: 1 } } },
+      ]),
+      SignupAttempt.aggregate([{ $match: { createdAt: { $gte: since } } }, { $group: { _id: "$place", n: { $sum: 1 } } }]),
+      SignupAttempt.aggregate([{ $match: { status: "completed", completedAt: { $gte: since } } }, { $group: { _id: "$place", n: { $sum: 1 } } }]),
+    ]);
+    const prow = {};
+    const pr = (k) => (prow[k || "(not recorded)"] ||= { place: k || "(not recorded)", opened: 0, started: 0, completed: 0 });
+    pViews.forEach((r) => (pr(r._id).opened += r.n));
+    pStarted.forEach((r) => (pr(r._id).started += r.n));
+    pDone.forEach((r) => (pr(r._id).completed += r.n));
+    const places = Object.values(prow).sort((a, b) => b.opened - a.opened || b.completed - a.completed).slice(0, 15);
+
     // One row per source.
     const rows = {};
     const row = (c) => {
@@ -125,6 +145,7 @@ export const report = async (req, res, next) => {
       sources,
       daily,
       landings: landings.map((r) => ({ page: r._id || "/", n: r.n })),
+      places,
       devices: Object.fromEntries(devices.map((r) => [r._id || "unknown", r.n])),
       incomplete,
       followup: { enabled: followup.enabled, max: MAX_FOLLOWUPS, emails: emailsFrom(followup), defaults: DEFAULT_EMAILS },

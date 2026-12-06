@@ -12,6 +12,7 @@ type Open = { id: string; name: string; phone: string; email: string; currentCla
 type Report = {
   days: number; since: string | null; totals: Omit<Src, "name">; sources: Src[]; daily: Day[];
   landings: { page: string; n: number }[]; devices: Record<string, number>; incomplete: Open[];
+  places?: { place: string; opened: number; started: number; completed: number }[];
   followup?: Followup;
 };
 
@@ -261,6 +262,23 @@ export default function TrafficSignups() {
               )}
             </div>
           </div>
+
+          {!!r.places?.length && (
+            <div className="mt-5 rounded-2xl border border-ink/10 bg-white overflow-x-auto">
+              <h3 className="font-semibold px-4 pt-4">Where the sign-up was shown</h3>
+              <p className="text-xs text-ink/60 px-4 mt-1">"_gate" = the sheet after 3 free answers, "_sheet" = a pop-up, "register_page" etc. = a page they chose to open. Pop-ups are expected to lose most people.</p>
+              <table className="w-full text-sm mt-2">
+                <thead className="border-b border-ink/10"><tr><th className={th}>Shown on</th><th className={th}>Opened</th><th className={th}>Started</th><th className={th}>Done</th></tr></thead>
+                <tbody>
+                  {r.places.map((p) => (
+                    <tr key={p.place} className="border-b border-ink/5">
+                      <td className={td}>{p.place}</td><td className={td}>{p.opened}</td><td className={td}>{p.started}</td><td className={`${td} font-semibold`}>{p.completed}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </>
       )}
     </section>
