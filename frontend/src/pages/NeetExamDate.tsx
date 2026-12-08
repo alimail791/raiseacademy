@@ -107,7 +107,7 @@ const NeetExamDate = () => (
     </div>
 
     <div className="mt-10 rounded-2xl bg-gold/15 border border-gold/40 p-6">
-      <p className="font-display text-xl font-bold">Start NEET 2027 prep free for 30 days</p>
+      <p className="font-display text-xl font-bold">Start NEET 2027 prep free for 7 days</p>
       <p className="text-sm text-ink/70 dark:text-paper/70 mt-1">1,200+ NEET tests, full mocks with rank, a mistake notebook and weekly parent reports. No card.</p>
       <Link to="/register" className="mt-4 inline-flex items-center gap-2 bg-gold text-ink font-semibold px-6 py-3 rounded-full hover:bg-gold-dark">Start free <ArrowRight size={16} /></Link>
     </div>

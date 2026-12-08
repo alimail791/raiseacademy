@@ -153,7 +153,7 @@ export default function NeetRankPredictor() {
 
           <div className="rounded-2xl bg-gold/15 border border-gold/40 p-6">
             <p className="font-display text-xl font-bold">{rank.normal != null && rank.normal < 25000 ? "Keep this rank: practise the chapters that matter most" : "Every 10 marks moves you thousands of ranks"}</p>
-            <p className="text-sm text-ink/70 dark:text-paper/70 mt-1">YNeet shows which chapters cost you marks, with chapter tests and full NEET mocks. 30 days free.</p>
+            <p className="text-sm text-ink/70 dark:text-paper/70 mt-1">YNeet shows which chapters cost you marks, with chapter tests and full NEET mocks. 7 days free.</p>
             <QuickSignup place="rank_predictor_result" />
           </div>
         </div>
@@ -177,7 +177,7 @@ export default function NeetRankPredictor() {
           </div>
           <div className="rounded-2xl bg-gold/15 border border-gold/40 p-6">
             <p className="font-display text-xl font-bold">Get a study plan for {need.normal ?? "your target"} marks</p>
-            <p className="text-sm text-ink/70 dark:text-paper/70 mt-1">YNeet's chapter-priority plan, daily tests and full mocks track how close you are to your target. 30 days free.</p>
+            <p className="text-sm text-ink/70 dark:text-paper/70 mt-1">YNeet's chapter-priority plan, daily tests and full mocks track how close you are to your target. 7 days free.</p>
             <QuickSignup place="rank_predictor_target" />
           </div>
         </div>

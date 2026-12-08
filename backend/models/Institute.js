@@ -22,11 +22,12 @@ const instituteSchema = new mongoose.Schema(
     endDate: { type: Date, required: true },
     status: { type: String, enum: ["active", "suspended"], default: "active" },
     // "yearly" = offline pack set up by admin; "monthly" = paid online via Razorpay
-    // and renewed by the institute from its panel; "pilot" = free 14-day trial for
+    // and renewed by the institute from its panel; "pilot" = free 4-day trial for
     // 5 students, which becomes "monthly" when the institute buys a plan.
     billing: { type: String, enum: ["yearly", "monthly", "pilot"], default: "yearly" },
     // Renewal reminder emails already sent for the current endDate (monthly plans).
     reminderSentFor: { type: Date },
+    pilotReminders: { type: [String], default: [] }, // "<endDate>:d2" / ":d1" pilot reminders already sent
     expiredNoticeFor: { type: Date },
     notes: { type: String, trim: true },
 

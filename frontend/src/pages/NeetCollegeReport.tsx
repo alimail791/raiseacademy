@@ -163,7 +163,7 @@ const NeetCollegeReport = () => {
       </p>
       <div className="no-print mt-8 rounded-3xl border border-ink/10 dark:border-paper/15 p-6">
         <p className="font-display text-xl font-bold">Want a better college next year?</p>
-        <p className="text-sm text-ink/65 dark:text-paper/65 mt-1">Prepare for NEET 2027 with full mocks, PYQs and daily practice on YNeet. 30 days free.</p>
+        <p className="text-sm text-ink/65 dark:text-paper/65 mt-1">Prepare for NEET 2027 with full mocks, PYQs and daily practice on YNeet. 7 days free.</p>
         <Link to="/register" className="mt-3 inline-flex items-center gap-2 font-semibold text-rise-dark">Start free <ArrowRight size={16} /></Link>
       </div>
     </div>

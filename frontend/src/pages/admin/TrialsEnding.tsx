@@ -1,4 +1,4 @@
-// YNeet free trials ending in the next 7 days, with a one-tap WhatsApp
+// YNeet free trials ending in the next 3 days, with a one-tap WhatsApp
 // message so Akbar can nudge each student to buy before access stops.
 // Data: GET /api/content/trials-ending (backend proxies YNeet's trial records).
 
@@ -17,7 +17,7 @@ function waLink(t: Trial) {
   const first = (t.name || "").split(" ")[0] || "there";
   const price = PRICE[String(t.currentClass || "").replace(/\D/g, "") || String(t.currentClass || "")];
   const msg =
-    `Hi ${first}, this is Akbar from YNeet. Your free 30-day YNeet trial ends ${n <= 1 ? "tomorrow" : `in ${n} days`} (${ends(t.endDate)}). ` +
+    `Hi ${first}, this is Akbar from YNeet. Your free 7-day YNeet trial ends ${n <= 1 ? "tomorrow" : `in ${n} days`} (${ends(t.endDate)}). ` +
     `To keep your mock tests, PYQs and progress going, you can continue${price ? ` from ${price}` : ""} at app.yneet.in. ` +
     `Any questions, just reply here.`;
   return `https://wa.me/${p}?text=${encodeURIComponent(msg)}`;
@@ -26,11 +26,11 @@ function waLink(t: Trial) {
 export default function TrialsEnding({ trials }: { trials: Trial[] | null | false }) {
   return (
     <section id="trials-ending" className="mt-10 scroll-mt-20">
-      <h2 className="font-display text-xl font-bold">Trials ending this week</h2>
-      <p className="text-sm text-ink/60 mt-1">Free YNeet trials that end in the next 7 days. Tap WhatsApp to send a ready reminder.</p>
+      <h2 className="font-display text-xl font-bold">Trials ending in 3 days</h2>
+      <p className="text-sm text-ink/60 mt-1">Free YNeet trials that end in the next 3 days. Tap WhatsApp to send a ready reminder.</p>
       {trials === null && <p className="mt-4 text-sm text-ink/60">Loading…</p>}
       {trials === false && <p className="mt-4 text-sm text-red-600">Couldn't load trials from YNeet.</p>}
-      {Array.isArray(trials) && trials.length === 0 && <p className="mt-4 text-sm text-ink/60">No trials end in the next 7 days.</p>}
+      {Array.isArray(trials) && trials.length === 0 && <p className="mt-4 text-sm text-ink/60">No trials end in the next 3 days.</p>}
       {Array.isArray(trials) && trials.length > 0 && (
         <ul className="mt-4 divide-y divide-ink/10 border-y border-ink/10">
           {trials.map((t) => {

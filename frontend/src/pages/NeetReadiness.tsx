@@ -8,7 +8,7 @@ import { QuickSignup, StickySignupBar } from "../components/SignupNudge";
 
 // Free "NEET Readiness Score" quiz — 15 questions, no login. Built to be shared:
 // the result screen makes a score card for WhatsApp/Instagram status, and every
-// weak chapter links to its free PYQ page. Registration (30 days free) is the
+// weak chapter links to its free PYQ page. Registration (7 days free) is the
 // next step, never a paywall in front of the result.
 
 type Q = {
@@ -201,7 +201,7 @@ const NeetReadiness = ({ source = "site" }: { source?: "site" | "yt" }) => {
         <section className="mt-12 text-ink/75 dark:text-paper/75 space-y-3">
           <h2 className="font-display text-2xl font-bold text-ink dark:text-paper">How the score works</h2>
           <p>Each correct answer gets +4, each wrong answer −1 and a skipped question 0, just like NEET. Your score is the share of the maximum 60 marks, shown out of 100. Skip a question if you're unsure: guessing costs marks here too.</p>
-          <p>This is a quick check, not a full mock. For a real picture, take full-length NEET mock tests with a timer. All of them are free for 30 days on YNeet.</p>
+          <p>This is a quick check, not a full mock. For a real picture, take full-length NEET mock tests with a timer. All of them are free for 7 days on YNeet.</p>
           <p>Want to practise first? Try the <Link to="/neet-practice" className="text-rise-dark font-semibold underline">free chapter-wise NEET PYQs</Link>.</p>
         </section>
       </div>
@@ -284,11 +284,11 @@ const NeetReadiness = ({ source = "site" }: { source?: "site" | "yt" }) => {
       </div>
 
       <div className="my-8 rounded-2xl bg-gold/15 border border-gold/40 p-6">
-        <p className="font-display text-xl font-bold">Raise this score with 30 days of free practice</p>
-        <p className="text-sm text-ink/70 dark:text-paper/70 mt-1">Timed chapter tests for your weak chapters, 1,200+ NEET tests, full mocks with rank, and a mistake notebook. Free for 30 days. No payment, no card.</p>
+        <p className="font-display text-xl font-bold">Raise this score with 7 days of free practice</p>
+        <p className="text-sm text-ink/70 dark:text-paper/70 mt-1">Timed chapter tests for your weak chapters, 1,200+ NEET tests, full mocks with rank, and a mistake notebook. Free for 7 days. No payment, no card.</p>
         <QuickSignup place={yt ? "yt_result" : "readiness_result"} />
       </div>
-      <StickySignupBar text="Fix these weak chapters, 30 days free" place={yt ? "yt_result_bar" : "readiness_result_bar"} />
+      <StickySignupBar text="Fix these weak chapters, 7 days free" place={yt ? "yt_result_bar" : "readiness_result_bar"} />
 
       {weakChapters.length > 0 && (
         <section>

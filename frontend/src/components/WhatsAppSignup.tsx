@@ -168,7 +168,7 @@ export default function WhatsAppSignup({ mode = "signup", place, referredByCode,
       <button type="button" onClick={send} disabled={busy} className="w-full bg-[#25D366] text-white font-bold py-3 rounded-full disabled:opacity-60">
         {busy ? "Sending…" : "Get code on WhatsApp"}
       </button>
-      {needDetails && <p className="text-xs text-ink/60">No email or password needed. {junior ? "Free for Class 6–8." : "30 days free, no payment."}</p>}
+      {needDetails && <p className="text-xs text-ink/60">No email or password needed. {junior ? "Free for Class 6–8." : "7 days free, no payment."}</p>}
     </div>
   );
 }

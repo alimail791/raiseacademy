@@ -35,9 +35,9 @@ export default function PartnerDashboard() {
   if (!d) return <div className="min-h-[60vh] flex items-center justify-center text-ink/60">Loading…</div>;
   const { partner: p, stats: s, terms: t } = d;
 
-  const pitch = `Hello sir/madam, I'm ${p.name}. YNeet gives your NEET students 70,000+ practice questions, full mock tests and PYQs on their phone, and gives you a live panel with each student's weak chapters plus weekly parent reports. Start a FREE 14-day pilot for 5 students (no payment): ${p.link}`;
+  const pitch = `Hello sir/madam, I'm ${p.name}. YNeet gives your NEET students 70,000+ practice questions, full mock tests and PYQs on their phone, and gives you a live panel with each student's weak chapters plus weekly parent reports. Start a FREE 4-day pilot for 5 students (no payment): ${p.link}`;
   // Easy first message: something free for the centre, then the pilot link.
-  const freePitch = `Hello sir/madam, I'm ${p.name} from YNeet. A free gift for your NEET students: a daily NEET PYQ box for your website (6 previous-year questions a day with answers) (no sign-up needed) and free chapter-wise NEET PYQ PDFs. No payment: https://www.yneet.in/neet-question-widget#pyq\n\nIf you'd like, your students can also get a FREE 14-day mock test pilot: ${p.link}`;
+  const freePitch = `Hello sir/madam, I'm ${p.name} from YNeet. A free gift for your NEET students: a daily NEET PYQ box for your website (6 previous-year questions a day with answers) (no sign-up needed) and free chapter-wise NEET PYQ PDFs. No payment: https://www.yneet.in/neet-question-widget#pyq\n\nIf you'd like, your students can also get a FREE 4-day mock test pilot: ${p.link}`;
   const copy = (text: string, msg: string) => { navigator.clipboard?.writeText(text).then(() => toast.success(msg)).catch(() => window.prompt("Copy:", text)); };
   const saveUpi = async () => {
     try { await partnerApi.put("/me", { upiId: upi }); toast.success("UPI ID saved"); load(); }
@@ -170,7 +170,7 @@ export default function PartnerDashboard() {
           <h2 className="font-display text-lg font-bold">Your sales toolkit</h2>
           <ol className="mt-3 space-y-2 text-sm list-decimal pl-5">
             <li>Visit or call NEET coaching centres near you. Ask how their students practise MCQs at home and how they find weak chapters.</li>
-            <li>Show them <Link to="/institutes" className="text-rise-dark underline">www.yneet.in/institutes</Link> on your phone, then open your link and help them start the <b>free 14-day pilot</b> (5 students, no payment).</li>
+            <li>Show them <Link to="/institutes" className="text-rise-dark underline">www.yneet.in/institutes</Link> on your phone, then open your link and help them start the <b>free 4-day pilot</b> (5 students, no payment).</li>
             <li>Tell us on WhatsApp — we give the demo and follow up during the pilot.</li>
             <li>When they buy a plan, your commission shows above.</li>
           </ol>

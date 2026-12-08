@@ -55,7 +55,7 @@ Here's what's waiting once you finish (it takes a minute):
 - A starter test right away, so you see where you stand
 - Chapter Priority map: which chapters carry the most marks
 - This Sunday's free All-India NEET Mock with rank list
-- 30 days free, no payment needed`,
+- 7 days free, no payment needed`,
     button: "Finish sign-up",
   },
   {
@@ -63,7 +63,7 @@ Here's what's waiting once you finish (it takes a minute):
     heading: "Still preparing for NEET, {name}?",
     body: `Your YNeet sign-up is still unfinished. Complete it and practise with chapter-wise NEET tests from 70,000+ questions, plus doubt support on WhatsApp.
 
-Your 30-day free trial starts the moment you finish. No card, no auto-charge.`,
+Your 7-day free trial starts the moment you finish. No card, no auto-charge.`,
     button: "Complete my sign-up",
   },
 ];

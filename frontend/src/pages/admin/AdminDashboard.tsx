@@ -11,7 +11,7 @@ const AdminDashboard = () => {
   const [trials, setTrials] = useState<Trial[] | null | false>(null);
 
   useEffect(() => {
-    api.get("/content/trials-ending?days=7").then((r) => setTrials(r.data.trials || [])).catch(() => setTrials(false));
+    api.get("/content/trials-ending?days=3").then((r) => setTrials(r.data.trials || [])).catch(() => setTrials(false));
   }, []);
 
   useEffect(() => {
@@ -30,7 +30,7 @@ const AdminDashboard = () => {
 
   const cards: { label: string; value: number | string; icon: typeof Users; href?: string }[] = [
     { label: "Total Registrations", value: counts.total, icon: Users },
-    { label: "Trials ending this week", value: trials === null ? "…" : trials === false ? "—" : trials.length, icon: Hourglass, href: "#trials-ending" },
+    { label: "Trials ending in 3 days", value: trials === null ? "…" : trials === false ? "—" : trials.length, icon: Hourglass, href: "#trials-ending" },
     { label: "NEET Coaching", value: counts.neetCoaching, icon: Stethoscope },
     { label: "Active YNeet Subscribers", value: counts.yneetSubscribed, icon: Sparkles },
   ];

@@ -143,8 +143,8 @@ function Sheet({ sheet }: { sheet: FormulaSheet }) {
 
       <div className="web-only mt-10 rounded-3xl bg-rise-line text-paper p-7 sm:p-9 print:hidden">
         <p className="font-display text-2xl font-bold">Formulas stick when you use them</p>
-        <p className="text-paper/80 mt-2">YNeet gives you timed chapter tests and full NEET mocks with a mistake notebook, so you see which formulas you still get wrong. 30 days free, no card.</p>
-        <Link to={`/register?from=formula_${sheet.subject.toLowerCase()}`} className="mt-5 inline-flex items-center gap-2 bg-gold text-ink font-bold px-6 py-3 rounded-full">Start 30 days free <ArrowRight size={16} /></Link>
+        <p className="text-paper/80 mt-2">YNeet gives you timed chapter tests and full NEET mocks with a mistake notebook, so you see which formulas you still get wrong. 7 days free, no card.</p>
+        <Link to={`/register?from=formula_${sheet.subject.toLowerCase()}`} className="mt-5 inline-flex items-center gap-2 bg-gold text-ink font-bold px-6 py-3 rounded-full">Start 7 days free <ArrowRight size={16} /></Link>
       </div>
 
       <h2 className="font-display text-2xl font-bold mt-12">Frequently asked questions</h2>

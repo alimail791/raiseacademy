@@ -31,7 +31,7 @@ type Item = { label: string; to?: string; href?: string };
 
 const YNEET: Item[] = [
   { label: "Courses & prices", to: "/courses" },
-  { label: "Start 30 days free", to: "/register" },
+  { label: "Start 7 days free", to: "/register" },
   { label: "Student login", to: "/login" },
   { label: "Pay online", href: "https://pay.yneet.in" },
   { label: "Blog", to: "/blog" },
@@ -106,12 +106,12 @@ const Footer = () => {
               <span className="font-display font-bold text-lg text-paper">{SITE.name}</span>
             </div>
             <p className="text-sm leading-relaxed">
-              NEET mock tests, chapter-wise PYQs, daily quizzes and weekly parent reports, matched to your class. Free for 30 days for Class 9–12 and droppers; free for Class 6–8.
+              NEET mock tests, chapter-wise PYQs, daily quizzes and weekly parent reports, matched to your class. Free for 7 days for Class 9–12 and droppers; free for Class 6–8.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <Link to="/register" className="inline-flex items-center gap-2 bg-gold text-ink font-semibold px-5 py-2.5 rounded-full hover:bg-gold-dark">
-              Start 30 days free <ArrowRight size={16} />
+              Start 7 days free <ArrowRight size={16} />
             </Link>
             {PLAY_URL && (
               <a href={PLAY_URL} target="_blank" rel="noopener noreferrer" onClick={() => { try { (window as any).gtag?.("event", "play_store_click", { place: "footer" }); } catch { /* ignore */ } }}

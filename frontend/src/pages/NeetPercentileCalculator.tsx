@@ -125,7 +125,7 @@ export default function NeetPercentileCalculator() {
           )}
           <div className="web-only mt-5 pt-5 border-t border-rise/25">
             <p className="font-semibold">Want to push your percentile up?</p>
-            <p className="text-sm text-ink/70 dark:text-paper/70 mt-1">Full NEET mocks with All India-style rank, chapter tests and your weak chapters after every test. 30 days free.</p>
+            <p className="text-sm text-ink/70 dark:text-paper/70 mt-1">Full NEET mocks with All India-style rank, chapter tests and your weak chapters after every test. 7 days free.</p>
             <QuickSignup place="percentile_calc" />
           </div>
         </div>

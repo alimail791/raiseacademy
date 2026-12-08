@@ -165,7 +165,7 @@ export function chapterMeta(c: PracticeChapterSummary) {
   const w = c.weightage ? ` Weightage: about ${c.weightage.expectedQs} questions (${c.weightage.marks} marks) per paper.` : "";
   return {
     title: long.length <= 65 ? long : `${c.chapter} NEET PYQs with Answers | YNeet`,
-    description: `Free ${c.chapter} NEET previous year questions${years} with answers and explanations — ${c.subject}, no login needed.${w || ` Then take the timed ${c.chapter} chapter test free for 30 days on YNeet.`}`,
+    description: `Free ${c.chapter} NEET previous year questions${years} with answers and explanations — ${c.subject}, no login needed.${w || ` Then take the timed ${c.chapter} chapter test free for 7 days on YNeet.`}`,
   };
 }
 
@@ -175,12 +175,12 @@ export function paperMeta(p: PaperSummary, subject?: string) {
     const n = p.counts[subject] || 0;
     return {
       title: `NEET ${p.year} ${subject} Question Paper with Answers & Solutions | YNeet`,
-      description: `NEET ${p.year} ${subject} questions with answers and step-by-step explanations: ${n} questions, chapter-wise. Free, no login. Then take timed NEET ${subject} mocks free for 30 days on YNeet.`,
+      description: `NEET ${p.year} ${subject} questions with answers and step-by-step explanations: ${n} questions, chapter-wise. Free, no login. Then take timed NEET ${subject} mocks free for 7 days on YNeet.`,
     };
   }
   return {
     title: `NEET ${p.year} Question Paper with Answers & Explanations | YNeet`,
-    description: `NEET ${p.year} previous year questions with answers and explanations: ${p.total} questions across Physics, Chemistry and Biology. Free, no login. Take NEET-style timed mocks free for 30 days on YNeet.`,
+    description: `NEET ${p.year} previous year questions with answers and explanations: ${p.total} questions across Physics, Chemistry and Biology. Free, no login. Take NEET-style timed mocks free for 7 days on YNeet.`,
   };
 }
 

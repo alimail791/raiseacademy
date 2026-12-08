@@ -77,7 +77,7 @@ const when = (d: string) => new Date(d).toLocaleString("en-IN", { timeZone: "Asi
 const dayName = (d: string) => new Date(`${d}T00:00:00+05:30`).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", weekday: "short", day: "numeric", month: "short" });
 const METHOD: Record<string, string> = { whatsapp: "WhatsApp", google: "Google", email: "Email" };
 const waLink = (o: Open) =>
-  `https://wa.me/91${o.phone}?text=${encodeURIComponent(`Hi ${o.name.split(" ")[0] || ""}, this is YNeet. You started signing up but didn't finish. Your 30-day free trial is waiting: https://www.yneet.in/register`)}`;
+  `https://wa.me/91${o.phone}?text=${encodeURIComponent(`Hi ${o.name.split(" ")[0] || ""}, this is YNeet. You started signing up but didn't finish. Your 7-day free trial is waiting: https://www.yneet.in/register`)}`;
 
 function Stat({ label, value, sub }: { label: string; value: number | string; sub: string }) {
   return (

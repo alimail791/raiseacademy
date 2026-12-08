@@ -137,7 +137,7 @@ export const NcertChapter = () => {
         </div>
         <div className="rounded-2xl bg-rise-line text-paper p-5">
           <p className="font-bold">Revise with flashcards</p>
-          <p className="text-sm text-paper/80 mt-1">Every chapter has flashcards, formula sheets and a mistake notebook inside YNeet. Free for 30 days.</p>
+          <p className="text-sm text-paper/80 mt-1">Every chapter has flashcards, formula sheets and a mistake notebook inside YNeet. Free for 7 days.</p>
           <Link to="/register" className="mt-3 inline-block bg-gold text-ink font-semibold px-4 py-2 rounded-full text-sm">Start free</Link>
         </div>
       </aside>

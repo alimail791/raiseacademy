@@ -187,7 +187,7 @@ const NeetDailyQuiz = () => {
 
       <div className="web-only mt-10 rounded-2xl bg-gold/15 border border-gold/40 p-6">
         <p className="font-display text-xl font-bold">Got all three? Try a full chapter test</p>
-        <p className="text-sm text-ink/70 dark:text-paper/70 mt-1">Timed chapter tests, full NEET mocks with rank and a mistake notebook. Free for 30 days, no card.</p>
+        <p className="text-sm text-ink/70 dark:text-paper/70 mt-1">Timed chapter tests, full NEET mocks with rank and a mistake notebook. Free for 7 days, no card.</p>
         <QuickSignup place="daily_quiz" />
       </div>
 

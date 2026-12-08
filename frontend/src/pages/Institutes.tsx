@@ -16,7 +16,7 @@ const INST_COMPARE: Array<[string, string, string, string]> = [
   ["Your view of every student", "Mark registers", "Yes", "Live progress panel"],
   ["Setup", "Printing every test", "Setup + training", "Panel ready in a minute"],
   ["Cost", "Printing + teacher time", "Setup + yearly fee", "From ₹1,200 per student per year"],
-  ["Try before you pay", "—", "Demo", "Free 14-day pilot, 5 students"],
+  ["Try before you pay", "—", "Demo", "Free 4-day pilot, 5 students"],
 ];
 
 // Keep in sync with backend controllers/instituteController.js
@@ -52,7 +52,7 @@ const Institutes = () => {
   const [form, setForm] = useState(emptyForm);
   const [busy, setBusy] = useState(false);
   const [months, setMonths] = useState(1);
-  const [pilot, setPilot] = useState(false); // free 14-day pilot, 5 students
+  const [pilot, setPilot] = useState(false); // free 4-day pilot, 5 students
   const { hash } = useLocation();
   useEffect(() => {
     if (hash) setTimeout(() => document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" }), 50);
@@ -115,7 +115,7 @@ const Institutes = () => {
     <div>
       {spName && !refName && (
         <div className="bg-gold-light/60 border-b border-gold/40">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 text-sm flex items-center gap-2"><Gift size={16} className="text-gold-deep dark:text-gold" /> Introduced by <b>{spName}</b>, YNeet Partner. Start with the free 14-day pilot below.</div>
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 text-sm flex items-center gap-2"><Gift size={16} className="text-gold-deep dark:text-gold" /> Introduced by <b>{spName}</b>, YNeet Partner. Start with the free 4-day pilot below.</div>
         </div>
       )}
       {refName && (
@@ -131,7 +131,7 @@ const Institutes = () => {
           <h1 className="font-display text-3xl sm:text-5xl font-bold mt-3 max-w-3xl leading-tight">Daily NEET practice for your students. Live progress for you.</h1>
           <p className="mt-5 text-paper/80 max-w-2xl text-lg">Give every student YNeet's mock tests, PYQs, concept Shorts and analysis on their phone — and see who is practising, their scores and weak chapters from your own panel. From {inr(1200)} per student per year.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <button onClick={() => { setForm(emptyForm); setPilot(true); }} className="bg-gold text-ink font-semibold px-6 py-3 rounded-full hover:bg-gold-dark">Start free 14-day pilot</button>
+            <button onClick={() => { setForm(emptyForm); setPilot(true); }} className="bg-gold text-ink font-semibold px-6 py-3 rounded-full hover:bg-gold-dark">Start free 4-day pilot</button>
             <a href="#plans" className="border border-paper/30 font-semibold px-6 py-3 rounded-full hover:bg-paper/10">See plans</a>
             <a href={waLink("Hi YNeet, I'd like a demo for my NEET coaching centre.")} target="_blank" rel="noopener noreferrer" className="border border-paper/30 font-semibold px-6 py-3 rounded-full hover:bg-paper/10">Ask for a free demo</a>
           </div>
@@ -208,7 +208,7 @@ const Institutes = () => {
         <div className="rounded-2xl border-2 border-gold bg-gold/10 p-6 sm:p-8 flex flex-wrap items-center justify-between gap-5">
           <div className="max-w-2xl">
             <p className="text-gold-deep dark:text-gold font-semibold uppercase tracking-widest text-xs">Free pilot</p>
-            <h2 className="font-display text-2xl font-bold mt-1">Try YNeet free for 14 days with 5 students</h2>
+            <h2 className="font-display text-2xl font-bold mt-1">Try YNeet free for 4 days with 5 students</h2>
             <p className="text-ink/70 mt-2">No payment, no card. Your panel is ready in a minute — add 5 students, watch their scores and weak chapters, and see the difference before you pay. Choose a plan any time; your remaining pilot days are kept.</p>
           </div>
           <button onClick={() => { setForm(emptyForm); setPilot(true); }} className="bg-ink text-paper font-semibold px-6 py-3 rounded-full hover:bg-ink-light">Start free pilot</button>
@@ -265,7 +265,7 @@ const Institutes = () => {
           <form onSubmit={startPilot} onClick={(e) => e.stopPropagation()} className="bg-white rounded-2xl p-6 w-full max-w-lg max-h-[92vh] overflow-y-auto space-y-3">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h3 className="font-display text-xl font-bold">Free pilot · 5 students · 14 days</h3>
+                <h3 className="font-display text-xl font-bold">Free pilot · 5 students · 4 days</h3>
                 <p className="text-sm text-ink/70">Create your institute account. No payment needed.</p>
               </div>
               <button type="button" disabled={busy} onClick={() => setPilot(false)} className="p-1 rounded hover:bg-ink/5"><X size={20} /></button>

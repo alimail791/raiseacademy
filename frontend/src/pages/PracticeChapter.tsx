@@ -46,7 +46,7 @@ function Cta({ chapter, total, big }: { chapter: string; total: number; big?: bo
         </div>
       ) : (
         <Link to="/register?from=practice_chapter_mid" onClick={() => track("signup_nudge_click", { place: "practice_chapter_mid" })} className="mt-4 inline-flex items-center gap-2 bg-gold text-ink font-semibold px-6 py-3 rounded-full hover:bg-gold-dark">
-          Start free for 30 days <ArrowRight size={16} />
+          Start free for 7 days <ArrowRight size={16} />
         </Link>
       )}
       <p className={`text-xs mt-2 ${big ? "text-paper/60" : "text-ink/70 dark:text-paper/70"}`}>No payment, no card. Sign up in 30 seconds.</p>

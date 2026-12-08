@@ -53,7 +53,7 @@ const ConceptMaps = () => {
           <div className="mt-5 rounded-2xl bg-ink text-paper p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <p className="font-semibold text-lg">Now practise {map.chapter}</p>
-              <p className="text-paper/70 text-sm">Chapter-wise NEET questions, mock tests and AI explanations. 30 days free.</p>
+              <p className="text-paper/70 text-sm">Chapter-wise NEET questions, mock tests and AI explanations. 7 days free.</p>
             </div>
             <Link to="/register" onClick={() => track("concept_map_signup_click", { id: map.id })}
               className="inline-flex items-center gap-2 bg-gold text-ink font-semibold px-5 py-3 rounded-full hover:bg-gold-dark whitespace-nowrap">

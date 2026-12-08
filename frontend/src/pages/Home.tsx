@@ -39,7 +39,7 @@ const Home = () => {
               NEET mock tests &amp; practice that <span className="text-rise-dark dark:text-gold">show you what to fix.</span>
             </h1>
             <p className="mt-4 text-[17px] sm:text-xl leading-relaxed text-ink/80 dark:text-paper/80">
-              Practise NEET <b className="text-ink dark:text-paper">chapter by chapter</b>, see your <b className="text-ink dark:text-paper">All-India rank every Sunday</b>, and know exactly <b className="text-ink dark:text-paper">which chapters to fix</b>. Free for 30 days.
+              Practise NEET <b className="text-ink dark:text-paper">chapter by chapter</b>, see your <b className="text-ink dark:text-paper">All-India rank every Sunday</b>, and know exactly <b className="text-ink dark:text-paper">which chapters to fix</b>. Free for 7 days.
             </p>
 
             <ul className="mt-6 grid grid-cols-2 gap-2 sm:gap-3">
@@ -60,7 +60,7 @@ const Home = () => {
 
             <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
               <Link to="/register" className="inline-flex justify-center items-center gap-2 bg-gold text-ink font-bold text-lg px-7 py-4 rounded-2xl shadow-lg shadow-gold/30 hover:bg-gold-dark transition-colors">
-                Start free for 30 days <ArrowRight size={20} />
+                Start free for 7 days <ArrowRight size={20} />
               </Link>
               <Link to="/neet-readiness" className="inline-flex justify-center items-center gap-2 bg-white dark:bg-ink-light border-2 border-rise text-rise-dark dark:text-rise font-bold px-6 py-3.5 rounded-2xl hover:bg-rise-light">
                 ▶ Try a free 15-question test
@@ -193,7 +193,7 @@ const Home = () => {
       {/* PRICES — short version; full table on /courses */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
         <h2 className="font-display text-2xl sm:text-3xl font-bold text-center">Simple prices, by class</h2>
-        <p className="text-center text-ink/65 dark:text-paper/65 mt-2">Start with 30 days free. After that, pay only for the months you need. One-time payment, no auto-debit.</p>
+        <p className="text-center text-ink/65 dark:text-paper/65 mt-2">Start with 7 days free. After that, pay only for the months you need. One-time payment, no auto-debit.</p>
         <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             { cls: "Class 6–8", price: "Free", note: "Tests, puzzles, quiz & Shorts", to: "/register?junior=1" },
@@ -267,7 +267,7 @@ const Home = () => {
       {/* Sticky sign-up button on phones */}
       <div className={`sm:hidden fixed bottom-5 left-4 right-24 z-40 transition-all duration-300 ${sticky ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6 pointer-events-none"}`} aria-hidden={!sticky}>
         <Link to="/register" className="flex justify-center items-center gap-2 bg-gold text-ink font-bold py-3.5 rounded-full shadow-xl shadow-ink/20">
-          Start free for 30 days <ArrowRight size={18} />
+          Start free for 7 days <ArrowRight size={18} />
         </Link>
       </div>
 
@@ -275,7 +275,7 @@ const Home = () => {
       <section className="bg-rise-dark text-white py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <h2 className="font-display text-3xl font-bold">Ready to raise your rank?</h2>
-          <p className="mt-3 text-white/90">Enroll now and get 30 days of full access free.</p>
+          <p className="mt-3 text-white/90">Enroll now and get 7 days of full access free.</p>
           <Link
             to="/register"
             className="inline-flex items-center gap-2 mt-7 bg-white text-rise-dark font-semibold px-7 py-3 rounded-full hover:bg-paper transition-colors"

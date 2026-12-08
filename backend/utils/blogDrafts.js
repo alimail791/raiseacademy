@@ -60,7 +60,7 @@ const DRAFTS = [
 <h3>Are previous year papers better than mock tests?</h3>
 <p>Do both. Previous year papers show exactly how NTA sets questions; mock tests give you new questions so you can't rely on memory.</p>
 
-<p><strong>Try it free:</strong> take the 15-question <a href="/neet-readiness">NEET Readiness Test</a> to see where you stand, or <a href="/register">start YNeet free for 30 days</a> for full NEET mock tests with chapter-wise analysis.</p>
+<p><strong>Try it free:</strong> take the 15-question <a href="/neet-readiness">NEET Readiness Test</a> to see where you stand, or <a href="/register">start YNeet free for 7 days</a> for full NEET mock tests with chapter-wise analysis.</p>
 `,
   },
   {
@@ -112,7 +112,7 @@ const DRAFTS = [
 <h3>Does marking more than one option count as wrong?</h3>
 <p>Yes. Marking more than one option is treated as a wrong answer, so it loses a mark.</p>
 
-<p><strong>Practise it:</strong> take a full NEET mock on YNeet, mark your guesses and check the result. <a href="/register">Start free for 30 days</a>, or work out your expected marks with the <a href="/neet-score-calculator">NEET score calculator</a>.</p>
+<p><strong>Practise it:</strong> take a full NEET mock on YNeet, mark your guesses and check the result. <a href="/register">Start free for 7 days</a>, or work out your expected marks with the <a href="/neet-score-calculator">NEET score calculator</a>.</p>
 `,
   },
   {
@@ -191,7 +191,7 @@ const DRAFTS = [
 <h3>When should I start full mock tests?</h3>
 <p>Now. One every two weeks until January, then weekly, then two or three a week from April. See <a href="/blog/how-many-mock-tests-before-neet-2027">how many mock tests to take</a>.</p>
 
-<p><strong>Start today:</strong> take the free 15-question <a href="/neet-readiness">NEET Readiness Test</a> to see where you stand, then <a href="/register">try YNeet free for 30 days</a> for chapter tests, full NEET mocks and a chapter priority study plan.</p>
+<p><strong>Start today:</strong> take the free 15-question <a href="/neet-readiness">NEET Readiness Test</a> to see where you stand, then <a href="/register">try YNeet free for 7 days</a> for chapter tests, full NEET mocks and a chapter priority study plan.</p>
 `,
   },
   {
@@ -255,7 +255,7 @@ const DRAFTS = [
 <h3>How long does one NCERT Biology chapter take?</h3>
 <p>About 3–4 hours for the three readings and the MCQ test, spread over one or two days.</p>
 
-<p><strong>Practise it:</strong> YNeet has chapter-wise NCERT Biology MCQs with explanations and a chapter priority study plan. <a href="/register">Start free for 30 days</a>, or take the 15-question <a href="/neet-readiness">NEET Readiness Test</a> first.</p>
+<p><strong>Practise it:</strong> YNeet has chapter-wise NCERT Biology MCQs with explanations and a chapter priority study plan. <a href="/register">Start free for 7 days</a>, or take the 15-question <a href="/neet-readiness">NEET Readiness Test</a> first.</p>
 `,
   },
   {
@@ -319,7 +319,7 @@ const DRAFTS = [
 <h3>Is online preparation enough for NEET?</h3>
 <p>Online tests and videos can replace most of what a classroom gives, as long as you still read NCERT properly and take timed tests.</p>
 
-<p><strong>Start today:</strong> take the free 15-question <a href="/neet-readiness">NEET Readiness Test</a> to see where you stand, then practise your weakest chapter's <a href="/neet-practice">PYQs</a>. For timed chapter tests, full mocks with rank and a mistake notebook, <a href="/register">try YNeet free for 30 days</a>.</p>
+<p><strong>Start today:</strong> take the free 15-question <a href="/neet-readiness">NEET Readiness Test</a> to see where you stand, then practise your weakest chapter's <a href="/neet-practice">PYQs</a>. For timed chapter tests, full mocks with rank and a mistake notebook, <a href="/register">try YNeet free for 7 days</a>.</p>
 `,
   },
   {
@@ -374,7 +374,7 @@ const DRAFTS = [
 <h3>Should I skip Physics in NEET?</h3>
 <p>No. Even 20–25 correct Physics answers add 80–100 marks. Attempt the questions you're sure about and the ones where you can eliminate two options, and skip the rest.</p>
 
-<p><strong>Practise it:</strong> start with the <a href="/neet-physics-formula-sheet">NEET Physics formula sheet</a> and the Physics chapters in <a href="/neet-practice">chapter-wise PYQs</a>. For timed Physics chapter tests and full mocks with analysis, <a href="/register">try YNeet free for 30 days</a>.</p>
+<p><strong>Practise it:</strong> start with the <a href="/neet-physics-formula-sheet">NEET Physics formula sheet</a> and the Physics chapters in <a href="/neet-practice">chapter-wise PYQs</a>. For timed Physics chapter tests and full mocks with analysis, <a href="/register">try YNeet free for 7 days</a>.</p>
 `,
   },
   {

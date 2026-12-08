@@ -18,10 +18,10 @@ const NeetTrial = () => {
             NEET Mock Tests &amp; Practice
           </p>
           <h1 className="font-display text-3xl sm:text-5xl font-bold leading-tight">
-            Start your NEET prep today — <span className="text-gold">free for 30 days</span>
+            Start your NEET prep today — <span className="text-gold">free for 7 days</span>
           </h1>
           <p className="mt-4 text-paper/80 text-base sm:text-lg">
-            30 days of full access to every mock test, quiz and practice question. No payment, no card.
+            7 days of full access to every mock test, quiz and practice question. No payment, no card.
           </p>
 
           <Link
@@ -34,14 +34,14 @@ const NeetTrial = () => {
         </div>
       </section>
 
-      <FeatureGroups heading="What you get for 30 days, free" />
+      <FeatureGroups heading="What you get for 7 days, free" />
 
       <section className="max-w-xl mx-auto px-4 pb-4 flex flex-col sm:flex-row gap-3">
         <Link
           to="/register"
           className="flex-1 inline-flex justify-center items-center gap-2 bg-ink text-paper font-semibold px-6 py-3 rounded-full hover:opacity-90 transition-opacity"
         >
-          Start the free 30-day trial <ArrowRight size={18} />
+          Start the free 7-day trial <ArrowRight size={18} />
         </Link>
         <a
           href={whatsapp}

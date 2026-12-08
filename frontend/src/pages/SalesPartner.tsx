@@ -73,7 +73,7 @@ export default function SalesPartner() {
         <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {[
             { icon: Sparkles, t: "1. Join free", d: "Sign up below and get your partner code and link in a minute." },
-            { icon: Handshake, t: "2. Introduce YNeet", d: "Visit or call NEET coaching centres. Offer them the free 14-day pilot for 5 students." },
+            { icon: Handshake, t: "2. Introduce YNeet", d: "Visit or call NEET coaching centres. Offer them the free 4-day pilot for 5 students." },
             { icon: Users, t: "3. We do the rest", d: "The YNeet team gives the demo, sets up the institute panel and supports them." },
             { icon: BadgeIndianRupee, t: "4. Get paid", d: `When the institute pays, your commission reaches your UPI within ${t.payWithinDays} days.` },
           ].map((s) => (

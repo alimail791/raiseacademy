@@ -196,10 +196,10 @@ export const signupVerify = async (req, res, next) => {
 
 // ───────── Free pilot ─────────
 
-// Free trial for a new institute: 5 student seats for 14 days, no payment.
+// Free trial for a new institute: 5 student seats for 4 days, no payment.
 // One per email and per phone. Buying a plan from the panel turns it into a
 // monthly plan (see renewVerify).
-export const PILOT = { seats: 5, days: 14 };
+export const PILOT = { seats: 5, days: 4 }; // 14 days until Dec 2026; existing pilots keep their end date
 
 // POST /api/institute/pilot { name, contactName, email, phone, city, board, password, ref? }
 export const pilotSignup = async (req, res, next) => {
@@ -319,21 +319,35 @@ export const billingHistory = async (req, res, next) => {
 };
 
 // ───────── Daily: renewal reminders for monthly plans ─────────
+// Whole India calendar days from now until d (0 = today, 1 = tomorrow).
+const istDay = (d) => new Date(new Date(d).getTime() + 5.5 * 3600e3).toISOString().slice(0, 10);
+const istDaysLeft = (d, now = new Date()) => Math.round((Date.parse(istDay(d)) - Date.parse(istDay(now))) / 864e5);
+
 export async function sendRenewalReminders() {
   const now = new Date();
   const in3 = new Date(now.getTime() + 3 * 864e5);
   const due = await Institute.find({ billing: { $in: ["monthly", "pilot"] }, status: "active", endDate: { $gt: now, $lte: in3 } });
   for (const inst of due) {
-    if (inst.reminderSentFor && +inst.reminderSentFor === +inst.endDate) continue;
+    if (inst.billing !== "pilot" && inst.reminderSentFor && +inst.reminderSentFor === +inst.endDate) continue;
     const plan = planFor(inst.seats) || MONTHLY_PLANS[0];
     try {
       if (inst.billing === "pilot") {
+        // 4-day pilot: a reminder 2 days and 1 day before the end (India calendar
+        // days), each once. On the last reminder Akbar also gets an email to call them.
+        const left = istDaysLeft(inst.endDate, now);
+        if (left !== 1 && left !== 2) continue;
+        const key = `${new Date(inst.endDate).toISOString().slice(0, 10)}:d${left}`;
+        if ((inst.pilotReminders || []).includes(key)) continue;
+        const when = left === 1 ? "tomorrow" : "in 2 days";
         await sendEmail({
-          to: inst.email, subject: `Your free YNeet pilot ends on ${fmtDate(inst.endDate)}`,
-          html: box(`<p>Hello ${esc(inst.contactName || inst.name)},</p><p>Your free pilot ends on <b>${fmtDate(inst.endDate)}</b>. Keep your students practising by choosing a plan — from ${inr(MONTHLY_PLANS[0].price)}/month for ${MONTHLY_PLANS[0].seats} students. Your remaining pilot days are kept.</p>
-            <p>Choose a plan in a minute from your panel: <a href="${SITE()}/institute/login">${SITE()}/institute/login</a> → Choose a plan.</p>`),
+          to: inst.email, subject: `Your free YNeet pilot ends ${when} (${fmtDate(inst.endDate)})`,
+          html: box(`<p>Hello ${esc(inst.contactName || inst.name)},</p><p>Your free pilot ends <b>${when}</b>, on <b>${fmtDate(inst.endDate)}</b>. Keep your students practising by choosing a plan — from ${inr(MONTHLY_PLANS[0].price)}/month for ${MONTHLY_PLANS[0].seats} students. Your remaining pilot days are kept.</p>
+            <p>Choose a plan in a minute from your panel: <a href="${SITE()}/institute/login">${SITE()}/institute/login</a> → Choose a plan.</p>
+            <p>Questions? Just reply to this email or WhatsApp us.</p>`),
         });
-        inst.reminderSentFor = inst.endDate; await inst.save();
+        inst.pilotReminders = [...(inst.pilotReminders || []), key];
+        await inst.save();
+        if (left === 1) notifyAdmin(`Pilot ends tomorrow — call ${inst.name}`, [["Institute", inst.name], ["Contact", `${inst.contactName || ""} ${inst.phone || ""}`], ["Email", inst.email], ["City", inst.city || ""], ["Pilot ends", fmtDate(inst.endDate)]]);
         continue;
       }
       await sendEmail({

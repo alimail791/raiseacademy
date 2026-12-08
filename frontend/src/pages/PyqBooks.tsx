@@ -240,7 +240,7 @@ const PyqBooks = () => {
         <h2 className="font-display text-2xl font-bold text-ink dark:text-paper">What's inside</h2>
         <p>Each chapter starts with its NEET weightage (questions and marks per paper) and priority, then every NEET previous year question from that chapter, newest year first, tagged with its year. Attempt them like a test, then use the answer key and the step-by-step solutions at the end of the chapter.</p>
         <p>The books are A4 PDFs that work on a phone, tablet or laptop, and print cleanly. A new edition comes out every month with any newly added questions. Download the latest one any time with the same WhatsApp number.</p>
-        <p>Want to practise these as timed tests with instant analysis? Every chapter is also on <Link to="/neet-practice" className="text-rise-dark font-semibold underline">YNeet chapter-wise PYQs</Link>, and the full app is free for 30 days.</p>
+        <p>Want to practise these as timed tests with instant analysis? Every chapter is also on <Link to="/neet-practice" className="text-rise-dark font-semibold underline">YNeet chapter-wise PYQs</Link>, and the full app is free for 7 days.</p>
         <p className="text-sm text-ink/70 dark:text-paper/70">Coaching centre? We make editions with your institute's name and logo on the cover. <Link to="/institutes" className="underline">Contact us</Link>.</p>
       </section>}
     </div>

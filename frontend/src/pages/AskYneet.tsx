@@ -32,7 +32,7 @@ const AskYneet = () => {
         </div>
         <Link to="/register" onClick={() => { try { (window as any).gtag?.("event", "ask_signup_click"); } catch { /* analytics */ } }}
           className="inline-flex items-center gap-2 bg-gold text-ink font-semibold px-5 py-3 rounded-full hover:bg-gold-dark whitespace-nowrap">
-          Start 30 days free <ArrowRight size={16} />
+          Start 7 days free <ArrowRight size={16} />
         </Link>
       </div>
 

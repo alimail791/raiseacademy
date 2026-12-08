@@ -23,7 +23,7 @@ export const googleLeadReminderTemplate = (lead) => {
   <div style="font-family: Arial, sans-serif; max-width: 480px; margin: auto; padding: 24px; border: 1px solid #eee; border-radius: 12px;">
     <h2 style="color:#14213D; margin-top:0;">Hi ${first}, your 30 free days are waiting</h2>
     <p style="font-size:15px; color:#333;">You started signing up for YNeet with Google but didn't finish. It only needs two more things: your class and your WhatsApp number.</p>
-    <p style="font-size:15px; color:#333;">Then you get full access to NEET mock tests, chapter-wise practice and doubt support on WhatsApp — free for 30 days. No payment, no card, no auto-charge.</p>
+    <p style="font-size:15px; color:#333;">Then you get full access to NEET mock tests, chapter-wise practice and doubt support on WhatsApp — free for 7 days. No payment, no card, no auto-charge.</p>
     <p style="text-align:center; margin:28px 0;">
       <a href="${link}" style="background:#F2A93B; color:#14213D; font-weight:700; font-size:16px; padding:14px 28px; border-radius:999px; text-decoration:none; display:inline-block;">Finish sign-up — takes 20 seconds</a>
     </p>

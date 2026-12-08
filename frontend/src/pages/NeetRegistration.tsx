@@ -157,7 +157,7 @@ export default function NeetRegistration() {
               <li>ℹ️ For admission you'll need at least <b>{minPct}%</b> in PCB together ({cat}).</li>
             </ul>
             {!eligible && study === "below" && (
-              <p className="text-sm mt-3">Start early — <Link to="/neet-trial" className="underline font-semibold">YNeet gives Class 9–11 students 30 days free</Link>.</p>
+              <p className="text-sm mt-3">Start early — <Link to="/neet-trial" className="underline font-semibold">YNeet gives Class 9–11 students 7 days free</Link>.</p>
             )}
           </div>
         )}
@@ -231,7 +231,7 @@ export default function NeetRegistration() {
 
       <div className="mt-10 rounded-2xl bg-gold/15 border border-gold/40 p-6">
         <p className="font-display text-xl font-bold">Form done? Now the preparation.</p>
-        <p className="text-sm text-ink/70 dark:text-paper/70 mt-1">1,200+ NEET tests, full mocks with rank, a chapter-priority study plan and weekly parent reports. 30 days free, no card.</p>
+        <p className="text-sm text-ink/70 dark:text-paper/70 mt-1">1,200+ NEET tests, full mocks with rank, a chapter-priority study plan and weekly parent reports. 7 days free, no card.</p>
         <div className="flex gap-3 flex-wrap mt-4">
           <Link to="/register" className="inline-flex items-center gap-2 bg-gold text-ink font-semibold px-6 py-3 rounded-full hover:bg-gold-dark">Start free <ArrowRight size={16} /></Link>
           <Link to="/neet-2027-exam-date" className="inline-flex items-center gap-2 border border-ink/20 dark:border-paper/25 font-semibold px-6 py-3 rounded-full">NEET {EXAM_YEAR} exam date</Link>

@@ -23,7 +23,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   "/courses": {
     title: "NEET Online Course from Class 6 to Droppers — Mock Tests, Shorts & Practice | YNeet",
     description:
-      "Online NEET preparation for Class 11, 12 and droppers (₹399/month), NEET Foundation for Class 9–10 (₹299/month) and free YNeet Junior for Class 6–8. Mock tests, PYQs, concept Shorts, daily quizzes, puzzles and WhatsApp doubt support. 30 days free from Class 9.",
+      "Online NEET preparation for Class 11, 12 and droppers (₹399/month), NEET Foundation for Class 9–10 (₹299/month) and free YNeet Junior for Class 6–8. Mock tests, PYQs, concept Shorts, daily quizzes, puzzles and WhatsApp doubt support. 7 days free from Class 9.",
   },
   "/about": {
     title: "About YNeet — Class-Wise NEET Preparation from Class 6 to Dropper",
@@ -33,17 +33,17 @@ export const PAGE_META: Record<string, PageMeta> = {
   "/help": {
     title: "Help & FAQs — YNeet NEET Preparation",
     description:
-      "Answers to common questions about YNeet: how to enroll, which courses are available, the free sample test and free 30-day trial, plans, and how to reach us on WhatsApp.",
+      "Answers to common questions about YNeet: how to enroll, which courses are available, the free sample test and free 7-day trial, plans, and how to reach us on WhatsApp.",
   },
   "/neet-trial": {
-    title: "Start NEET Prep Free — 30-Day Full-Access Trial | YNeet",
+    title: "Start NEET Prep Free — 7-Day Full-Access Trial | YNeet",
     description:
-      "30 days of free full access to every YNeet mock test, daily quiz and practice question. Made for Class 11, 12 and droppers. After the trial, plans from ₹399/month or ₹3,199 for a full year.",
+      "7 days of free full access to every YNeet mock test, daily quiz and practice question. Made for Class 11, 12 and droppers. After the trial, plans from ₹399/month or ₹3,199 for a full year.",
   },
   "/institutes": {
     title: "YNeet for NEET Coaching Centres — Student Plans from ₹3,999/month",
     description:
-      "Give your NEET students full mock tests, chapter tests, PYQs 2016–2026 and instant analysis, with a live progress panel for your institute and weekly parent reports. Monthly plans from ₹3,999 for 20 students, and a free 14-day pilot with 5 students.",
+      "Give your NEET students full mock tests, chapter tests, PYQs 2016–2026 and instant analysis, with a live progress panel for your institute and weekly parent reports. Monthly plans from ₹3,999 for 20 students, and a free 4-day pilot with 5 students.",
   },
   "/neet-readiness": {
     title: "NEET Readiness Test — Free 15-Question Score Check | YNeet",
@@ -63,7 +63,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   "/neet-parents": {
     title: "NEET Preparation with a Weekly Report for Parents | YNeet",
     description:
-      "YNeet sends parents a weekly NEET progress report: days studied, tests taken, mock scores, accuracy and weak chapters. 1,200+ NEET tests from ₹399/month. Free for 30 days, no card.",
+      "YNeet sends parents a weekly NEET progress report: days studied, tests taken, mock scores, accuracy and weak chapters. 1,200+ NEET tests from ₹399/month. Free for 7 days, no card.",
   },
   "/neet-question-papers": {
     title: "NEET Previous Year Question Papers with Answers (Year-wise) — Free | YNeet",
@@ -247,7 +247,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   "/neet-practice": {
     title: "NEET Chapter-wise PYQs & Practice Questions with Answers — Free | YNeet",
     description:
-      "Free NEET previous year questions for every Physics, Chemistry and Biology chapter, with answers and explanations. No login needed. Timed chapter tests and full mocks free for 30 days on YNeet.",
+      "Free NEET previous year questions for every Physics, Chemistry and Biology chapter, with answers and explanations. No login needed. Timed chapter tests and full mocks free for 7 days on YNeet.",
   },
   "/neet-quiz-shorts": {
     title: "Daily NEET Quiz Shorts — 3 NEET PYQs a Day in 25-Second Videos | YNeet",

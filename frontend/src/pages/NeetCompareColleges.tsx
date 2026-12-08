@@ -233,7 +233,7 @@ export default function NeetCompareColleges() {
 
           <div className="mt-8 rounded-2xl bg-gold/15 border border-gold/40 p-6">
             <p className="font-display text-xl font-bold">Need a better rank for these colleges?</p>
-            <p className="text-sm text-ink/70 dark:text-paper/70 mt-1">YNeet's chapter-wise tests and full NEET mocks show where you lose marks. 30 days free.</p>
+            <p className="text-sm text-ink/70 dark:text-paper/70 mt-1">YNeet's chapter-wise tests and full NEET mocks show where you lose marks. 7 days free.</p>
             <QuickSignup place="compare_colleges" />
           </div>
         </>

@@ -150,8 +150,8 @@ const QuestionOfTheDay = () => {
 
       <div className="my-8 rounded-2xl bg-gold/15 border border-gold/40 p-6">
         <p className="font-display text-xl font-bold">Want 50 questions like this, timed?</p>
-        <p className="text-sm text-ink/70 dark:text-paper/70 mt-1">Chapter tests, full NEET mocks with rank and a mistake notebook. Free for 30 days, no card.</p>
-        <Link to="/register" className="mt-4 inline-flex items-center gap-2 bg-gold text-ink font-semibold px-6 py-3 rounded-full hover:bg-gold-dark">Start free for 30 days <ArrowRight size={16} /></Link>
+        <p className="text-sm text-ink/70 dark:text-paper/70 mt-1">Chapter tests, full NEET mocks with rank and a mistake notebook. Free for 7 days, no card.</p>
+        <Link to="/register" className="mt-4 inline-flex items-center gap-2 bg-gold text-ink font-semibold px-6 py-3 rounded-full hover:bg-gold-dark">Start free for 7 days <ArrowRight size={16} /></Link>
       </div>
 
       {data?.yesterday && (

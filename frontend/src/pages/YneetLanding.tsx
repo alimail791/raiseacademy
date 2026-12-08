@@ -51,7 +51,7 @@ function Landing({ p }: { p: LandingPage }) {
       <p className="text-ink/70 dark:text-paper/70 mt-4 text-lg max-w-3xl">{p.intro}</p>
       <div className="web-only mt-6 flex flex-wrap gap-3 items-center">
         <Link to={`/register?from=${p.place}`} onClick={() => track("landing_cta", { place: p.place, pos: "hero" })}
-          className="inline-flex items-center gap-2 bg-gold text-ink font-bold px-6 py-3 rounded-full hover:bg-gold-dark">Start free for 30 days <ArrowRight size={18} /></Link>
+          className="inline-flex items-center gap-2 bg-gold text-ink font-bold px-6 py-3 rounded-full hover:bg-gold-dark">Start free for 7 days <ArrowRight size={18} /></Link>
         <a href="#demo" className="font-semibold underline">Try the demo first</a>
       </div>
 

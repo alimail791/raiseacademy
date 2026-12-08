@@ -193,8 +193,8 @@ const NeetMostMissed = () => {
 
       <div className="mt-10 p-6 rounded-2xl bg-ink text-paper">
         <p className="font-display font-bold text-xl">See your own weak chapters</p>
-        <p className="text-sm text-paper/75 mt-2">YNeet's Chapter Priority map compares your accuracy with these averages and tells you what to study next. Free for 30 days.</p>
-        <Link to="/register" className="mt-4 inline-flex items-center gap-2 bg-gold text-ink font-semibold px-6 py-3 rounded-full hover:bg-gold-dark">Start free for 30 days <ArrowRight size={16} /></Link>
+        <p className="text-sm text-paper/75 mt-2">YNeet's Chapter Priority map compares your accuracy with these averages and tells you what to study next. Free for 7 days.</p>
+        <Link to="/register" className="mt-4 inline-flex items-center gap-2 bg-gold text-ink font-semibold px-6 py-3 rounded-full hover:bg-gold-dark">Start free for 7 days <ArrowRight size={16} /></Link>
       </div>
     </div>
   );

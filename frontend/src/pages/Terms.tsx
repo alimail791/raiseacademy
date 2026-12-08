@@ -38,7 +38,7 @@ const Terms = () => (
     <Section n={2} title="Free access, trials and plans">
       <ul className="list-disc pl-5 space-y-1">
         <li><strong>Class 6–8 (YNeet Junior)</strong> is free.</li>
-        <li><strong>Class 9 onwards</strong> gets a free 30-day trial when you register. No card or payment is needed for the trial.</li>
+        <li><strong>Class 9 onwards</strong> gets a free 7-day trial when you register. No card or payment is needed for the trial.</li>
         <li>After the trial you can buy a 1-month, 6-month or 12-month plan. Current prices are on the <Link to="/courses" className="text-rise-dark underline">Courses page</Link>.</li>
         <li>Plans are <strong>one-time payments</strong>. Nothing renews or charges you automatically. When a plan ends, paid features stop until you buy again.</li>
         <li>Payments are taken on our website through Razorpay. The Android app does not sell plans.</li>

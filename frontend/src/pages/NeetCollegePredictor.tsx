@@ -58,7 +58,7 @@ function PredictorAccount({ token, defaultName }: { token: string; defaultName: 
   return (
     <div className="mt-8 rounded-3xl bg-ink text-paper p-6 sm:p-8">
       <p className="font-display text-2xl font-bold flex items-center gap-2"><GraduationCap size={22} className="text-gold" /> Want a better college? Start NEET 2027 practice free</p>
-      <p className="text-sm text-paper/75 mt-2">Your WhatsApp number is already confirmed, so no new code. 30 days free: full mocks, PYQs, chapter tests and your score. No payment.</p>
+      <p className="text-sm text-paper/75 mt-2">Your WhatsApp number is already confirmed, so no new code. 7 days free: full mocks, PYQs, chapter tests and your score. No payment.</p>
       {fallback ? (
         <Link to="/register?from=college_predictor" className="mt-4 inline-flex items-center gap-2 bg-gold text-ink font-bold px-6 py-3 rounded-full">Sign up free <ArrowRight size={16} /></Link>
       ) : (
@@ -72,7 +72,7 @@ function PredictorAccount({ token, defaultName }: { token: string; defaultName: 
             ))}
           </div>
           <button type="button" onClick={go} disabled={busy} className="bg-gold text-ink font-bold py-3 rounded-full disabled:opacity-60">
-            {busy ? "Creating your account…" : "Start my free 30 days →"}
+            {busy ? "Creating your account…" : "Start my free 7 days →"}
           </button>
           {err && <p className="text-sm text-red-300">{err}</p>}
         </div>
@@ -430,7 +430,7 @@ const NeetCollegePredictor = () => {
           <div className="mt-8 grid sm:grid-cols-2 gap-4">
             <div className="p-6 rounded-3xl border border-ink/10 dark:border-paper/15">
               <p className="font-display text-xl font-bold flex items-center gap-2"><GraduationCap size={20} className="text-rise-dark" /> Not happy with these colleges?</p>
-              <p className="text-sm text-ink/65 dark:text-paper/65 mt-1">A better rank next year opens far more government seats. Prepare for NEET 2027 as a dropper with full mocks, PYQs and daily practice. 30 days free.</p>
+              <p className="text-sm text-ink/65 dark:text-paper/65 mt-1">A better rank next year opens far more government seats. Prepare for NEET 2027 as a dropper with full mocks, PYQs and daily practice. 7 days free.</p>
               <Link to="/register" onClick={() => track("predictor_dropper_click")} className="mt-3 inline-flex items-center gap-2 font-semibold text-rise-dark">Start free as a dropper <ArrowRight size={16} /></Link>
             </div>
             <div className="p-6 rounded-3xl border border-ink/10 dark:border-paper/15">

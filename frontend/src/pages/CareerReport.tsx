@@ -135,7 +135,7 @@ const CareerReport = () => {
         <section className="rounded-2xl bg-ink text-paper p-6 print:hidden">
           <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold"><Sparkles size={14} /> {r.level === "10" ? "Biology (PCB) fits you" : "Medicine fits you"}</p>
           <h2 className="font-display text-2xl font-bold mt-2">{r.level === "10" ? "Start your NEET foundation early" : "Prepare for NEET-UG with YNeet"}</h2>
-          <p className="mt-2 text-paper/80 text-sm">Mock tests, chapter-wise PYQs and instant analysis for Class {r.level === "10" ? "9–10 (NEET Foundation)" : "11, 12 and droppers"}. 30 days free.</p>
+          <p className="mt-2 text-paper/80 text-sm">Mock tests, chapter-wise PYQs and instant analysis for Class {r.level === "10" ? "9–10 (NEET Foundation)" : "11, 12 and droppers"}. 7 days free.</p>
           <QuickSignup place="career_report" dark />
           <Link to="/neet-readiness" className="mt-3 inline-flex items-center gap-1.5 text-sm underline">Or check your NEET readiness score first <ArrowRight size={14} /></Link>
         </section>

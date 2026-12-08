@@ -6,7 +6,7 @@ import { isAppMode } from "../utils/appMode";
 const FAQS = [
   {
     q: "How do I enroll?",
-    a: "Click 'Start Free Trial' at the top of the site, pick your class and register. Class 6–8 students get a one-minute free sign-up. From Class 9, your free 30-day full-access trial starts right away, with no payment needed. Pick a plan only when the trial ends.",
+    a: "Click 'Start Free Trial' at the top of the site, pick your class and register. Class 6–8 students get a one-minute free sign-up. From Class 9, your free 7-day full-access trial starts right away, with no payment needed. Pick a plan only when the trial ends.",
   },
   {
     q: "What courses do you offer?",
@@ -18,11 +18,11 @@ const FAQS = [
   },
   {
     q: "Is there a free trial?",
-    a: "Yes — take the free NEET Readiness Test (15 questions, about 5 minutes) with no registration needed. Once registered, every new student from Class 9 gets a free 30-day full-access trial with no payment needed. Class 6–8 is always free.",
+    a: "Yes — take the free NEET Readiness Test (15 questions, about 5 minutes) with no registration needed. Once registered, every new student from Class 9 gets a free 7-day full-access trial with no payment needed. Class 6–8 is always free.",
   },
   {
     q: "How much does YNeet cost?",
-    a: "Your first 30 days are free with full access. After that, plans start from ₹299 a month depending on your class (Class 9–10 ₹299, Class 11–12 ₹399, Droppers ₹499), and a full year costs about 8 months' price. YNeet is free for Class 6–8. You'll see the exact price for your class on the Pricing page inside YNeet after you register, before you pay anything.",
+    a: "Your first 7 days are free with full access. After that, plans start from ₹299 a month depending on your class (Class 9–10 ₹299, Class 11–12 ₹399, Droppers ₹499), and a full year costs about 8 months' price. YNeet is free for Class 6–8. You'll see the exact price for your class on the Pricing page inside YNeet after you register, before you pay anything.",
   },
   {
     q: "I forgot my password",

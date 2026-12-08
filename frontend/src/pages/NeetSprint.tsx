@@ -116,7 +116,7 @@ const NeetSprint = () => {
 
           <div className="rounded-2xl bg-ink text-paper p-6">
             <p className="font-semibold text-lg">Want a rank? Today's Sprint is waiting in YNeet.</p>
-            <p className="text-paper/70 text-sm mt-1">A new ranked Sprint every day, a streak, today's top 10 and a reminder at 7 PM. Plus NEET mock tests and chapter practice, 30 days free.</p>
+            <p className="text-paper/70 text-sm mt-1">A new ranked Sprint every day, a streak, today's top 10 and a reminder at 7 PM. Plus NEET mock tests and chapter practice, 7 days free.</p>
             <Link to="/register" onClick={() => track("web_sprint_signup_click", { score })}
               className="mt-4 inline-flex items-center gap-2 bg-gold text-ink font-semibold px-6 py-3 rounded-full hover:bg-gold-dark">
               Start free and play today's Sprint <ArrowRight size={16} />

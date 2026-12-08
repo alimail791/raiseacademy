@@ -268,7 +268,7 @@ export default function NeetScoreCalculator() {
 
           <div className="rounded-2xl bg-gold/15 border border-gold/40 p-6">
             <p className="font-display text-xl font-bold">{rank.normal != null && rank.normal < 25000 ? "Great score — lock it in with counselling help" : "Want a better score next time?"}</p>
-            <p className="text-sm text-ink/70 dark:text-paper/70 mt-1">YNeet's chapter-priority plan shows exactly which chapters cost you marks, with 1,200+ tests and full mocks. 30 days free.</p>
+            <p className="text-sm text-ink/70 dark:text-paper/70 mt-1">YNeet's chapter-priority plan shows exactly which chapters cost you marks, with 1,200+ tests and full mocks. 7 days free.</p>
             <QuickSignup place="score_calc_result" />
             <p className="web-only text-sm text-ink/70 dark:text-paper/70 mt-3">Repeating NEET? Compare <Link to="/courses" className="text-rise-dark font-semibold underline">YNeet's NEET coaching plans for droppers</Link>.</p>
           </div>

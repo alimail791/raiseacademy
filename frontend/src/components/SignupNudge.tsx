@@ -122,7 +122,7 @@ export function RevealNudgeSheet({ open, onClose, title, place }: { open: boolea
           <p className="font-display text-xl font-bold">{title}</p>
           <button aria-label="Close" onClick={() => { track("signup_nudge_dismiss", { place }); onClose(); }} className="p-1 text-ink/50"><X size={20} /></button>
         </div>
-        <p className="text-sm text-ink/70 mt-2">You're on a roll. Sign up free to get a timed test on this chapter, your score and your weak topics. 30 days free, no payment.</p>
+        <p className="text-sm text-ink/70 mt-2">You're on a roll. Sign up free to get a timed test on this chapter, your score and your weak topics. 7 days free, no payment.</p>
         <QuickSignup place={`${place}_sheet`} />
         <button onClick={() => { track("signup_nudge_dismiss", { place }); onClose(); }} className="mt-4 text-sm text-ink/60 underline">Keep reading answers</button>
       </div>

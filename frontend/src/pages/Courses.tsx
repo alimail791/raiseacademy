@@ -58,7 +58,7 @@ const included = [
 
 const steps = [
   { title: "Register", desc: "Create your account in about two minutes and tell us your class." },
-  { title: "Pick a plan", desc: "Class 6–8 is free. From Class 9, start with the free 30-day trial, then choose 1, 6 or 12 months." },
+  { title: "Pick a plan", desc: "Class 6–8 is free. From Class 9, start with the free 7-day trial, then choose 1, 6 or 12 months." },
   { title: "Start practising", desc: "Every test, quiz and question you see is matched to your class syllabus." },
 ];
 
@@ -69,7 +69,7 @@ const faqs = [
   },
   {
     q: "How much does the online NEET course cost?",
-    a: "YNeet is free for Class 6–8. From Class 9, every new student gets a free 30-day full-access trial. After that it's ₹299/month for Class 9–10, ₹399/month for Class 11–12 and ₹499/month for droppers — or a full year for about 8 months' price (₹2,399 / ₹3,199 / ₹3,999). Plans are one-time payments, no auto-charge.",
+    a: "YNeet is free for Class 6–8. From Class 9, every new student gets a free 7-day full-access trial. After that it's ₹299/month for Class 9–10, ₹399/month for Class 11–12 and ₹499/month for droppers — or a full year for about 8 months' price (₹2,399 / ₹3,199 / ₹3,999). Plans are one-time payments, no auto-charge.",
   },
   {
     q: "What do Class 6–8 students get for free?",
@@ -81,7 +81,7 @@ const faqs = [
   },
   {
     q: "Can I try YNeet before paying?",
-    a: "Yes. The free NEET Readiness Test (15 questions, about 5 minutes) needs no login. And from Class 9, every new student gets 30 days of full access free before paying anything.",
+    a: "Yes. The free NEET Readiness Test (15 questions, about 5 minutes) needs no login. And from Class 9, every new student gets 7 days of full access free before paying anything.",
   },
   {
     q: "Is the content the same for every class?",
@@ -211,8 +211,8 @@ const Courses = () => {
               <p className="text-paper/80">Class tests, daily puzzles, daily quiz and Shorts. No payment, no trial needed.</p>
             </div>
             <div>
-              <p className="text-gold font-display text-3xl font-bold">Class 9+ · 30 days free</p>
-              <p className="text-paper/80">Full access to everything in your class's plan for 30 days. No payment needed.</p>
+              <p className="text-gold font-display text-3xl font-bold">Class 9+ · 7 days free</p>
+              <p className="text-paper/80">Full access to everything in your class's plan for 7 days. No payment needed.</p>
             </div>
           </div>
           <Link
@@ -227,7 +227,7 @@ const Courses = () => {
       <section className="mt-16" id="pricing">
         <h2 className="font-display text-2xl font-bold">Plans &amp; pricing</h2>
         <p className="text-ink/70 mt-1">Priced by class. One-time payment, no auto-charge. A full year costs about 8 months' price.</p>
-        <p className="web-only text-ink/70 mt-1">From Class 9, every plan starts with the <Link to="/neet-trial" className="text-rise-dark font-semibold underline">free 30-day NEET trial</Link>.</p>
+        <p className="web-only text-ink/70 mt-1">From Class 9, every plan starts with the <Link to="/neet-trial" className="text-rise-dark font-semibold underline">free 7-day NEET trial</Link>.</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-6">
           {plans.map((p) => {
             const free = p.monthly === 0;
@@ -251,7 +251,7 @@ const Courses = () => {
                 )}
                 <p className="text-sm text-ink/70 mt-3 flex-1">{p.note}</p>
                 <Link to={free ? "/register?junior=1" : "/register"} className={`mt-5 text-center font-semibold py-2.5 rounded-full transition-colors ${free ? "bg-rise text-white hover:bg-rise-dark" : "bg-ink text-paper hover:bg-ink/90"}`}>
-                  {free ? "Register free" : "Start 30 days free"}
+                  {free ? "Register free" : "Start 7 days free"}
                 </Link>
               </div>
             );
@@ -291,7 +291,7 @@ const Courses = () => {
             weekly parent reports. Class 6–8 students are free and don't use a seat.
           </p>
           <p className="mt-3 inline-block rounded-lg bg-gold/20 px-3 py-1.5 text-xs font-semibold text-gold-deep dark:text-gold">
-            Try it free for 14 days with 5 students. No payment needed.
+            Try it free for 4 days with 5 students. No payment needed.
           </p>
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
             <Link to="/institutes#pilot" className="inline-flex items-center gap-1.5 text-sm font-semibold text-rise-dark hover:text-rise">Start the free pilot <ArrowRight size={16} /></Link>

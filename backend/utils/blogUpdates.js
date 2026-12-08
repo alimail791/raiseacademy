@@ -121,19 +121,31 @@ const UPDATES = [
 ];
 
 // Text fixes applied to every post: the ₹99 five-day trial was replaced by a
-// free 30-day trial (Oct 2026). Runs on every start; a post is only saved when
-// something actually matched, so it does nothing once the text is gone.
+// free 30-day trial (Oct 2026), then the free trial became 7 days (Dec 2026).
+// Runs on every start; a post is only saved when something actually matched,
+// so it does nothing once the text is gone.
 const TEXT_FIXES = [
-  [/Start your ₹\s?99 (five|5)[- ]day trial/gi, "Start your free 30-day trial"],
-  [/(a |the )?₹\s?99 (five|5)[- ]day trial/gi, "a free 30-day trial"],
-  [/(five|5)[- ]day trial for ₹\s?99/gi, "free 30-day trial"],
-  [/start trial for ₹\s?99/gi, "Start your free 30-day trial"],
-  [/Try YNeet for ₹\s?99/gi, "Try YNeet free for 30 days"],
-  [/trial (costs|is|for) (just |only )?₹\s?99/gi, "trial is free for 30 days"],
+  [/Start your ₹\s?99 (five|5)[- ]day trial/gi, "Start your free 7-day trial"],
+  [/(a |the )?₹\s?99 (five|5)[- ]day trial/gi, "a free 7-day trial"],
+  [/(five|5)[- ]day trial for ₹\s?99/gi, "free 7-day trial"],
+  [/start trial for ₹\s?99/gi, "Start your free 7-day trial"],
+  [/Try YNeet for ₹\s?99/gi, "Try YNeet free for 7 days"],
+  [/trial (costs|is|for) (just |only )?₹\s?99/gi, "trial is free for 7 days"],
+  // 30-day trial → 7-day trial (only trial / free-access wording, not "30-day study plan")
+  [/\b([Ff])ree 30-day/g, "$1ree 7-day"],
+  [/\b30-day free trial/g, "7-day free trial"],
+  [/\b30-day (full-access |)trial/gi, "7-day $1trial"],
+  [/\b([Ff])ree for 30 days/g, "$1ree for 7 days"],
+  [/\b30 days free\b/gi, "7 days free"],
+  [/\b30 days of (free )?full access/gi, "7 days of $1full access"],
+  [/\b45 days free\b/gi, "14 days free"],
+  [/\b45-day free trial/gi, "14-day free trial"],
+  [/\b([Ff])ree 14-day pilot/g, "$1ree 4-day pilot"],
 ];
+const OLD_TRIAL = /₹\s?99|30-day|30 days|45 days|45-day|14-day pilot/;
 
 async function applyTextFixes() {
-  const posts = await BlogPost.find({ bodyHtml: /99/ });
+  const posts = await BlogPost.find({ $or: [{ bodyHtml: OLD_TRIAL }, { title: OLD_TRIAL }, { metaDescription: OLD_TRIAL }] });
   for (const post of posts) {
     let body = post.bodyHtml || "";
     let title = post.title || "";
@@ -147,7 +159,7 @@ async function applyTextFixes() {
     post.bodyHtml = body; post.title = title; post.metaDescription = meta;
     await post.save();
     const left = /₹\s?99\b/.test(body) ? " (still mentions ₹99 somewhere — check by hand)" : "";
-    console.log(`blogUpdates: replaced ₹99 trial text in ${post.slug}${left}`);
+    console.log(`blogUpdates: updated trial wording in ${post.slug}${left}`);
   }
 }
 

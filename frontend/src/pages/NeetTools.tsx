@@ -113,8 +113,8 @@ const NeetTools = () => (
 
     <div className="web-only mt-12 rounded-3xl bg-rise-line text-paper p-7 sm:p-9">
       <p className="font-display text-2xl font-bold">Want to save your progress?</p>
-      <p className="text-paper/80 mt-2">The free pages are open to everyone. With a free YNeet account you also get timed chapter tests, full mocks with rank, a mistake notebook and your weak chapters after every test. 30 days free, no card.</p>
-      <Link to="/register?from=tools_page" className="mt-5 inline-flex items-center gap-2 bg-gold text-ink font-bold px-6 py-3 rounded-full">Start 30 days free <ArrowRight size={16} /></Link>
+      <p className="text-paper/80 mt-2">The free pages are open to everyone. With a free YNeet account you also get timed chapter tests, full mocks with rank, a mistake notebook and your weak chapters after every test. 7 days free, no card.</p>
+      <Link to="/register?from=tools_page" className="mt-5 inline-flex items-center gap-2 bg-gold text-ink font-bold px-6 py-3 rounded-full">Start 7 days free <ArrowRight size={16} /></Link>
     </div>
   </div>
 );

@@ -151,7 +151,7 @@ const QuestionPage = ({ classNum }: { classNum?: number }) => {
           ) : (
             <>
               <p className="font-display font-bold text-lg">Got it? Practise every {q.chapter} question with a timer</p>
-              <p className="text-sm text-ink/70 dark:text-paper/70 mt-1">Chapter tests, your score and weak topics. 30 days free, no payment.</p>
+              <p className="text-sm text-ink/70 dark:text-paper/70 mt-1">Chapter tests, your score and weak topics. 7 days free, no payment.</p>
               <QuickSignup place="question_answer" />
               {!school && <p className="text-sm mt-3"><Link to="/neet-readiness" onClick={() => track("signup_nudge_click", { place: "question_answer", kind: "readiness" })} className="font-semibold text-rise-dark underline">Or try 15 more questions like this and get your NEET score →</Link></p>}
             </>

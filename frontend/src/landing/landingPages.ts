@@ -47,7 +47,7 @@ const SHOT = {
   dashboardMobile: { src: "yneet-dashboard-mobile", title: "Daily on your phone", caption: "The 60-Second Sprint, countdown and your scores.", alt: "YNeet dashboard on a mobile phone", mobile: true },
 } satisfies Record<string, Shot>;
 
-const TRIAL_FAQ: [string, string] = ["Is YNeet free?", "The free pages (chapter-wise PYQs, papers by year, the readiness test, daily quiz and tools) are free with no login. The full app, with mock tests, chapter tests and analysis, is free for 30 days with no card; after that plans start from ₹299 a month. Class 6–8 is free."];
+const TRIAL_FAQ: [string, string] = ["Is YNeet free?", "The free pages (chapter-wise PYQs, papers by year, the readiness test, daily quiz and tools) are free with no login. The full app, with mock tests, chapter tests and analysis, is free for 7 days with no card; after that plans start from ₹299 a month. Class 6–8 is free."];
 
 const COMMON_RELATED = [
   { to: "/neet-practice", label: "Chapter-wise NEET PYQs" },
@@ -61,8 +61,8 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     path: "/free-neet-mock-test",
     title: "Free NEET Mock Test Online 2027 — Full-Length Mocks with Analysis | YNeet",
-    description: "Take full-length NEET mock tests online in the real NEET pattern (180 questions, 720 marks, +4/−1) with rank, chapter-wise analysis and a mistake notebook. Free for 30 days, no card. Free readiness test and PYQs, no login.",
-    eyebrow: "Free for 30 days · No card",
+    description: "Take full-length NEET mock tests online in the real NEET pattern (180 questions, 720 marks, +4/−1) with rank, chapter-wise analysis and a mistake notebook. Free for 7 days, no card. Free readiness test and PYQs, no login.",
+    eyebrow: "Free for 7 days · No card",
     h1: "Free NEET mock tests online, with analysis",
     intro: "Full-length NEET mocks in the exact NEET pattern, on your phone or laptop, with an analysis that tells you which chapters cost you marks and what to fix first.",
     answer: {
@@ -72,7 +72,7 @@ export const LANDING_PAGES: LandingPage[] = [
         "Full-length NEET mocks in the current pattern: 180 questions, 720 marks, +4/−1, 3 hours, plus half-length, subject and chapter tests (1,200+ in total).",
         "Analysis after every mock: score, accuracy, time per question, a chapter-wise breakdown and a 'what to do next' plan.",
         "A mistake notebook that collects every question you got wrong.",
-        "All of it free for 30 days with no card. The 15-question readiness test and chapter-wise PYQs are free with no login at all.",
+        "All of it free for 7 days with no card. The 15-question readiness test and chapter-wise PYQs are free with no login at all.",
       ],
     },
     demoTitle: "Try 3 real NEET questions",
@@ -85,7 +85,7 @@ export const LANDING_PAGES: LandingPage[] = [
       { h: "Expected rank", p: "An estimated All India Rank from your score, and your score trend across mocks on the dashboard." },
     ],
     ctaTitle: "Take your first full NEET mock free",
-    ctaText: "30 days of every mock, chapter test and analysis. No card needed.",
+    ctaText: "7 days of every mock, chapter test and analysis. No card needed.",
     faqs: [
       TRIAL_FAQ,
       ["Are YNeet mock tests in the latest NEET pattern?", "Yes: 180 compulsory questions in 3 hours, 45 Physics, 45 Chemistry and 90 Biology, with +4/−1 marking, the same as NEET from 2025."],
@@ -123,7 +123,7 @@ export const LANDING_PAGES: LandingPage[] = [
       { h: "Weak chapters, automatically", p: "After each test you see your Biology chapters from weakest to strongest, so you know what to revise next." },
     ],
     ctaTitle: "Practise NEET Biology with timed tests",
-    ctaText: "Chapter tests, Biology subject tests and full mocks with analysis. Free for 30 days, no card.",
+    ctaText: "Chapter tests, Biology subject tests and full mocks with analysis. Free for 7 days, no card.",
     faqs: [
       TRIAL_FAQ,
       ["How many Biology questions come in NEET?", "90 compulsory questions: 45 from Botany and 45 from Zoology, worth 360 of the 720 marks."],
@@ -136,7 +136,7 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     path: "/neet-chapter-wise-test-series",
     title: "NEET Chapter-wise Test Series 2027 — Physics, Chemistry & Biology Tests | YNeet",
-    description: "A NEET chapter-wise test series for every Physics, Chemistry and Biology chapter, with timed tests, PYQs, instant analysis and your weak chapters, followed by full mocks. Free for 30 days, no card.",
+    description: "A NEET chapter-wise test series for every Physics, Chemistry and Biology chapter, with timed tests, PYQs, instant analysis and your weak chapters, followed by full mocks. Free for 7 days, no card.",
     eyebrow: "Every chapter · Timed · Analysed",
     h1: "NEET chapter-wise test series",
     intro: "Finish a chapter, test it the same week. Chapter tests show what you actually know before full mocks show it the hard way.",
@@ -160,7 +160,7 @@ export const LANDING_PAGES: LandingPage[] = [
       { h: "From chapters to full mocks", p: "Move on to subject tests and full-length NEET mocks, with your score trend tracked on the dashboard." },
     ],
     ctaTitle: "Start your chapter-wise test series free",
-    ctaText: "Every chapter test, subject test and full mock for 30 days. No card needed.",
+    ctaText: "Every chapter test, subject test and full mock for 7 days. No card needed.",
     faqs: [
       TRIAL_FAQ,
       ["When should I start chapter-wise tests for NEET?", "As soon as you finish a chapter. Take its test the same week, then revise the topics it shows you got wrong."],
@@ -184,7 +184,7 @@ export const LANDING_PAGES: LandingPage[] = [
         "Chapter-wise PYQs for every Physics, Chemistry and Biology chapter, best while you are studying that chapter.",
         "Year-wise NEET question papers with the answer to every question, best for full revision before the exam.",
         "Each question has its own page with the answer, an explanation and more questions from the same chapter.",
-        "In the app, take any PYQ paper as a timed test with NEET marking and analysis, free for 30 days.",
+        "In the app, take any PYQ paper as a timed test with NEET marking and analysis, free for 7 days.",
       ],
     },
     demoTitle: "Try 3 real NEET PYQs",
@@ -197,7 +197,7 @@ export const LANDING_PAGES: LandingPage[] = [
       { h: "Timed PYQ tests", p: "In the app, attempt a past paper under exam conditions and get analysis like a mock test." },
     ],
     ctaTitle: "Take NEET PYQ papers as timed tests",
-    ctaText: "Every PYQ paper with a timer, NEET marking and analysis. Free for 30 days, no card.",
+    ctaText: "Every PYQ paper with a timer, NEET marking and analysis. Free for 7 days, no card.",
     faqs: [
       TRIAL_FAQ,
       ["Are NEET previous year questions repeated?", "The exact question is rarely repeated, but the same concepts and NCERT lines come up again and again. That's why PYQs are the best practice for NEET."],
@@ -210,7 +210,7 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     path: "/neet-online-practice-platform",
     title: "NEET Online Practice Platform — Questions, Mock Tests & Analysis | YNeet",
-    description: "YNeet is a NEET online practice platform for Class 11, 12 and droppers: 70,000+ questions, 1,200+ tests, NEET PYQs, daily quizzes, a mistake notebook and analysis, with weekly reports for parents. Free for 30 days.",
+    description: "YNeet is a NEET online practice platform for Class 11, 12 and droppers: 70,000+ questions, 1,200+ tests, NEET PYQs, daily quizzes, a mistake notebook and analysis, with weekly reports for parents. Free for 7 days.",
     eyebrow: "Class 11, 12 & droppers · Foundation from Class 9",
     h1: "A NEET online practice platform that tells you what to study next",
     intro: "Practice only helps when it's aimed at your weak spots. YNeet puts questions, tests and analysis in one place, and uses your answers to point you at the chapters that will move your score.",
@@ -234,7 +234,7 @@ export const LANDING_PAGES: LandingPage[] = [
       { h: "Parents stay informed", p: "A weekly report for parents: days studied, tests taken, scores, accuracy and weak chapters." },
     ],
     ctaTitle: "Start practising for NEET today",
-    ctaText: "Every question, test and analysis free for 30 days. No card needed.",
+    ctaText: "Every question, test and analysis free for 7 days. No card needed.",
     faqs: [
       TRIAL_FAQ,
       ["Which classes is YNeet for?", "Class 11, 12 and droppers for NEET, NEET Foundation for Class 9–10, and a free version with daily puzzles, quizzes and Shorts for Class 6–8."],
@@ -271,7 +271,7 @@ export const LANDING_PAGES: LandingPage[] = [
       { h: "What to do next", p: "A short, ordered plan after each test: which chapter to fix first, where you're guessing too much, and what's on track." },
     ],
     ctaTitle: "See your full NEET analysis",
-    ctaText: "Take a full mock and get the complete analysis. Free for 30 days, no card.",
+    ctaText: "Take a full mock and get the complete analysis. Free for 7 days, no card.",
     faqs: [
       TRIAL_FAQ,
       ["How often should I analyse my NEET preparation?", "After every full mock, and once a month look at your score trend and chapter accuracy together to see whether your weak chapters are improving."],

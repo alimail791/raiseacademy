@@ -68,7 +68,7 @@ export const EVENT_PAGES: Record<string, EventPage> = {
       ["Is the city intimation slip my admit card?", "No. The city slip only tells you the city of your centre. You need the admit card to enter the exam hall."],
       ["I forgot my application number. What now?", "Use the 'Forgot application number' option on neet.nta.nic.in. You need the email or mobile number you registered with."],
     ],
-    cta: { title: "Practise in exam conditions before your admit card arrives", text: "Full NEET mocks with a timer, +4/−1 marking and your All India Rank. 30 days free.", to: "/register?from=admit_card", button: "Start free" },
+    cta: { title: "Practise in exam conditions before your admit card arrives", text: "Full NEET mocks with a timer, +4/−1 marking and your All India Rank. 7 days free.", to: "/register?from=admit_card", button: "Start free" },
   },
   "answer-key": {
     h1: "NEET 2027 Answer Key: Release Date, How to Challenge and Calculate Your Score",
@@ -226,7 +226,7 @@ export const EVENT_PAGES: Record<string, EventPage> = {
       ["When do Class 12 exams end?", "On 9 April 2027, as per the date sheet."],
       ["Do board marks count in NEET?", "No, NEET rank depends only on your NEET score. But you must meet the Class 12 eligibility marks to be admitted."],
     ],
-    cta: { title: "Revise board chapters with NEET-style MCQs", text: "Chapter tests on the NCERT syllabus with your score and weak topics. 30 days free.", to: "/register?from=cbse_boards", button: "Start free" },
+    cta: { title: "Revise board chapters with NEET-style MCQs", text: "Chapter tests on the NCERT syllabus with your score and weak topics. 7 days free.", to: "/register?from=cbse_boards", button: "Start free" },
   },
 };
 

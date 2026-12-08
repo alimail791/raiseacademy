@@ -26,7 +26,7 @@ const GROUPS = [
   },
   {
     icon: Users, title: "Parents & support",
-    items: ["Weekly progress report for parents", "Doubt support on WhatsApp", "Pay only for the months you need", "30 days free, no card"],
+    items: ["Weekly progress report for parents", "Doubt support on WhatsApp", "Pay only for the months you need", "7 days free, no card"],
   },
 ];
 
@@ -61,7 +61,7 @@ type Cell = string | boolean | null;
 const COLS = ["Big online coaching apps", "Offline coaching", "Free YouTube", "YNeet"];
 const ROWS: Array<[string, Cell, Cell, Cell, Cell]> = [
   ["Cost per year", "A few thousand to ₹1 lakh+", "Usually ₹1–2 lakh+", "Free", "₹3,199 (Class 11–12)"],
-  ["Full access free for 30 days", false, false, null, true],
+  ["Full access free for 7 days", false, false, null, true],
   ["Pay only for the months you need", false, false, null, true],
   ["NEET mock tests + PYQs", true, true, false, true],
   ["Score and weak chapters after every test", true, false, false, true],
@@ -114,7 +114,7 @@ export function CompareTable() {
       <p className="web-only text-center font-semibold mt-6">One year of YNeet costs less than one month of most coaching fees.</p>
       <div className="text-center mt-4">
         <Link to="/register" className="inline-flex items-center gap-2 bg-gold text-ink font-semibold px-6 py-3 rounded-full hover:bg-gold-dark">
-          Start free for 30 days <ArrowRight size={16} />
+          Start free for 7 days <ArrowRight size={16} />
         </Link>
       </div>
     </section>
@@ -136,7 +136,7 @@ export function ParentReportSection({ standalone }: { standalone?: boolean }) {
         <ul className="mt-4 space-y-2 text-sm">
           <li className="flex gap-2"><Mail size={16} className="text-rise-dark mt-0.5" /> Sent to the parent's email every week</li>
           <li className="flex gap-2"><MessageCircle size={16} className="text-rise-dark mt-0.5" /> Your child can share it to your WhatsApp in one tap</li>
-          <li className="flex gap-2"><Check size={16} className="text-rise-dark mt-0.5" /> Free with every plan, and with the free 30-day trial</li>
+          <li className="flex gap-2"><Check size={16} className="text-rise-dark mt-0.5" /> Free with every plan, and with the free 7-day trial</li>
         </ul>
         <Link to="/register" className="mt-6 inline-flex items-center gap-2 bg-ink text-paper dark:bg-gold dark:text-ink font-semibold px-6 py-3 rounded-full">
           Register your child free <ArrowRight size={16} />

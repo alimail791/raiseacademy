@@ -52,7 +52,7 @@ const Practice = () => {
         </p>
       )}
       <div className="mt-6 p-5 rounded-2xl bg-gold/15 border border-gold/40 flex flex-wrap items-center justify-between gap-3">
-        <p className="font-semibold">Want timed chapter tests, full mocks, your score and weak topics? <span className="font-normal text-ink/70 dark:text-paper/70">Free for 30 days.</span></p>
+        <p className="font-semibold">Want timed chapter tests, full mocks, your score and weak topics? <span className="font-normal text-ink/70 dark:text-paper/70">Free for 7 days.</span></p>
         <Link to="/register" className="inline-flex items-center gap-2 bg-ink text-paper font-semibold px-5 py-2.5 rounded-full">Start free trial <ArrowRight size={16} /></Link>
       </div>
 
@@ -73,7 +73,7 @@ const Practice = () => {
           </table>
         </div>
       )}
-      {chapters !== null && chapters.length === 0 && <p className="mt-10 text-ink/70">Chapters are being prepared. Meanwhile, <Link to="/neet-trial" className="underline font-semibold">try YNeet free for 30 days</Link>.</p>}
+      {chapters !== null && chapters.length === 0 && <p className="mt-10 text-ink/70">Chapters are being prepared. Meanwhile, <Link to="/neet-trial" className="underline font-semibold">try YNeet free for 7 days</Link>.</p>}
       {SUBJECTS.map((s) => {
         const list = (chapters || []).filter((c) => c.subject === s);
         if (!list.length) return null;
