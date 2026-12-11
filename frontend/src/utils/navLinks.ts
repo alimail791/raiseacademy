@@ -18,6 +18,7 @@ export const PRACTICE: NavGroup = {
     { label: "Chapter-wise PYQs", to: "/neet-practice" },
     { label: "Question papers by year", short: "Past papers", to: "/neet-question-papers" },
     { label: "Daily NEET puzzles", short: "NEET puzzles", href: gamesLink("menu"), isNew: true },
+    { label: "ReKnow: rediscover concepts", short: "ReKnow", href: "https://reknow.yneet.in", isNew: true },
     { label: "Brain Teaser (Class 6–8)", short: "Brain Teaser", to: "/brain-teaser" },
     { label: "Class 6–10 Science MCQs", short: "Class 6–10 MCQs", to: "/class-9-questions" },
   ],

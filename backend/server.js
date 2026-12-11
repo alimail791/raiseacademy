@@ -39,6 +39,7 @@ import { warmCompare } from "./controllers/compareController.js";
 import questionReportRoutes from "./routes/questionReportRoutes.js";
 import salesPartnerRoutes from "./routes/salesPartnerRoutes.js";
 import questionExplanationRoutes from "./routes/questionExplanationRoutes.js";
+import reknowRoutes from "./routes/reknowRoutes.js";
 import { startQuestionExplainJob } from "./utils/questionExplain.js";
 import { shortsCache } from "./controllers/youtubeShortsController.js";
 import { applyBlogUpdates } from "./utils/blogUpdates.js";
@@ -54,7 +55,12 @@ const app = express();
 // (Railway's own edge), which is correct here.
 app.set("trust proxy", 1);
 
-app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173", credentials: true }));
+// The main site (CLIENT_URL, may list several, comma-separated) plus ReKnow (reknow.yneet.in).
+const corsOrigins = [
+  ...(process.env.CLIENT_URL || "http://localhost:5173").split(",").map((s) => s.trim()).filter(Boolean),
+  ...(process.env.REKNOW_URL || "https://reknow.yneet.in").split(",").map((s) => s.trim()).filter(Boolean),
+];
+app.use(cors({ origin: corsOrigins.length === 1 ? corsOrigins[0] : corsOrigins, credentials: true }));
 // Cutoff uploads (official allotment lists) can be several MB — parsed here before the 2 MB default below.
 app.use("/api/predictor/admin/import", express.json({ limit: "30mb" }));
 app.use(express.json({ limit: "2mb" })); // blog posts can be larger than the 100 kB default
@@ -106,6 +112,7 @@ app.use("/api/widgets", widgetRoutes);
 app.use("/api/question-reports", questionReportRoutes);
 app.use("/api/sales-partners", salesPartnerRoutes);
 app.use("/api/question-explanations", questionExplanationRoutes);
+app.use("/api/reknow", reknowRoutes); // ReKnow app on reknow.yneet.in
 app.use("/api/career", careerRoutes); // career aptitude test (free on /career-test + institute panel)
 
 // The API's own root (api link checks, people trimming a link): go to the site instead of a 404.
