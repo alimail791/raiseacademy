@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import api from "../api/axios";
 import { useAuth } from "../context/AuthContext";
-import { goToYneet } from "../utils/yneet";
+import { goToYneet, wantsReknow, reknowBridgeUrl } from "../utils/yneet";
 import GoogleSignIn, { OrDivider } from "../components/GoogleSignIn";
 import WhatsAppSignup from "../components/WhatsAppSignup";
 
@@ -16,6 +16,12 @@ const Login = () => {
   // Set after mount (not during render) so the prerendered HTML still hydrates cleanly.
   const [expired, setExpired] = useState(false);
   useEffect(() => { setExpired(new URLSearchParams(window.location.search).get("expired") === "1"); }, []);
+  // Came from ReKnow while already signed in here: check the login still works, then go straight back.
+  useEffect(() => {
+    const token = localStorage.getItem("ra_token");
+    if (!token || !wantsReknow()) return;
+    api.get("/auth/me").then(() => { window.location.href = reknowBridgeUrl(token); }).catch(() => { /* expired: sign in below */ });
+  }, []);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
