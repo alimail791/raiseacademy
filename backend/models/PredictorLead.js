@@ -31,6 +31,18 @@ const predictorLeadSchema = new mongoose.Schema(
     paidAt: { type: Date },
     amount: { type: Number },
 
+    // Counselling plan bought: "report" (₹299), "mcc" (report + WhatsApp support
+    // through MCC rounds) or "full" (MCC + home-state rounds, priority replies).
+    // `paid` stays true for every plan (they all include the report).
+    plan: { type: String, enum: ["", "report", "mcc", "full"], default: "" },
+    orderPlan: { type: String, default: "" }, // plan being paid for right now
+    instituteCode: { type: String, default: "" }, // report unlocked with an institute's seat code
+    counselling: {
+      status: { type: String, enum: ["", "new", "active", "done"], default: "" },
+      notes: { type: [{ at: Date, text: String }], default: [] },
+      payments: { type: [{ plan: String, orderId: String, paymentId: String, amount: Number, paidAt: Date }], default: [] },
+    },
+
     utm: { type: String, default: "" },
 
     // WhatsApp alerts this number signed up for from free tools, e.g.

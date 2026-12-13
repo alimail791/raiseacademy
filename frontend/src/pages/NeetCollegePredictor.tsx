@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowRight, GraduationCap, Lock, MessageCircle, Share2, FileText, ShieldCheck } from "lucide-react";
+import { ArrowRight, GraduationCap, Lock, MessageCircle, Share2, FileText } from "lucide-react";
 import api from "../api/axios";
-import { payWithRazorpay, trackPurchase } from "../utils/razorpay";
 import { isAppMode } from "../utils/appMode";
 import { useInitialPracticeData, type CutoffState } from "../practice/practiceData";
 import { marksForRank } from "../score/scoring";
 import { useAuth } from "../context/AuthContext";
 import { goToYneet } from "../utils/yneet";
 import { signupAttribution } from "../utils/attribution";
+import CounsellingPlans, { type Plan } from "../components/CounsellingPlans";
 
 // Free NEET College Predictor. Results unlock after the student confirms a WhatsApp
 // number (lead). Optional ₹299 choice-filling report. Data = last year's official
@@ -21,7 +21,7 @@ type Result = {
   seats?: number; annualFee?: number; year: number; round: number; band: "safe" | "likely" | "reach";
 };
 type Resp = {
-  counts: { safe: number; likely: number; reach: number }; total: number; paidSeats?: number; locked: boolean; paid?: boolean;
+  counts: { safe: number; likely: number; reach: number }; total: number; paidSeats?: number; locked: boolean; paid?: boolean; plan?: string; plans?: Plan[];
   results?: Result[]; more?: number; preview?: { college: string; quotaName: string; band: string }[];
   used: { quota: string; name: string; year: number; round: number; home: boolean }[]; notes: string[]; reportPrice: number;
 };
@@ -151,7 +151,6 @@ const fmt = (n?: number) => (n ? n.toLocaleString("en-IN") : "—");
 const NeetCollegePredictor = () => {
   const nav = useNavigate();
   const [quotas, setQuotas] = useState<Quota[]>([]);
-  const [price, setPrice] = useState(299);
   const [form, setForm] = useState({ air: "", score: "", category: "OPEN", homeState: "", stateRank: "", stateCategory: "", course: "MBBS" });
   const [groups, setGroups] = useState<string[]>([]); // home-state seat groups the student ticked
   const [res, setRes] = useState<Resp | null>(null);
@@ -166,7 +165,6 @@ const NeetCollegePredictor = () => {
   const [otpSent, setOtpSent] = useState(false);
   const [gateBusy, setGateBusy] = useState(false);
   const [gateErr, setGateErr] = useState("");
-  const [paying, setPaying] = useState(false);
 
   useEffect(() => {
     try { setToken(localStorage.getItem(TOKEN_KEY) || ""); } catch { /* storage blocked */ }
@@ -183,7 +181,7 @@ const NeetCollegePredictor = () => {
       course: pick("course", /^(MBBS|BDS)$/),
     };
     setForm((f) => ({ ...f, ...Object.fromEntries(Object.entries(pre).filter(([, v]) => v)) }));
-    api.get("/predictor/meta").then((r) => { setQuotas(r.data.quotas || []); setPrice(r.data.reportPrice || 299); }).catch(() => {});
+    api.get("/predictor/meta").then((r) => { setQuotas(r.data.quotas || []); }).catch(() => {});
   }, []);
 
   const live = quotas.filter((q) => q.live);
@@ -230,23 +228,6 @@ const NeetCollegePredictor = () => {
       unlocked(r.data.token);
     } catch (e) { setGateErr(errMsg(e, "Wrong code")); }
     finally { setGateBusy(false); }
-  };
-
-  const buyReport = async () => {
-    if (!token) return;
-    setPaying(true); setError("");
-    track("predictor_report_click");
-    try {
-      const o = await api.post("/predictor/report/order", { token });
-      if (!o.data.paid) {
-        const p = await payWithRazorpay({ keyId: o.data.keyId, orderId: o.data.orderId, amount: o.data.amount, description: "NEET choice-filling report", prefill: o.data.prefill });
-        await api.post("/predictor/report/verify", { token, ...p });
-        trackPurchase(price, "NEET College Predictor report");
-      }
-      nav("/neet-college-predictor/report");
-    } catch (e: any) {
-      if (e?.message !== "cancelled") setError(errMsg(e, e?.message || "Payment didn't go through."));
-    } finally { setPaying(false); }
   };
 
   const shown = useMemo(() => (res?.results || []).filter((r) => filter === "all" || r.band === filter), [res, filter]);
@@ -406,21 +387,21 @@ const NeetCollegePredictor = () => {
               {/* Paid report: website only. The Play Store app sells nothing (only a
                   report already bought on the website can be opened there). */}
               {(!isAppMode() || res.paid) && (
-              <div className="mt-8 rounded-3xl bg-gold/15 border border-gold/40 p-6 sm:p-8">
-                <p className="font-display text-2xl font-bold flex items-center gap-2"><FileText size={22} /> Your choice-filling report: ₹{price}</p>
-                <p className="text-sm text-ink/70 dark:text-paper/70 mt-2">
-                  {res.more ? <><b>{res.more} more colleges</b> aren't shown above. </> : null}
-                  The report puts every college you can get in the right order to fill your choices (dream → good chance → safe), separately for AIQ and your state, with closing ranks, seat types and a printable PDF.
-                </p>
-                {res.paid ? (
+              <>
+              {res.paid && (
+                <div className="mt-8 rounded-3xl bg-gold/15 border border-gold/40 p-6 sm:p-8">
+                  <p className="font-display text-2xl font-bold flex items-center gap-2"><FileText size={22} /> Your choice-filling report is ready</p>
+                  {res.more ? <p className="text-sm text-ink/70 dark:text-paper/70 mt-2"><b>{res.more} more colleges</b> are in your report.</p> : null}
                   <Link to="/neet-college-predictor/report" className="mt-4 inline-flex items-center gap-2 bg-ink text-paper dark:bg-gold dark:text-ink font-bold px-6 py-3 rounded-full">Open my report <ArrowRight size={16} /></Link>
-                ) : (
-                  <button onClick={buyReport} disabled={paying} className="mt-4 inline-flex items-center gap-2 bg-ink text-paper dark:bg-gold dark:text-ink font-bold px-6 py-3 rounded-full disabled:opacity-60">
-                    {paying ? "Opening payment…" : <>Get my report for ₹{price} <ArrowRight size={16} /></>}
-                  </button>
-                )}
-                <p className="text-xs text-ink/70 dark:text-paper/70 mt-2 flex items-center gap-1"><ShieldCheck size={14} /> One-time payment via Razorpay (UPI, cards, net banking).</p>
-              </div>
+                </div>
+              )}
+              {!isAppMode() && token && (
+                <>
+                  {!res.paid && res.more ? <p className="mt-8 text-sm text-ink/70 dark:text-paper/70"><b>{res.more} more colleges</b> aren't shown above. They're all in the choice-filling report.</p> : null}
+                  <CounsellingPlans token={token} plan={res.plan || (res.paid ? "report" : "")} plans={res.plans} onDone={(plan) => { setRes((r) => (r ? { ...r, paid: true, plan } : r)); if (!res.paid) nav("/neet-college-predictor/report"); }} />
+                </>
+              )}
+              </>
               )}
             </>
           )}

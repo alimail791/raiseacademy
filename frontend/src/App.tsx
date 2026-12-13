@@ -41,6 +41,7 @@ const NeetReadiness = page(() => import("./pages/NeetReadiness"));
 const CareerTest = page(() => import("./pages/CareerTest"));
 const CareerReport = page(() => import("./pages/CareerReport"));
 const NeetCollegePredictor = page(() => import("./pages/NeetCollegePredictor"));
+const NeetCounsellingHelp = page(() => import("./pages/NeetCounselling"));
 const NeetCollegeReport = page(() => import("./pages/NeetCollegeReport"));
 const AdminPredictor = page(() => import("./pages/admin/AdminPredictor"));
 const AdminWidgets = page(() => import("./pages/admin/AdminWidgets"));
@@ -189,6 +190,7 @@ function App() {
             <Route path="/neet-chemistry-formula-sheet" element={<NeetChemistryFormulas />} />
             <Route path="/neet-compare-colleges" element={<NeetCompareColleges />} />
             <Route path="/neet-college-predictor/report" element={<NeetCollegeReport />} />
+            <Route path="/neet-counselling-help" element={<NeetCounsellingHelp />} />
             <Route path="/neet-sprint" element={<NeetSprint />} />
             <Route path="/neet-question-of-the-day" element={<QuestionOfTheDay />} />
             <Route path="/neet-daily-quiz" element={<NeetDailyQuiz />} />
@@ -273,6 +275,7 @@ function App() {
             <Route key={`${l}w`} path={`/${l}/neet-chapter-wise-weightage`} element={<RegionalWeightage key={l} lang={l} />} />,
           ])}
           <Route path="/neet-college-predictor/report" element={<NeetCollegeReport />} />
+            <Route path="/neet-counselling-help" element={<NeetCounsellingHelp />} />
           <Route path="/neet-parents" element={<NeetParents />} />
           <Route path="/neet-question-papers" element={<PapersIndex />} />
           <Route path="/neet-question-papers/:year" element={<PaperYear />} />

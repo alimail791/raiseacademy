@@ -183,6 +183,7 @@ export const EVENT_PAGES: Record<string, EventPage> = {
       { label: "NEET college predictor", to: "/neet-college-predictor" },
       { label: "Compare colleges", to: "/neet-compare-colleges" },
       { label: "NEET rank predictor", to: "/neet-rank-predictor" },
+      { label: "NEET counselling help (report + WhatsApp support)", to: "/neet-counselling-help" },
     ],
     faqs: [
       ["Should I register for both MCC and state counselling?", "Most students do, so they don't miss any seat they can get. Read each one's rules on resigning and upgrading."],

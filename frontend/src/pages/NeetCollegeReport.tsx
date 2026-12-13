@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Printer } from "lucide-react";
 import api from "../api/axios";
 import { payWithRazorpay, trackPurchase } from "../utils/razorpay";
+import { isAppMode } from "../utils/appMode";
+import CounsellingPlans from "../components/CounsellingPlans";
 import { BAND, TOKEN_KEY, cutoffValue, laterBetter } from "./NeetCollegePredictor";
 
 // ₹299 choice-filling report from the NEET College Predictor. Printable (Save as PDF).
@@ -16,7 +18,7 @@ type Report = {
   student: { name: string; phone: string; air?: number; stateRank?: number; score?: number; category: string; homeState: string; homeStateName: string; course: string };
   counts: { safe: number; likely: number; reach: number }; total: number;
   used: { quota: string; name: string; year: number; round: number }[]; notes: string[];
-  sections: { quota: string; name: string; items: Item[] }[]; generatedAt: string;
+  sections: { quota: string; name: string; items: Item[] }[]; generatedAt: string; plan?: string;
 };
 
 const fmt = (n?: number) => (n ? n.toLocaleString("en-IN") : "—");
@@ -161,6 +163,11 @@ const NeetCollegeReport = () => {
       <p className="mt-10 text-xs text-ink/70 dark:text-paper/70">
         Built from last year's official counselling allotments. Closing ranks change every year, so this is a guide, not a guarantee. YNeet is not connected with MCC or any state counselling authority. Questions? Message us on WhatsApp from www.yneet.in.
       </p>
+      {!isAppMode() && data && (
+        <div className="no-print">
+          <CounsellingPlans token={token} plan={data.plan || "report"} onDone={(plan) => setData((d) => (d ? { ...d, plan } : d))} />
+        </div>
+      )}
       <div className="no-print mt-8 rounded-3xl border border-ink/10 dark:border-paper/15 p-6">
         <p className="font-display text-xl font-bold">Want a better college next year?</p>
         <p className="text-sm text-ink/65 dark:text-paper/65 mt-1">Prepare for NEET 2027 with full mocks, PYQs and daily practice on YNeet. 7 days free.</p>

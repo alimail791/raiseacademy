@@ -2,6 +2,7 @@ import crypto from "crypto";
 import bcrypt from "bcryptjs";
 import CollegeCutoff from "../models/CollegeCutoff.js";
 import PredictorLead from "../models/PredictorLead.js";
+import CounsellingInstitute from "../models/CounsellingInstitute.js";
 import { buildCutoffRows } from "../utils/cutoffImport.js";
 import { summariseQuota } from "../utils/cutoffPages.js";
 import { swrCache } from "../utils/swrCache.js";
@@ -20,6 +21,23 @@ export const QUOTAS = {
   UP: "Uttar Pradesh", MH: "Maharashtra", BR: "Bihar", RJ: "Rajasthan", DL: "Delhi", PB: "Punjab", GJ: "Gujarat", MP: "Madhya Pradesh", JH: "Jharkhand", WB: "West Bengal",
 };
 export const REPORT_PRICE = Number(process.env.PREDICTOR_REPORT_PRICE || 299);
+
+// NEET counselling plans. Each higher plan includes everything below it; a student
+// who already bought a plan pays only the difference to upgrade.
+export const PLANS = {
+  report: { name: "Choice-filling report", price: REPORT_PRICE, rank: 1,
+    includes: ["Every college you can get, in the right choice-filling order", "AIQ and your home state, with closing ranks and seat types", "Printable PDF"] },
+  mcc: { name: "Report + MCC round support", price: Number(process.env.COUNSELLING_MCC_PRICE || 1999), rank: 2,
+    includes: ["Everything in the report", "WhatsApp support through every MCC (All India Quota) round", "Help with registration, choice filling, upgrades and reporting"] },
+  full: { name: "Complete counselling", price: Number(process.env.COUNSELLING_FULL_PRICE || 4999), rank: 3,
+    includes: ["Everything in MCC support", "WhatsApp support through your home-state rounds too", "Priority replies, documents checklist and round-by-round updates"] },
+};
+const planRank = (p) => PLANS[p]?.rank || 0;
+const currentPlan = (lead) => lead.plan || (lead.paid ? "report" : "");
+export const INSTITUTE_SEAT_PRICE = Number(process.env.COUNSELLING_INSTITUTE_SEAT_PRICE || 199);
+export const INSTITUTE_MIN_SEATS = Number(process.env.COUNSELLING_INSTITUTE_MIN_SEATS || 10);
+const plansForClient = () => Object.entries(PLANS).map(([key, p]) => ({ key, name: p.name, price: p.price, includes: p.includes }));
+const waLink = (phone, text) => `https://wa.me/91${phone}?text=${encodeURIComponent(text)}`;
 const FREE_LIMIT = 40; // colleges shown on the free results page
 const ADMIN_ALERT_EMAIL = process.env.ADMIN_ALERT_EMAIL || "alimail791@gmail.com";
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -130,6 +148,8 @@ export const meta = async (req, res, next) => {
     res.json({
       quotas: Object.entries(QUOTAS).map(([code, name]) => ({ code, name, live: !!sets[code], ...(sets[code] && { year: sets[code].year, round: sets[code].round, rankType: sets[code].rankType, categories: sets[code].categories, courses: sets[code].courses }) })),
       reportPrice: REPORT_PRICE,
+      plans: plansForClient(),
+      institute: { pricePerSeat: INSTITUTE_SEAT_PRICE, minSeats: INSTITUTE_MIN_SEATS },
     });
   } catch (e) { next(e); }
 };
@@ -252,7 +272,7 @@ export const runPredict = async (req, res, next) => {
       // Teaser: numbers only, plus the single best match as a hook.
       return res.json({ ...base, locked: true, preview: results.slice(0, 1).map((r) => ({ college: r.college, quotaName: r.quotaName, band: r.band })) });
     }
-    res.json({ ...base, locked: false, paid: lead.paid, results: results.slice(0, FREE_LIMIT), more: Math.max(0, results.length - FREE_LIMIT) });
+    res.json({ ...base, locked: false, paid: lead.paid, plan: currentPlan(lead), plans: plansForClient(), results: results.slice(0, FREE_LIMIT), more: Math.max(0, results.length - FREE_LIMIT) });
   } catch (e) { next(e); }
 };
 
@@ -334,19 +354,21 @@ export const addAlertByToken = async (req, res, next) => {
   } catch (e) { next(e); }
 };
 
-// ───────── ₹299 choice-filling report ─────────
+// ───────── Counselling plans (₹299 report / ₹1,999 MCC support / ₹4,999 complete) ─────────
 
-// POST /api/predictor/report/order { token }
+// POST /api/predictor/report/order { token, plan? = "report" }
 export const reportOrder = async (req, res, next) => {
   try {
     const lead = await leadByToken(req.body?.token);
     if (!lead) return res.status(401).json({ message: "Confirm your WhatsApp number first" });
-    if (lead.paid) return res.json({ paid: true });
-    const order = await yneetPost("razorpay/order", { amount: REPORT_PRICE * 100, receipt: `pred_${Date.now()}`, notes: { kind: "predictor_report", phone: lead.phone } });
-    lead.orderId = order.orderId;
-    lead.amount = REPORT_PRICE;
+    const plan = PLANS[req.body?.plan] ? req.body.plan : "report";
+    const have = currentPlan(lead);
+    if (planRank(have) >= planRank(plan)) return res.json({ paid: true, plan: have });
+    const amount = PLANS[plan].price - (PLANS[have]?.price || 0); // upgrade: pay the difference
+    const order = await yneetPost("razorpay/order", { amount: amount * 100, receipt: `pred_${Date.now()}`, notes: { kind: plan === "report" ? "predictor_report" : `counselling_${plan}`, phone: lead.phone } });
+    Object.assign(lead, { orderId: order.orderId, orderPlan: plan, amount });
     await lead.save();
-    res.json({ orderId: order.orderId, amount: order.amount, keyId: order.keyId, prefill: { name: lead.name, contact: lead.phone } });
+    res.json({ orderId: order.orderId, amount: order.amount, keyId: order.keyId, plan, rupees: amount, prefill: { name: lead.name, contact: lead.phone } });
   } catch (e) { next(e); }
 };
 
@@ -356,16 +378,91 @@ export const reportVerify = async (req, res, next) => {
     const { token, orderId, paymentId, signature } = req.body || {};
     const lead = await leadByToken(token);
     if (!lead || !orderId || lead.orderId !== orderId) return res.status(400).json({ message: "Payment not found" });
-    if (lead.paid) return res.json({ paid: true });
+    const plan = PLANS[lead.orderPlan] ? lead.orderPlan : "report";
+    if (planRank(currentPlan(lead)) >= planRank(plan)) return res.json({ paid: true, plan: currentPlan(lead) });
     const r = await yneetPost("razorpay/verify", { orderId, paymentId, signature });
     if (r.valid !== true) return res.status(400).json({ message: "Payment could not be verified" });
-    Object.assign(lead, { paid: true, paymentId, paidAt: new Date() });
+    Object.assign(lead, { paid: true, plan, orderPlan: "", paymentId, paidAt: lead.paidAt || new Date() });
+    lead.counselling.payments.push({ plan, orderId, paymentId, amount: lead.amount, paidAt: new Date() });
+    if (plan !== "report" && !lead.counselling.status) lead.counselling.status = "new";
     await lead.save();
+    const support = plan !== "report";
+    const hello = `Hi ${lead.name || ""}, welcome to YNeet NEET counselling (${PLANS[plan].name}). I'll guide you through ${plan === "full" ? "the MCC and your state" : "the MCC"} counselling rounds. Please save this number.`;
     sendEmail({
-      to: ADMIN_ALERT_EMAIL, subject: `₹${REPORT_PRICE} College Predictor report bought — ${lead.phone}`,
-      html: `<p>New paid College Predictor report.</p><p>Name: ${esc(lead.name)}<br>WhatsApp: ${esc(lead.phone)}<br>AIR: ${esc(lead.air)} · State rank: ${esc(lead.stateRank || "-")}<br>Category: ${esc(lead.category)} · Home state: ${esc(lead.homeState)} · ${esc(lead.course)}<br>Payment: ${esc(paymentId)}</p>`,
+      to: ADMIN_ALERT_EMAIL,
+      subject: support ? `NEW COUNSELLING CLIENT (₹${PLANS[plan].price} ${PLANS[plan].name}) — ${lead.phone}` : `₹${REPORT_PRICE} College Predictor report bought — ${lead.phone}`,
+      html: `<p>${support ? "<b>New counselling client — please send a WhatsApp welcome today.</b>" : "New paid College Predictor report."}</p><p>Plan: ${esc(PLANS[plan].name)} (paid ₹${esc(lead.amount)})<br>Name: ${esc(lead.name)}<br>WhatsApp: ${esc(lead.phone)}<br>AIR: ${esc(lead.air)} · State rank: ${esc(lead.stateRank || "-")} · Score: ${esc(lead.score || "-")}<br>Category: ${esc(lead.category)} · Home state: ${esc(QUOTAS[lead.homeState] || lead.homeState)} · ${esc(lead.course)}<br>Payment: ${esc(paymentId)}</p>${support ? `<p><a href="${waLink(lead.phone, hello)}">Open WhatsApp with a welcome message</a></p>` : ""}`,
     }).catch(() => {});
-    res.json({ paid: true });
+    res.json({ paid: true, plan });
+  } catch (e) { next(e); }
+};
+
+// POST /api/predictor/report/redeem { token, code } — institute seat unlocks the report
+export const reportRedeem = async (req, res, next) => {
+  try {
+    const lead = await leadByToken(req.body?.token);
+    if (!lead) return res.status(401).json({ message: "Confirm your WhatsApp number first" });
+    if (lead.paid) return res.json({ paid: true, plan: currentPlan(lead) });
+    const code = String(req.body?.code || "").trim().toUpperCase();
+    const inst = code && (await CounsellingInstitute.findOne({ code, paid: true }));
+    if (!inst) return res.status(404).json({ message: "That institute code isn't valid. Check it with your institute." });
+    if (!inst.redeemed.some((r) => r.phone === lead.phone)) {
+      const upd = await CounsellingInstitute.updateOne(
+        { _id: inst._id, $expr: { $lt: [{ $size: "$redeemed" }, "$seats"] } },
+        { $push: { redeemed: { phone: lead.phone, at: new Date() } } }
+      );
+      if (!upd.modifiedCount) return res.status(409).json({ message: "All seats for this code are used. Ask your institute to add more." });
+    }
+    Object.assign(lead, { paid: true, plan: "report", instituteCode: code, paidAt: new Date() });
+    await lead.save();
+    res.json({ paid: true, plan: "report", institute: inst.name });
+  } catch (e) { next(e); }
+};
+
+// ───────── Institute counselling (seats for a whole batch) ─────────
+
+const seatCode = () => "RA-" + Array.from(crypto.randomBytes(6), (b) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b % 32]).join("");
+
+// POST /api/predictor/institute/order { name, contactName, phone, email, city, seats }
+export const instituteOrder = async (req, res, next) => {
+  try {
+    const b = req.body || {};
+    const name = String(b.name || "").trim().slice(0, 120);
+    const phone = normalizePhone(b.phone);
+    const seats = parseInt(b.seats, 10);
+    const email = String(b.email || "").trim().toLowerCase().slice(0, 120);
+    if (name.length < 3) return res.status(400).json({ message: "Enter your institute's name" });
+    if (!phone) return res.status(400).json({ message: "Enter a valid 10-digit WhatsApp number" });
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ message: "Check the email address" });
+    if (!(seats >= INSTITUTE_MIN_SEATS && seats <= 2000)) return res.status(400).json({ message: `Choose between ${INSTITUTE_MIN_SEATS} and 2000 students` });
+    const amount = seats * INSTITUTE_SEAT_PRICE;
+    const order = await yneetPost("razorpay/order", { amount: amount * 100, receipt: `cinst_${Date.now()}`, notes: { kind: "counselling_institute", phone, seats: String(seats) } });
+    const inst = await CounsellingInstitute.create({
+      name, contactName: String(b.contactName || "").trim().slice(0, 80), phone, email, city: String(b.city || "").trim().slice(0, 80),
+      seats, pricePerSeat: INSTITUTE_SEAT_PRICE, amount, orderId: order.orderId,
+    });
+    res.json({ id: inst._id, orderId: order.orderId, amount: order.amount, keyId: order.keyId, rupees: amount, prefill: { name: inst.contactName || name, contact: phone, email } });
+  } catch (e) { next(e); }
+};
+
+// POST /api/predictor/institute/verify { id, orderId, paymentId, signature }
+export const instituteVerify = async (req, res, next) => {
+  try {
+    const { id, orderId, paymentId, signature } = req.body || {};
+    const inst = id && /^[a-f0-9]{24}$/.test(String(id)) ? await CounsellingInstitute.findById(id) : null;
+    if (!inst || inst.orderId !== orderId) return res.status(400).json({ message: "Payment not found" });
+    if (inst.paid) return res.json({ paid: true, code: inst.code, seats: inst.seats });
+    const r = await yneetPost("razorpay/verify", { orderId, paymentId, signature });
+    if (r.valid !== true) return res.status(400).json({ message: "Payment could not be verified" });
+    Object.assign(inst, { paid: true, paidAt: new Date(), paymentId, code: seatCode() });
+    await inst.save();
+    const howTo = `<p>Your students open <a href="https://www.yneet.in/neet-college-predictor">www.yneet.in/neet-college-predictor</a>, enter their NEET rank, confirm their WhatsApp number and type the code <b>${esc(inst.code)}</b> to unlock their full choice-filling report.</p>`;
+    if (inst.email) sendEmail({ to: inst.email, subject: `Your YNeet NEET counselling code: ${inst.code}`, html: `<p>Thank you, ${esc(inst.contactName || inst.name)}.</p><p>Code: <b>${esc(inst.code)}</b> · Seats: ${inst.seats}</p>${howTo}<p>We'll also support your coordinator on WhatsApp through the MCC and state counselling rounds.</p>` }).catch(() => {});
+    sendEmail({
+      to: ADMIN_ALERT_EMAIL, subject: `NEW INSTITUTE COUNSELLING: ${inst.name} — ${inst.seats} seats, ₹${inst.amount}`,
+      html: `<p><b>New institute counselling order — welcome the coordinator on WhatsApp today.</b></p><p>${esc(inst.name)}${inst.city ? `, ${esc(inst.city)}` : ""}<br>Contact: ${esc(inst.contactName)} · ${esc(inst.phone)} · ${esc(inst.email)}<br>Seats: ${inst.seats} · Paid ₹${inst.amount} · Code ${esc(inst.code)}<br>Payment: ${esc(paymentId)}</p><p><a href="${waLink(inst.phone, `Hi ${inst.contactName || ""}, thank you for choosing YNeet NEET counselling for ${inst.name}. Your students' code is ${inst.code}. I'll support you here through the MCC and state rounds.`)}">Open WhatsApp with a welcome message</a></p>`,
+    }).catch(() => {});
+    res.json({ paid: true, code: inst.code, seats: inst.seats });
   } catch (e) { next(e); }
 };
 
@@ -388,6 +485,7 @@ export const getReport = async (req, res, next) => {
       counts: counts(results), total: results.length, used, notes,
       sections: Object.values(byQuota),
       generatedAt: new Date().toISOString(),
+      plan: currentPlan(lead),
     });
   } catch (e) { next(e); }
 };
@@ -428,13 +526,18 @@ export const adminSummary = async (req, res, next) => {
       { $group: { _id: { quota: "$quota", year: "$year", round: "$round", course: "$course" }, rows: { $sum: 1 }, updatedAt: { $max: "$updatedAt" } } },
       { $sort: { "_id.quota": 1, "_id.year": -1, "_id.round": -1 } },
     ]);
-    const [leads, verified, paid] = await Promise.all([
+    const [leads, verified, paid, paidLeads, insts] = await Promise.all([
       PredictorLead.countDocuments(), PredictorLead.countDocuments({ verified: true }), PredictorLead.countDocuments({ paid: true }),
+      PredictorLead.find({ paid: true }, "instituteCode counselling.payments").lean(),
+      CounsellingInstitute.find({ paid: true }, "amount").lean(),
     ]);
+    // Older reports have no payment list: count them at the report price. Institute-code reports are paid by the institute.
+    const studentRevenue = paidLeads.reduce((t, l) => t + (l.counselling?.payments?.length ? l.counselling.payments.reduce((x, p) => x + (p.amount || 0), 0) : l.instituteCode ? 0 : REPORT_PRICE), 0);
+    const instituteRevenue = insts.reduce((t, i) => t + (i.amount || 0), 0);
     res.json({
       quotas: QUOTAS,
       datasets: sets.map((s) => ({ ...s._id, name: QUOTAS[s._id.quota] || s._id.quota, rows: s.rows, updatedAt: s.updatedAt })),
-      leads: { total: leads, verified, paid, revenue: paid * REPORT_PRICE },
+      leads: { total: leads, verified, paid, revenue: studentRevenue + instituteRevenue },
     });
   } catch (e) { next(e); }
 };
@@ -453,12 +556,48 @@ export const adminDelete = async (req, res, next) => {
   } catch (e) { next(e); }
 };
 
+// GET /api/predictor/admin/counselling — support clients + institutes
+export const adminCounselling = async (req, res, next) => {
+  try {
+    const [students, institutes] = await Promise.all([
+      PredictorLead.find({ plan: { $in: ["mcc", "full"] } }, "name phone air stateRank score category homeState course plan paidAt counselling").sort({ paidAt: -1 }).limit(1000).lean(),
+      CounsellingInstitute.find({ paid: true }).sort({ paidAt: -1 }).limit(500).lean(),
+    ]);
+    const plansCount = await PredictorLead.aggregate([{ $match: { paid: true } }, { $group: { _id: { $ifNull: ["$plan", "report"] }, n: { $sum: 1 } } }]);
+    res.json({
+      plans: plansForClient(),
+      counts: Object.fromEntries(plansCount.map((p) => [p._id || "report", p.n])),
+      students: students.map((s) => ({ ...s, homeStateName: QUOTAS[s.homeState] || s.homeState, wa: waLink(s.phone, `Hi ${s.name || ""}, this is YNeet NEET counselling. `) })),
+      institutes: institutes.map((i) => ({ ...i, used: i.redeemed.length, wa: waLink(i.phone, `Hi ${i.contactName || ""}, this is YNeet NEET counselling. `) })),
+    });
+  } catch (e) { next(e); }
+};
+
+// POST /api/predictor/admin/counselling/:kind/:id { status?, note? } — kind = student | institute
+export const adminCounsellingUpdate = async (req, res, next) => {
+  try {
+    const { kind, id } = req.params;
+    if (!/^[a-f0-9]{24}$/.test(id)) return res.status(400).json({ message: "Bad id" });
+    const status = ["new", "active", "done"].includes(req.body?.status) ? req.body.status : null;
+    const note = String(req.body?.note || "").trim().slice(0, 1000);
+    const Model = kind === "institute" ? CounsellingInstitute : PredictorLead;
+    const prefix = kind === "institute" ? "" : "counselling.";
+    const update = {};
+    if (status) update.$set = { [`${prefix}status`]: status };
+    if (note) update.$push = { [`${prefix}notes`]: { at: new Date(), text: note } };
+    if (!status && !note) return res.status(400).json({ message: "Nothing to update" });
+    const r = await Model.updateOne({ _id: id }, update);
+    if (!r.matchedCount) return res.status(404).json({ message: "Not found" });
+    res.json({ ok: true });
+  } catch (e) { next(e); }
+};
+
 // GET /api/predictor/admin/leads?format=csv
 export const adminLeads = async (req, res, next) => {
   try {
     const leads = await PredictorLead.find({}, "-otpHash -token").sort({ createdAt: -1 }).limit(5000).lean();
     if (req.query.format === "csv") {
-      const cols = ["createdAt", "name", "phone", "verified", "air", "stateRank", "score", "category", "homeState", "course", "searches", "paid", "paidAt", "utm", "alerts"];
+      const cols = ["createdAt", "name", "phone", "verified", "air", "stateRank", "score", "category", "homeState", "course", "searches", "paid", "plan", "paidAt", "utm", "alerts"];
       const cell = (v) => `"${String(Array.isArray(v) ? v.join(" ") : v ?? "").replace(/"/g, '""')}"`;
       res.setHeader("Content-Type", "text/csv");
       res.setHeader("Content-Disposition", "attachment; filename=predictor-leads.csv");

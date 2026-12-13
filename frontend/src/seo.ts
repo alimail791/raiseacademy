@@ -94,6 +94,10 @@ export const PAGE_META: Record<string, PageMeta> = {
     description:
       "Free NEET college predictor: enter your NEET rank and category to see the MBBS and BDS colleges you can get under the All India Quota and your state quota (Tamil Nadu, Karnataka, Kerala, AP, Telangana, Maharashtra, UP, Bihar, Rajasthan, Delhi, Punjab, Gujarat, Madhya Pradesh, Jharkhand, West Bengal), from last year's official closing ranks.",
   },
+  "/neet-counselling-help": {
+    title: "NEET Counselling 2027 Help — MCC & State Quota Choice Filling | YNeet",
+    description: "NEET counselling help for students and parents: choice-filling report from ₹299, WhatsApp support through MCC and state counselling rounds, and batch counselling for coaching institutes.",
+  },
   "/neet-college-predictor/report": {
     title: "Your NEET Choice-Filling Report | YNeet",
     description: "Your personal NEET college choice-filling list from the YNeet College Predictor.",

@@ -20,6 +20,7 @@ const GROUPS: Group[] = [
       { name: "NEET Score Calculator", to: "/neet-score-calculator", desc: "Match your answers with the answer key (+4/−1) and get your expected rank." },
       { name: "NEET Rank Predictor", to: "/neet-rank-predictor", desc: "Your marks → expected All India Rank, or the marks you need for a target rank." },
       { name: "NEET Percentile Calculator", to: "/neet-percentile-calculator", desc: "Marks or rank → NEET percentile, or a percentile → the rank and marks it means." },
+      { name: "NEET Counselling Help", to: "/neet-counselling-help", desc: "Choice-filling report and WhatsApp help through MCC and state rounds. Batch plans for institutes." },
       { name: "Compare Colleges", to: "/neet-compare-colleges", desc: "Up to 3 MBBS or BDS colleges side by side: fees and closing ranks by quota and category." },
       { name: "60-Second Sprint", to: "/neet-sprint", desc: "5 quick Physics, Chemistry and Biology questions against the clock." },
     ],

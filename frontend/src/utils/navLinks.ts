@@ -48,6 +48,7 @@ export const TOOLS: NavGroup = {
     { label: "College Predictor", to: "/neet-college-predictor" },
     { label: "Rank Predictor", to: "/neet-rank-predictor", isNew: true },
     { label: "Compare Colleges", to: "/neet-compare-colleges", isNew: true },
+    { label: "NEET Counselling Help", to: "/neet-counselling-help", isNew: true },
     { label: "Cutoff by state", to: "/neet-cutoff" },
     { label: "Score Calculator", to: "/neet-score-calculator" },
     { label: "Percentile Calculator", to: "/neet-percentile-calculator", isNew: true },

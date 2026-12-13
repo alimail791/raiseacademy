@@ -86,6 +86,8 @@ app.use("/api/sales-partners/signup", rateLimit({ windowMs: 60 * 60 * 1000, max:
 app.use("/api/sales-partners/login", authLimiter);
 app.use("/api/sales-partners/forgot", rateLimit({ windowMs: 60 * 60 * 1000, max: 5 }));
 app.use("/api/predictor/predict", rateLimit({ windowMs: 60 * 1000, max: 30 }));
+app.use("/api/predictor/report/redeem", rateLimit({ windowMs: 60 * 60 * 1000, max: 15 })); // institute seat codes
+app.use("/api/predictor/institute/order", rateLimit({ windowMs: 60 * 60 * 1000, max: 10 }));
 app.use("/api/track", rateLimit({ windowMs: 60 * 60 * 1000, max: 60, skip: (req) => req.method !== "POST" })); // visitor beacons (Traffic & signups)
 
 app.use("/api/career/start", rateLimit({ windowMs: 60 * 60 * 1000, max: 20 })); // career test: new attempts

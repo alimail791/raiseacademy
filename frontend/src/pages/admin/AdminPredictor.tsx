@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import api from "../../api/axios";
+import AdminCounselling from "./AdminCounselling";
 
 // Admin: load official cutoff / allotment data for the NEET College Predictor, see leads.
 
@@ -69,11 +70,13 @@ const AdminPredictor = () => {
 
       {sum && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {[["Leads", sum.leads.total], ["WhatsApp confirmed", sum.leads.verified], ["Reports sold", sum.leads.paid], ["Report revenue", `₹${sum.leads.revenue.toLocaleString("en-IN")}`]].map(([k, v]) => (
+          {[["Leads", sum.leads.total], ["WhatsApp confirmed", sum.leads.verified], ["Reports sold", sum.leads.paid], ["Revenue (all plans)", `₹${sum.leads.revenue.toLocaleString("en-IN")}`]].map(([k, v]) => (
             <div key={k as string} className="rounded-xl border border-ink/10 bg-white p-4"><p className="text-xs text-ink/70">{k}</p><p className="text-2xl font-bold">{v}</p></div>
           ))}
         </div>
       )}
+
+      <AdminCounselling />
 
       {/* Data loaded */}
       <section className="rounded-2xl border border-ink/10 bg-white p-5">
