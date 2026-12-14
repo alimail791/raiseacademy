@@ -78,7 +78,14 @@ const PracticeChapter = () => {
   if (c === null) return <NotFound />;
   if (c === undefined) return <div className="max-w-3xl mx-auto px-4 py-20 text-ink/70">Loading questions…</div>;
 
-  const more = related.filter((r) => r.subject === c.subject && r.slug !== c.slug).slice(0, 12);
+  // Neighbouring chapters (6 before, 6 after, wrapping round), not the first 12:
+  // with a fixed first 12, later chapters (Human Reproduction, Oscillations…) got no
+  // links from other chapter pages and sat at position 8–10 in Google (Dec 2026).
+  const same = related.filter((r) => r.subject === c.subject);
+  const at = same.findIndex((r) => r.slug === c.slug);
+  const more = at < 0
+    ? same.slice(0, 12)
+    : Array.from({ length: Math.min(12, same.length - 1) }, (_, k) => same[(at + (k < 6 ? k - 6 : k - 5) + same.length * 2) % same.length]).filter((r, i, arr) => r.slug !== c.slug && arr.findIndex((x) => x.slug === r.slug) === i);
   const yrs = c.pyqYears ? `${c.pyqYears[0]}–${c.pyqYears[1]}` : "";
 
   return (

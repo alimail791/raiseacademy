@@ -15,7 +15,7 @@ import { generalMarks } from "../components/StateCutoffTable";
 
 const fmt = (n: number | undefined) => (n === undefined ? "—" : n.toLocaleString("en-IN"));
 const catLabel = (c: string) => (c === "OPEN" ? "General (Open)" : c);
-const unitOf = (c: CutoffState) => (c.rankType === "SCORE" ? "NEET marks" : c.rankType === "STATE" ? "state merit rank" : "All India Rank (AIR)");
+const unitOf = (c: CutoffState) => (c.rankType === "SCORE" ? "NEET marks" : c.rankType === "STATE" ? "state merit rank (SR)" : "All India Rank (AIR)");
 const valueWord = (c: CutoffState) => (c.rankType === "SCORE" ? "lowest mark admitted" : "closing rank");
 
 function setMeta(title: string, description: string, path: string) {

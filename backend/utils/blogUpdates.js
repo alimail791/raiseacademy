@@ -118,6 +118,20 @@ const UPDATES = [
       '<a href="#state-cutoffs">NEET 2026 cutoff by state (table below)</a>',
     ]],
   },
+  {
+    // Search Console (15 Nov–12 Dec 2026): 8,500 impressions at position ~5 but
+    // 0.6% CTR. Searches are "safe score for neet 2027 sc/obc/general category"
+    // and "neet cut off 2027 for mbbs government college", so the title leads
+    // with the numbers. Adds a dated freshness line at the top of the post.
+    slug: "neet-cutoff-2027",
+    marker: "yn-checked-dec26",
+    title: "NEET Cutoff 2027 & Safe Score: 600+ General, 520+ SC Govt MBBS",
+    metaDescription:
+      "NEET 2027 safe score for government MBBS by category: 600+ General/OBC, 590+ EWS, 520+ SC, 510+ ST (from 2026 AIQ closing ranks), expected qualifying marks and state-wise 2026 cutoffs. Updated 14 Dec 2026.",
+    before:
+      '<div class="yn-checked-dec26"><p><em>Updated 14 December 2026. NTA has not yet announced the NEET 2027 exam date or mode, so the safe scores below are based on NEET 2026 closing ranks. See the <a href="/neet-2027-updates">latest NEET 2027 updates</a>.</em></p></div>',
+    after: "",
+  },
 ];
 
 // Text fixes applied to every post: the ₹99 five-day trial was replaced by a

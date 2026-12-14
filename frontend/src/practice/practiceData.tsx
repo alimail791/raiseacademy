@@ -135,9 +135,14 @@ export function cutoffMeta(c: CutoffState) {
   const approx = c.rankType === "AIR" ? "about " : "";
   const withMarks = marks ? `${cutoffTitleName(c)} NEET Cutoff ${c.year}: Govt MBBS at ${c.rankType === "AIR" ? "~" : ""}${marks} Marks (General)` : "";
   const fig2 = marks && c.rankType === "AIR" ? ` General category closed at AIR ${open!.last.toLocaleString("en-IN")} (${approx}${marks} marks) for the last government seat.` : fig;
+  // State-rank lists: students search "neet sr <state>" (SR = state rank on the
+  // state merit list; Search Console Dec 2026: "neet sr rajasthan" 279 impressions,
+  // 0 clicks), so say "State Rank (SR)" in the title and description.
+  const withSr = c.rankType === "STATE" ? `${cutoffTitleName(c)} NEET Cutoff ${c.year}: Govt MBBS Closing State Rank (SR) | YNeet` : "";
+  const sr = c.rankType === "STATE" ? ` Closing State Rank (SR) on the ${c.name} NEET merit list.` : "";
   return {
-    title: withMarks && withMarks.length <= 70 ? withMarks : `${cutoffTitleName(c)} NEET Cutoff ${c.year} for Government MBBS (Category-wise) | YNeet`,
-    description: `${cutoffTitleName(c)} NEET ${c.year} closing ranks for every government MBBS college, category-wise.${fig2} Plus private MBBS and BDS ranges. Free college predictor.`,
+    title: withMarks && withMarks.length <= 70 ? withMarks : withSr && withSr.length <= 75 ? withSr : `${cutoffTitleName(c)} NEET Cutoff ${c.year} for Government MBBS (Category-wise) | YNeet`,
+    description: `${cutoffTitleName(c)} NEET ${c.year} closing ranks for every government MBBS college, category-wise.${sr}${fig2} Plus private MBBS and BDS ranges. Free college predictor.`,
   };
 }
 

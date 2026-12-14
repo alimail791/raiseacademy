@@ -8,7 +8,7 @@ import { NEET_STEPS } from "./NeetEvents";
 // official-updates log. Facts only from NTA / NMC / TN DME notices; anything not
 // yet announced says so. When NTA or NMC publishes, update the facts here, the
 // UPDATES list below, and LAST_CHECKED.
-const LAST_CHECKED = "5 December 2026";
+import { LAST_CHECKED } from "../neetUpdatesDate";
 
 type QA = [string, string];
 
@@ -331,6 +331,7 @@ export const TnCounselling = () => (
 // Newest first. Add a new entry at the top the day NTA / NMC publishes, and
 // update the matching STATUS row and the related guide page.
 const UPDATES: { date: string; iso: string; tag: string; title: string; body: string }[] = [
+  { date: "14 December 2026", iso: "2026-12-14", tag: "Exam mode", title: "NTA tells Supreme Court it is ready for NEET 2027 in CBT or pen-and-paper mode", body: "In an affidavit filed on 11 December 2026, NTA told the Supreme Court it can hold NEET UG 2027 either as a computer-based test or on pen and paper, and will follow whichever mode the Centre decides with the Health Ministry. NTA listed its reforms since the 2026 paper leak: a central question bank, 13 new divisions (including logistics and grievances), vetted pools of exam staff, a unified exam calendar and an upgraded website and helpline. The court heard the case on 14 December and will take it up again in the second week of January 2027. The NEET 2027 exam date, mode and notification are still not announced; neet.nta.nic.in still shows only NEET UG 2026 notices." },
   { date: "5 December 2026", iso: "2026-12-05", tag: "Proposal", title: "Delhi government proposes a two-stage NEET in computer-based mode", body: "The Delhi government suggested a two-stage medical entrance exam (like JEE Main and Advanced), computer-based testing, two attempts a year and stronger exam security. These are only proposals: NTA has not announced any change to NEET UG 2027, and there is still no NEET 2027 notice on neet.nta.nic.in." },
   { date: "30 November 2026", iso: "2026-11-30", tag: "Status", title: "Still no NEET 2027 notification on the NTA website", body: "We checked neet.nta.nic.in on 30 November 2026: it still shows only NEET UG 2026 notices. There is no NEET 2027 information bulletin, registration link or exam date yet. Some websites say the NEET 2027 notification is already out; that is not on the official NTA site, so don't pay or register anywhere else." },
   { date: "24 November 2026", iso: "2026-11-24", tag: "Status", title: "NEET 2027 date, syllabus and notification not yet released", body: "NTA has not announced the NEET UG 2027 exam date, mode or notification, and NMC has not released the 2027 syllabus. Follow the 2026 NMC syllabus until then." },
@@ -346,7 +347,7 @@ const STATUS: [ReactNode, string, string][] = [
   ["Information bulletin & notification", "Awaited", "Not announced"],
   ["Registration window", "Awaited", "Opens with the notification"],
   [<Link to="/neet-2027-exam-date" className={link}>Exam date</Link>, "Awaited", "Likely early May 2027"],
-  ["Exam mode (CBT or pen and paper)", "Awaited", "Decision expected after January 2027"],
+  ["Exam mode (CBT or pen and paper)", "Awaited", "Centre to decide; NTA ready for either (SC hearing Jan 2027)"],
   [<Link to="/neet-2027-eligibility" className={link}>Age / attempt limits</Link>, "No change notified", "Panel recommendation only (Oct 2026)"],
   [<Link to="/neet-2027-admit-card" className={link}>Admit card</Link>, "Awaited", "A few days before the exam"],
   [<Link to="/neet-2027-result" className={link}>Result</Link>, "Awaited", "About a month after the exam"],
@@ -358,7 +359,7 @@ const STATUS: [ReactNode, string, string][] = [
 const UPDATE_FAQS: QA[] = [
   ["Has NTA released the NEET 2027 notification?", `No. As of ${LAST_CHECKED}, the official NTA NEET website (neet.nta.nic.in) shows only NEET UG 2026 notices. There is no NEET 2027 information bulletin or registration link yet.`],
   ["When will NEET 2027 be held?", "NTA has not announced the date. In recent years NEET UG has been held on the first Sunday of May, so early May 2027 is likely, but wait for the official notice."],
-  ["Is NEET 2027 computer-based?", "The Education Ministry said in May 2026 that NEET would move to computer-based testing, but NTA has not confirmed the mode for 2027. A decision is expected after January 2027."],
+  ["Is NEET 2027 computer-based?", "Not decided yet. The Education Ministry said in May 2026 that NEET would move to computer-based testing, but in December 2026 NTA told the Supreme Court it is ready to hold NEET 2027 in either CBT or pen-and-paper mode and that the Centre will decide. The Supreme Court takes the case up again in the second week of January 2027."],
   ["Has the NEET 2027 syllabus changed?", "NMC has not released the NEET 2027 syllabus yet. It is usually published in December. Until then, follow the NEET 2026 syllabus, which had no changes from 2025."],
   ["When does NEET 2027 registration start?", "Registration opens with the official notification. In recent years that has been in February. Register only on the official NTA website."],
 ];
@@ -366,7 +367,7 @@ const UPDATE_FAQS: QA[] = [
 export const NeetUpdates = () => (
   <Shell title="NEET 2027 Latest Updates: Official News Only" intro="Every official NEET UG 2027 announcement from NTA and NMC in one place, newest first. Updated the same day.">
     <Answer>
-      As of {LAST_CHECKED}, <b>NTA has not announced</b> the NEET UG 2027 exam date, mode or notification, and <b>NMC has not released</b> the 2027 syllabus. The syllabus is usually released in December and the notification a few months before the exam.
+      As of {LAST_CHECKED}, <b>NTA has not announced</b> the NEET UG 2027 exam date, mode or notification, and <b>NMC has not released</b> the 2027 syllabus. On 11 December 2026 NTA told the Supreme Court it is ready to hold NEET 2027 in <b>either CBT or pen-and-paper mode</b>; the Centre will decide. The syllabus is usually released in December and the notification a few months before the exam.
     </Answer>
 
     <H2>Status board</H2>

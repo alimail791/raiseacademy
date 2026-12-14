@@ -1,4 +1,5 @@
 import { LANDING_PAGES } from "./landing/landingPages";
+import { LAST_CHECKED_SHORT } from "./neetUpdatesDate";
 // One place for every public page's <title>, description and canonical.
 // Used twice: by scripts/prerender.mjs at build time (so Google gets the
 // right tags in the raw HTML) and by usePageMeta() in the browser (so they
@@ -108,7 +109,9 @@ export const PAGE_META: Record<string, PageMeta> = {
     description: "NEET UG 2027 exam date and mode (CBT or pen-and-paper) status, what happened in NEET 2026, and the exam pattern: 180 questions, 720 marks, +4/−1, 3 hours. Checked against NTA notices.",
   },
   "/neet-2027-eligibility": {
-    title: "NEET 2027 Eligibility: Age Limit, 12th Marks % & Attempt Limit | YNeet",
+    // Search Console (Nov–Dec 2026): ~3,200 impressions at position ~6 but 0.3% CTR;
+    // people search "neet 2027 age limit", "neet age limit for obc / general".
+    title: "NEET 2027 Age Limit & Eligibility for General, OBC, SC/ST | YNeet",
     description: "NEET UG 2027 eligibility: minimum age 17 by 31 Dec 2027, no upper age limit, no attempt limit, 50% PCB for General (40% SC/ST/OBC, 45% PwD), English compulsory. Latest on proposed age limits.",
   },
   "/neet-2027-syllabus": {
@@ -116,8 +119,8 @@ export const PAGE_META: Record<string, PageMeta> = {
     description: "NEET 2027 syllabus: 50 units across Physics (20), Chemistry (20) and Biology (10) from NCERT Class 11 and 12. 2027 syllabus not yet released by NMC; the facts on deleted topics.",
   },
   "/neet-2027-updates": {
-    title: "NEET 2027 Latest Update Today: NTA Notice, Exam Date & Syllabus Status | YNeet",
-    description: "Has NTA released the NEET 2027 notification? The current status of the exam date, mode, syllabus and registration, checked on the official NTA website, plus every official NEET UG 2027 update, newest first.",
+    title: `NEET 2027 Latest Update (${LAST_CHECKED_SHORT}): NTA on Exam Mode & Date | YNeet`,
+    description: `Checked ${LAST_CHECKED_SHORT}: NTA told the Supreme Court it is ready for NEET 2027 in CBT or pen-and-paper mode; exam date and notification not out yet. Every official NEET UG 2027 update, newest first.`,
   },
   "/tamil-nadu-neet-counselling-2027": {
     title: "Tamil Nadu NEET Counselling 2027 — Process, 7.5% Govt School Quota, Reservation | YNeet",
@@ -132,7 +135,8 @@ export const PAGE_META: Record<string, PageMeta> = {
     description: "NEET UG 2027 answer key status, last year's provisional key and objection dates, how to challenge an answer, and a free calculator for your marks out of 720.",
   },
   "/neet-2027-result": {
-    title: "NEET 2027 Result Date & Scorecard: When and How to Check | YNeet",
+    // Search Console: "neet 2027 result date" (~500 impressions, ~0% CTR) — lead with the expected month.
+    title: "NEET 2027 Result Date: Expected June–July 2027 & How to Check | YNeet",
     description: "When the NEET UG 2027 result is expected (the 2026 result came on 16 July), how to check and download your scorecard, qualifying percentiles by category, and what to do next for counselling.",
   },
   "/neet-counselling-2027": {
