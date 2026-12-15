@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free NEET Study Planner – Daily Study To-Do List | YNeet</title>
+<meta name="description" content="Free daily study planner for NEET and school students. List today's chapters and tests, tick them off, carry over what's left, track water and keep doubts. No sign-up, works on any phone.">
+<link rel="canonical" href="https://www.yneet.in/planner">
+<meta property="og:title" content="Free NEET Study Planner – YNeet">
+<meta property="og:description" content="Plan today's study, tick off chapters and tests, keep doubts and notes. Free, no sign-up, add it to your Home screen.">
+<meta property="og:url" content="https://www.yneet.in/planner">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.yneet.in/og-image.png">
+<meta name="theme-color" content="#00a86b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Study Plan">
+<link rel="manifest" href="/planner-app/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/planner-app/icon-192.png">
+<link rel="icon" href="/planner-app/icon-192.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="/planner-app/planner.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div>
+      <h1 id="day">Today</h1>
+      <p id="sub">Your free study planner</p>
+    </div>
+    <span class="count" id="count">Nothing planned</span>
+  </div>
+  <div class="wrap"><div class="bar" aria-hidden="true"><i id="fill"></i></div></div>
+</header>
+
+<main class="wrap grid">
+  <section class="panel" aria-labelledby="th">
+    <h2 id="th">Study today</h2>
+    <form class="add" id="tf"><input id="ti" placeholder="e.g. Revise Biology – Cell structure" maxlength="200" aria-label="New study task" autocomplete="off"><button aria-label="Add task">+</button></form>
+    <ul id="tl"><li class="empty">Nothing planned yet. Add today's first chapter, test or revision.</li></ul>
+    <p class="note">Unfinished tasks move to tomorrow. Ticked ones clear at the start of a new day.</p>
+  </section>
+
+  <div class="side">
+    <section class="water" aria-labelledby="wh">
+      <h2 id="wh">Water</h2>
+      <div class="wn"><span id="wc">0</span> <small>of 8 glasses</small></div>
+      <div class="glasses" id="gl" aria-hidden="true"></div>
+      <div class="wb"><button class="main" id="wplus">+ Glass</button><button id="wminus" aria-label="Undo one glass">Undo</button></div>
+    </section>
+
+    <section class="notes" aria-labelledby="nh">
+      <h2 id="nh">Doubts &amp; notes</h2>
+      <form class="add" id="nf"><input id="ni" placeholder="A doubt, a formula, a link…" maxlength="500" aria-label="New note" autocomplete="off"><button aria-label="Add note">+</button></form>
+      <ul id="nl"><li class="empty">Doubts to ask, formulas to remember and links go here.</li></ul>
+    </section>
+  </div>
+</main>
+
+<section class="how" aria-labelledby="hh">
+  <div class="wrap">
+    <h2 id="hh">Keep it on your phone</h2>
+    <button class="install" id="install" hidden>Install the planner</button>
+    <div class="steps">
+      <div><b>Android (Chrome)</b><p>Tap the ⋮ menu, then Add to Home screen or Install app. It opens like an app.</p></div>
+      <div><b>iPhone (Safari)</b><p>Tap the Share button, then Add to Home Screen.</p></div>
+      <div><b>Your data stays with you</b><p>Tasks and notes are saved on this phone only. No sign-up, nothing sent to us. Clearing browser data erases them.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="promo" aria-labelledby="ph">
+  <div class="wrap">
+    <h2 id="ph">Preparing for NEET?</h2>
+    <p>Add today's practice to your plan: chapter tests, daily tests and a free All-India mock every Sunday on YNeet, from 70,000+ questions.</p>
+    <a class="cta" href="/register?from=planner&amp;utm_source=planner&amp;utm_medium=web">Start free on YNeet</a>
+  </div>
+</section>
+
+<footer class="foot wrap">
+  <a href="/">YNeet</a> · <a href="/neet-tools">Free NEET tools</a> · <a href="/blog">Blog</a>
+</footer>
+
+<script src="/planner-app/planner.js"></script>
+</body>
+</html>

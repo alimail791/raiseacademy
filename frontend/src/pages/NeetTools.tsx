@@ -43,6 +43,7 @@ const GROUPS: Group[] = [
     title: "Study and revise",
     intro: "Notes, maps and data to plan what to study next.",
     tools: [
+      { name: "Daily study planner", href: "/planner", desc: "Free to-do list for today's chapters and tests. Unfinished tasks carry over; add it to your Home screen." },
       { name: "NEET chapter-wise weightage", to: "/neet-chapter-wise-weightage", desc: "How many questions each chapter gets in NEET, so you know where to focus." },
       { name: "Most-missed NEET chapters", to: "/neet-most-missed-chapters", desc: "The chapters YNeet students get wrong most often." },
       { name: "NCERT Biology notes", to: "/ncert-notes", desc: "Short NCERT Biology notes, chapter by chapter." },
