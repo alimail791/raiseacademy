@@ -291,7 +291,7 @@ const Courses = () => {
             weekly parent reports. Class 6–8 students are free and don't use a seat.
           </p>
           <p className="mt-3 inline-block rounded-lg bg-gold/20 px-3 py-1.5 text-xs font-semibold text-gold-deep dark:text-gold">
-            Try it free for 4 days with 5 students. No payment needed.
+            Try it free for 2 Sunday All-India mocks with up to 30 students. No payment needed.
           </p>
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
             <Link to="/institutes#pilot" className="inline-flex items-center gap-1.5 text-sm font-semibold text-rise-dark hover:text-rise">Start the free pilot <ArrowRight size={16} /></Link>

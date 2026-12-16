@@ -154,9 +154,9 @@ const TEXT_FIXES = [
   [/\b30 days of (free )?full access/gi, "7 days of $1full access"],
   [/\b45 days free\b/gi, "14 days free"],
   [/\b45-day free trial/gi, "14-day free trial"],
-  [/\b([Ff])ree 14-day pilot/g, "$1ree 4-day pilot"],
+  [/\b([Ff])ree (14|4)-day pilot( for 5 students| with 5 students)?/g, "$1ree pilot for 2 Sunday mocks with up to 30 students"],
 ];
-const OLD_TRIAL = /₹\s?99|30-day|30 days|45 days|45-day|14-day pilot/;
+const OLD_TRIAL = /₹\s?99|30-day|30 days|45 days|45-day|14-day pilot|4-day pilot/;
 
 async function applyTextFixes() {
   const posts = await BlogPost.find({ $or: [{ bodyHtml: OLD_TRIAL }, { title: OLD_TRIAL }, { metaDescription: OLD_TRIAL }] });

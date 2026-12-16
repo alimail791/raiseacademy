@@ -44,7 +44,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   "/institutes": {
     title: "YNeet for NEET Coaching Centres — Student Plans from ₹3,999/month",
     description:
-      "Give your NEET students full mock tests, chapter tests, PYQs 2016–2026 and instant analysis, with a live progress panel for your institute and weekly parent reports. Monthly plans from ₹3,999 for 20 students, and a free 4-day pilot with 5 students.",
+      "Give your NEET students full mock tests, chapter tests, PYQs 2016–2026 and instant analysis, with a live progress panel for your institute and weekly parent reports. Monthly plans from ₹3,999 for 20 students, and a free pilot for 2 Sunday All-India mocks with up to 30 students.",
   },
   "/neet-readiness": {
     title: "NEET Readiness Test — Free 15-Question Score Check | YNeet",

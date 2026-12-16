@@ -196,10 +196,22 @@ export const signupVerify = async (req, res, next) => {
 
 // ───────── Free pilot ─────────
 
-// Free trial for a new institute: 5 student seats for 4 days, no payment.
-// One per email and per phone. Buying a plan from the panel turns it into a
-// monthly plan (see renewVerify).
-export const PILOT = { seats: 5, days: 4 }; // 14 days until Dec 2026; existing pilots keep their end date
+// Free trial for a new institute: up to 30 students through 2 Sunday All-India mocks, no payment.
+// It ends on the Monday after the second Sunday (India time), so the owner sees two Monday
+// reports before paying. One per email and per phone. Buying a plan from the panel turns it
+// into a monthly plan (see renewVerify). Was 5 students × 4 days until 16 Dec 2026; existing
+// pilots keep their end date.
+export const PILOT = { seats: 30, sundays: 2 };
+export const PILOT_TEXT = `up to ${PILOT.seats} students for ${PILOT.sundays} Sunday All-India mocks`;
+// End of the Monday after the PILOT.sundays-th Sunday after `start` (23:59:59 India time)
+export function pilotEnd(start = new Date()) {
+  const IST = 5.5 * 3600e3;
+  const d = new Date(start.getTime() + IST); // India wall clock in UTC fields
+  const toSunday = (7 - d.getUTCDay()) % 7 || 7; // next Sunday, never today
+  const days = toSunday + 7 * (PILOT.sundays - 1) + 1; // the Monday after
+  const endIst = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + days, 23, 59, 59, 999);
+  return new Date(endIst - IST);
+}
 
 // POST /api/institute/pilot { name, contactName, email, phone, city, board, password, ref? }
 export const pilotSignup = async (req, res, next) => {
@@ -217,7 +229,7 @@ export const pilotSignup = async (req, res, next) => {
     const referrer = await findReferrer(b.ref, email, phone);
     const partner = await findPartnerByCode(b.sp);
     const start = new Date();
-    const end = new Date(start.getTime() + PILOT.days * 864e5);
+    const end = pilotEnd(start);
     const inst = await Institute.create({
       name: b.name.trim(), contactName: String(b.contactName || "").trim(), email, phone,
       city: String(b.city || "").trim(), board: ["CBSE", "Tamil Nadu State Board"].includes(b.board) ? b.board : "CBSE",
@@ -232,12 +244,12 @@ export const pilotSignup = async (req, res, next) => {
     sendEmail({
       to: inst.email, subject: `Your free YNeet pilot is ready — ${inst.name}`,
       html: box(`<p>Hello ${esc(inst.contactName || inst.name)},</p>
-        <p>Your free pilot is active: <b>${PILOT.seats} students for ${PILOT.days} days</b>, until <b>${fmtDate(end)}</b>. Add your students from the panel — each gets their own login with mock tests, PYQs, Shorts and analysis, and you see their progress live.</p>
+        <p>Your free pilot is active: <b>${PILOT_TEXT}</b>, until <b>${fmtDate(end)}</b>. Each Sunday your students take the All-India NEET mock, and on Monday you see their ranks and weak chapters. Add your students from the panel — each gets their own login with mock tests, PYQs, Shorts and analysis, and you see their progress live.</p>
         <p style="margin:20px 0;"><a href="${SITE()}/institute/login" style="background:#F2A93B;color:#14213D;font-weight:bold;text-decoration:none;padding:12px 24px;border-radius:999px;display:inline-block;">Open Institute Login</a></p>
         <p><b>Login email:</b> ${esc(inst.email)}<br/>Use the password you chose at sign-up.</p>
         <p>When you're happy, choose a plan from the panel — your pilot days are kept.</p>`),
     }).catch((e) => console.warn("Pilot welcome email failed:", e.message));
-    notifyAdmin(`New institute pilot: ${inst.name}`, [["Institute", inst.name], ["Contact", `${inst.contactName || ""} ${inst.phone || ""}`], ["Email", inst.email], ["City", inst.city || ""], ["Pilot", `${PILOT.seats} students × ${PILOT.days} days`], ["Ends", fmtDate(end)], ["Referred by", referrer ? referrer.name : "—"], ["Sales partner", partner ? `${partner.name} (${partner.code})` : "—"]]);
+    notifyAdmin(`New institute pilot: ${inst.name}`, [["Institute", inst.name], ["Contact", `${inst.contactName || ""} ${inst.phone || ""}`], ["Email", inst.email], ["City", inst.city || ""], ["Pilot", PILOT_TEXT], ["Ends", fmtDate(end)], ["Referred by", referrer ? referrer.name : "—"], ["Sales partner", partner ? `${partner.name} (${partner.code})` : "—"]]);
 
     res.status(201).json({ token: signInstituteToken(inst), institute: instituteView(inst, 0) });
   } catch (err) { next(err); }
@@ -332,7 +344,7 @@ export async function sendRenewalReminders() {
     const plan = planFor(inst.seats) || MONTHLY_PLANS[0];
     try {
       if (inst.billing === "pilot") {
-        // 4-day pilot: a reminder 2 days and 1 day before the end (India calendar
+        // Pilot: a reminder 2 days and 1 day before the end (India calendar
         // days), each once. On the last reminder Akbar also gets an email to call them.
         const left = istDaysLeft(inst.endDate, now);
         if (left !== 1 && left !== 2) continue;

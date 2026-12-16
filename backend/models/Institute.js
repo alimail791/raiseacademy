@@ -22,8 +22,8 @@ const instituteSchema = new mongoose.Schema(
     endDate: { type: Date, required: true },
     status: { type: String, enum: ["active", "suspended"], default: "active" },
     // "yearly" = offline pack set up by admin; "monthly" = paid online via Razorpay
-    // and renewed by the institute from its panel; "pilot" = free 4-day trial for
-    // 5 students, which becomes "monthly" when the institute buys a plan.
+    // and renewed by the institute from its panel; "pilot" = free trial through 2 Sunday mocks for
+    // up to 30 students, which becomes "monthly" when the institute buys a plan.
     billing: { type: String, enum: ["yearly", "monthly", "pilot"], default: "yearly" },
     // Renewal reminder emails already sent for the current endDate (monthly plans).
     reminderSentFor: { type: Date },
