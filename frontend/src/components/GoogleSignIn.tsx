@@ -195,7 +195,7 @@ export default function GoogleSignIn({ text = "continue_with", referredByCode, p
         </div>
         <button type="button" onClick={finish} disabled={loading}
           className="w-full bg-gold text-ink font-bold text-lg py-3.5 rounded-full hover:brightness-95 disabled:opacity-60">
-          {loading ? "Creating account…" : "Start My Free 30 Days →"}
+          {loading ? "Creating account…" : "Start My Free 7 Days →"}
         </button>
         <p className="text-center text-xs text-ink/70">✓ 7 days free · ✓ No payment or card · ✓ No auto-charge</p>
       </div>

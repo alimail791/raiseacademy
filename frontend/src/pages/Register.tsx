@@ -300,7 +300,7 @@ const Register = () => {
           <p className="text-center text-sm font-semibold text-rise-dark">✓ Free for {trialDays} days &nbsp;·&nbsp; ✓ No payment or card &nbsp;·&nbsp; ✓ No auto-charge</p>
           <button type="button" onClick={() => validateSenior() && submit()} disabled={loading}
             className="w-full bg-gold text-ink font-bold text-lg py-3.5 rounded-full hover:brightness-95 disabled:opacity-60">
-            {loading ? "Creating account…" : "Start My Free 30 Days →"}
+            {loading ? "Creating account…" : "Start My Free 7 Days →"}
           </button>
           <p className="text-center text-xs text-ink/70">Confirm your WhatsApp inside YNeet within 3 days (takes 10 seconds).</p>
           <p className="text-center text-xs text-ink/70">By signing up you agree to our <Link to="/terms" className="underline">Terms</Link> and <Link to="/privacy" className="underline">Privacy policy</Link>.</p>

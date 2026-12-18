@@ -29,7 +29,7 @@ const Home = () => {
           <div>
             <p className="flex flex-wrap gap-2">
               <Link to="/register" className="hidden sm:inline-flex items-center gap-1.5 bg-gold text-ink text-sm font-bold px-3 py-1.5 rounded-full">
-                <Gift size={15} /> 30 DAYS FREE · Class 9–Dropper
+                <Gift size={15} /> 7 DAYS FREE · then ₹99 first month
               </Link>
               <Link to="/register?junior=1" className="inline-flex items-center bg-white border border-rise text-rise-dark text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full">
                 FREE for Class 6–8
@@ -193,7 +193,7 @@ const Home = () => {
       {/* PRICES — short version; full table on /courses */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
         <h2 className="font-display text-2xl sm:text-3xl font-bold text-center">Simple prices, by class</h2>
-        <p className="text-center text-ink/65 dark:text-paper/65 mt-2">Start with 7 days free. After that, pay only for the months you need. One-time payment, no auto-debit.</p>
+        <p className="text-center text-ink/65 dark:text-paper/65 mt-2">Start with 7 days free, then your first month is just ₹99. After that, pay only for the months you need. One-time payment, no auto-debit.</p>
         <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             { cls: "Class 6–8", price: "Free", note: "Tests, puzzles, quiz & Shorts", to: "/register?junior=1" },
@@ -205,6 +205,20 @@ const Home = () => {
               <p className="text-sm font-semibold text-gold-deep dark:text-gold">{p.cls}</p>
               <p className="font-display text-2xl font-bold mt-1">{p.price}</p>
               <p className="text-sm text-ink/70 dark:text-paper/70 mt-1">{p.note}</p>
+            </Link>
+          ))}
+        </div>
+        {/* EXTRAS — paid add-ons, so their prices are on the home page too */}
+        <div className="mt-6 grid sm:grid-cols-3 gap-4">
+          {[
+            { h: "NEET 2027 Sprint", price: "₹1,499", note: "One payment, everything till NEET 2027. Class 12 & droppers.", to: "/register" },
+            { h: "NEET counselling help", price: "₹299 · ₹1,999 · ₹4,999", note: "Choice-filling report, MCC round support, MCC + state.", to: "/neet-college-predictor" },
+            { h: "NEET PYQ books (PDF)", price: "₹199 each · ₹499 all 3", note: "Every PYQ with solutions. Chapter booklets free.", to: "/neet-pyq-books" },
+          ].map((x) => (
+            <Link key={x.h} to={x.to} className="rounded-2xl p-5 bg-white dark:bg-ink-light border border-ink/10 dark:border-paper/15 hover:border-gold">
+              <p className="text-sm font-semibold text-gold-deep dark:text-gold">{x.h}</p>
+              <p className="font-display text-xl font-bold mt-1">{x.price}</p>
+              <p className="text-sm text-ink/70 dark:text-paper/70 mt-1">{x.note}</p>
             </Link>
           ))}
         </div>
@@ -224,7 +238,7 @@ const Home = () => {
               No sign-up needed to play.
             </p>
             <p className="text-ink/70 mt-3 max-w-xl">
-              Invite 3 friends and get <b>1 month of YNeet free</b>.
+              Invite 2 friends who join and get <b>1 month of YNeet free</b>.
             </p>
             <a
               href={gamesLink("home")}
@@ -280,7 +294,7 @@ const Home = () => {
             to="/register"
             className="inline-flex items-center gap-2 mt-7 bg-white text-rise-dark font-semibold px-7 py-3 rounded-full hover:bg-paper transition-colors"
           >
-            Start 30 Days Free <ArrowRight size={18} />
+            Start 7 Days Free <ArrowRight size={18} />
           </Link>
         </div>
       </section>

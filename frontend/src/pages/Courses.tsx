@@ -37,9 +37,9 @@ const courses = [
 // Keep in sync with YNeet backend/src/utils/pricing.js
 const plans = [
   { cls: "Class 6–8", name: "YNeet Junior", monthly: 0, year: 0, note: "Class tests, puzzles, daily quiz and Shorts" },
-  { cls: "Class 9–10", name: "NEET Foundation", monthly: 299, six: 1499, year: 2399, note: "Foundation tests, Shorts, daily quiz, puzzles and doubt support" },
-  { cls: "Class 11–12", name: "NEET Full", monthly: 399, six: 1999, year: 3199, note: "Full NEET prep: mock tests, PYQs, Shorts and more", popular: true },
-  { cls: "Droppers", name: "NEET Full", monthly: 499, six: 2499, year: 3999, note: "Full NEET syllabus" },
+  { cls: "Class 9–10", name: "NEET Foundation", monthly: 299, three: 799, six: 1499, year: 2399, note: "Foundation tests, Shorts, daily quiz, puzzles and doubt support" },
+  { cls: "Class 11–12", name: "NEET Full", monthly: 399, three: 999, six: 1999, year: 3199, note: "Full NEET prep: mock tests, PYQs, Shorts and more", popular: true },
+  { cls: "Droppers", name: "NEET Full", monthly: 499, three: 1299, six: 2499, year: 3999, note: "Full NEET syllabus" },
 ];
 const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
@@ -58,7 +58,7 @@ const included = [
 
 const steps = [
   { title: "Register", desc: "Create your account in about two minutes and tell us your class." },
-  { title: "Pick a plan", desc: "Class 6–8 is free. From Class 9, start with the free 7-day trial, then choose 1, 6 or 12 months." },
+  { title: "Pick a plan", desc: "Class 6–8 is free. From Class 9, start with the free 7-day trial, then your first month is ₹99. After that choose 1, 3, 6 or 12 months." },
   { title: "Start practising", desc: "Every test, quiz and question you see is matched to your class syllabus." },
 ];
 
@@ -69,7 +69,7 @@ const faqs = [
   },
   {
     q: "How much does the online NEET course cost?",
-    a: "YNeet is free for Class 6–8. From Class 9, every new student gets a free 7-day full-access trial. After that it's ₹299/month for Class 9–10, ₹399/month for Class 11–12 and ₹499/month for droppers — or a full year for about 8 months' price (₹2,399 / ₹3,199 / ₹3,999). Plans are one-time payments, no auto-charge.",
+    a: "YNeet is free for Class 6–8. From Class 9, every new student gets a free 7-day full-access trial, then a first month for ₹99 (30 days, once). After that it's ₹299/month for Class 9–10, ₹399/month for Class 11–12 and ₹499/month for droppers — or a full year for about 8 months' price (₹2,399 / ₹3,199 / ₹3,999). Plans are one-time payments, no auto-charge.",
   },
   {
     q: "What do Class 6–8 students get for free?",
@@ -96,6 +96,7 @@ const courseJsonLd = () => {
   const offersFor = (rows: typeof plans) =>
     rows.flatMap((p) => [
       { "@type": "Offer", name: `${p.cls} · 1 month`, category: "Paid", price: p.monthly, priceCurrency: "INR", url: `${SITE_ORIGIN}/courses#pricing` },
+      { "@type": "Offer", name: `${p.cls} · 3 months`, category: "Paid", price: p.three, priceCurrency: "INR", url: `${SITE_ORIGIN}/courses#pricing` },
       { "@type": "Offer", name: `${p.cls} · 6 months`, category: "Paid", price: p.six, priceCurrency: "INR", url: `${SITE_ORIGIN}/courses#pricing` },
       { "@type": "Offer", name: `${p.cls} · 12 months`, category: "Paid", price: p.year, priceCurrency: "INR", url: `${SITE_ORIGIN}/courses#pricing` },
     ]);
@@ -245,7 +246,8 @@ const Courses = () => {
                 ) : (
                   <>
                     <p className="font-display text-4xl font-bold mt-3">{inr(p.monthly)}<span className="text-base font-body text-ink/70"> /month</span></p>
-                    <p className="text-sm text-ink/70">or <b className="text-ink">{inr(p.year!)}</b> for a full year · {inr(p.six!)} for 6 months</p>
+                    <p className="text-sm text-ink/70">or <b className="text-ink">{inr(p.year!)}</b> for a full year · {inr(p.six!)} for 6 months · {inr(p.three!)} for 3 months</p>
+                    <p className="text-xs font-semibold text-gold-deep mt-1">First month ₹99 for new students</p>
                     <p className="text-xs font-semibold text-rise-dark mt-1">Save {inr(p.monthly * 12 - p.year!)} with the yearly plan</p>
                   </>
                 )}
